@@ -9,7 +9,7 @@
     <h1 class="visually-hidden">Strony internetowe dla firm: Andrychów, Wadowice, Kęty, Kozy i cała Polska</h1>
     <div class="story-stage">
         {% for scene in scenes %}
-        <div class="scene{% if forloop.first %} is-active{% endif %}" data-scene="{{ scene.id }}" data-title="{{ scene.title }}" data-intro="{{ scene.intro }}" data-outro="{{ scene.outro }}" data-stars="{{ scene.stars }}" data-bg="{{ scene.bg }}"{% if scene.shade %} data-shade{% endif %}{% if scene.cta %} data-cta{% endif %}{% if scene.stay %} data-stay{% endif %}{% if scene.cards %} data-cards="{{ scene.cards }}"{% endif %}{% if scene.kicker %} data-kicker="{{ scene.kicker }}"{% endif %} style="background: {{ scene.bg }}">
+        <div class="scene{% if forloop.first %} is-active{% endif %}" data-scene="{{ scene.id }}" data-title="{{ scene.title }}"{% if scene.title_m %} data-title-m="{{ scene.title_m }}"{% endif %} data-intro="{{ scene.intro }}" data-outro="{{ scene.outro }}" data-stars="{{ scene.stars }}" data-bg="{{ scene.bg }}"{% if scene.shade %} data-shade{% endif %}{% if scene.cta %} data-cta{% endif %}{% if scene.stay %} data-stay{% endif %}{% if scene.cards %} data-cards="{{ scene.cards }}"{% endif %}{% if scene.kicker %} data-kicker="{{ scene.kicker }}"{% endif %} style="background: {{ scene.bg }}">
             <div class="scene-cam">
                 {# tla (cover) wypelniaja cala scene #}
                 {% for o in scene.objects %}{% if o.cover %}{% include 'core/_story_obj.html' with o=o n=forloop.counter first=forloop.parentloop.first %}{% endif %}{% endfor %}
@@ -24,8 +24,8 @@
             <div class="scene-copy container">
                 {% if scene.kicker %}<p class="scene-kicker">{{ scene.kicker }}</p>{% endif %}
                 {% if scene.cta %}<p class="countdown" data-countdown aria-hidden="true">T-<span>10</span></p>{% endif %}
-                <h2 class="scene-title" style="--tl: {{ scene.longest }}">{% for line in scene.lines %}<span class="line"><span class="line-in">{% for w in line %}<span class="w{% if w.fx %} w--{{ w.fx }}{% endif %}">{{ w.t }}{% if w.fx == 'underline' %}<svg class="w-underline" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 5, 95 17, 140 9 S 190 7, 197 11"/></svg>{% elif w.fx == 'orbit' %}<svg class="w-orbit w-orbit--back" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 30 A96 25 0 0 1 196 30"/></svg><svg class="w-orbit w-orbit--front" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M196 30 A96 25 0 0 1 4 30"/><circle class="w-orbit-moon" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" path="M196 30 A96 25 0 0 1 4 30 A96 25 0 0 1 196 30"/></circle></svg>{% endif %}</span>{% if not forloop.last %} {% endif %}{% endfor %}</span></span>{% endfor %}</h2>
-                <p class="scene-text">{{ scene.text }}</p>
+                {% include 'core/_scene_title.html' with lines=scene.lines longest=scene.longest %}{% if scene.lines_m %}{% include 'core/_scene_title.html' with lines=scene.lines_m longest=scene.longest_m mobile=True %}{% endif %}
+                <p class="scene-text">{{ scene.text }}</p>{% if scene.text_m %}<p class="scene-text scene-text--m">{{ scene.text_m }}</p>{% endif %}
                 {% if scene.cards %}{% comment %} tylko telefon: karty zamiast planet / flag (story.js, style .scene-cards) {% endcomment %}
                 <div class="scene-cards">
                     {% if scene.cards == 'offer' %}

@@ -127,7 +127,8 @@
   let autoTw = null, hovering = false;
   let offerOpen = false, drawerOpen = false, offerTl = null;   // oferta po ostatniej scenie i panel wyceny
   let zoom = { cam: null, s: 1, x: 0, y: 0 }, unzoomTimer = 0;   // zblizenie kamery na kropke (scena z rakieta)
-  let planetOpen = false;                          // panel z pelna oferta pakietu (scena z planetami)
+  let planetOpen = false;
+  let sheetOpen = false;                           // opis czesci rakiety na caly ekran (telefon)                          // panel z pelna oferta pakietu (scena z planetami)
   // tryb lekki dla slabszych urzadzen: malo rdzeni / pamieci albo wymuszony (?lekko=1 – do testow)
   let lite = /[?&]lekko=1/.test(location.search) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
   if (lite) story.classList.add('story--lite');             // autoodtwarzanie: odliczanie do nastepnej sceny, kursor na punkcie
@@ -626,7 +627,7 @@
   const DWELL = 7;
   function hold() {
     return hovering || story.classList.contains('is-offscreen') || document.hidden
-      || planetOpen || !!story.querySelector('.hotspot.is-open') || !!document.querySelector('dialog[open]');
+      || planetOpen || sheetOpen || !!story.querySelector('.hotspot.is-open') || !!document.querySelector('dialog[open]');
   }
   function autoKill() { if (autoTw) { autoTw.kill(); autoTw = null; } }
   function autoArm() {
@@ -699,8 +700,8 @@
   let lastWheel = 0;
   addEventListener('wheel', e => {
     if (!atTop()) return;
-    if (drawerOpen || planetOpen) {
-      if (!e.target.closest || !e.target.closest('[data-offer-drawer], [data-planet-drawer]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (drawerOpen || planetOpen || sheetOpen) {
+      if (!e.target.closest || !e.target.closest('[data-offer-drawer], [data-planet-drawer], [data-hs-sheet]')) { e.preventDefault(); e.stopImmediatePropagation(); }
       return;
     }
     const now = performance.now(), newGesture = now - lastWheel > 250;
@@ -715,7 +716,7 @@
   }, { passive: false, capture: true });
 
   addEventListener('keydown', e => {
-    if (!atTop() || drawerOpen || planetOpen || e.target.closest('input, textarea, select, button')) return;
+    if (!atTop() || drawerOpen || planetOpen || sheetOpen || e.target.closest('input, textarea, select, button')) return;
     if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); busy ? hurry() : next(); }
     else if (['ArrowUp', 'PageUp'].includes(e.key) && (cur > 0 || offerOpen)) { e.preventDefault(); prev(); }
   });
@@ -941,7 +942,9 @@
         return;
       }
       h.addEventListener('click', e => {
-        e.stopPropagation(); close(h); fit(h, !h.classList.contains('is-open'));
+        e.stopPropagation();
+        if (isMobile()) { close(); openSheet(h); return; }   // telefon: opis na caly ekran z krzyzykiem
+        close(h); fit(h, !h.classList.contains('is-open'));
         if (h.classList.toggle('is-open')) zoomTo(h); else unzoom();
       });
       h.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(unzoomTimer); unzoomTimer = 0; zoomTo(h); } });
@@ -954,6 +957,40 @@
     });
     document.addEventListener('click', () => { close(); unzoom(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') { close(); unzoom(); } });
+  }
+
+  // ---------- telefon: opis czesci rakiety na caly ekran ----------
+  // Karta przy kropce jest na telefonie za mala i lezy w "kamerze" sceny, wiec tresc kopiujemy do osobnego
+  // panelu na calym ekranie (poza historia). Zamyka krzyzyk w prawym gornym rogu, Esc albo "wstecz" w telefonie.
+  let sheet = null;
+  function openSheet(h) {
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.className = 'hs-sheet';
+      sheet.setAttribute('data-hs-sheet', '');
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.innerHTML = '<button type="button" class="hs-sheet-close" aria-label="Zamknij opis">×</button><div class="hs-sheet-body"></div>';
+      document.body.appendChild(sheet);
+      sheet.querySelector('.hs-sheet-close').addEventListener('click', closeSheet);
+      addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+    }
+    const body = sheet.querySelector('.hs-sheet-body');
+    body.innerHTML = h.querySelector('.hotspot-card').innerHTML;
+    body.setAttribute('aria-label', h.querySelector('.visually-hidden')?.textContent || 'Opis');
+    sheetOpen = true;
+    sheet.scrollTop = 0;
+    document.documentElement.classList.add('sheet-open');
+    requestAnimationFrame(() => sheet.classList.add('is-open'));
+    setTimeout(() => sheet.querySelector('.hs-sheet-close').focus({ preventScroll: true }), 60);
+    autoSync();
+  }
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheet.classList.remove('is-open');
+    document.documentElement.classList.remove('sheet-open');
+    autoSync();
   }
 
   // ---------- zblizenie kamery na kropke ----------
@@ -1121,7 +1158,7 @@
 
     function serialize() {
       return scenes.map(s => ({
-        id: s.dataset.scene, title: s.dataset.title || '', text: s.querySelector('.scene-text').textContent.trim(),
+        id: s.dataset.scene, title: s.dataset.title || '', title_m: s.dataset.titleM || '', text: s.querySelector('.scene-text').textContent.trim(), text_m: s.querySelector('.scene-text--m')?.textContent.trim() || '',
         bg: s.dataset.bg || '', intro: s.dataset.intro || '', outro: s.dataset.outro || '',
         shade: s.hasAttribute('data-shade'), stars: parseInt(s.dataset.stars, 10) || 0, cta: s.hasAttribute('data-cta'), stay: s.hasAttribute('data-stay'), kicker: s.dataset.kicker || '',
         objects: objs(s).map(o => {

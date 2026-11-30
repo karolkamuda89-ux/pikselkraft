@@ -190,8 +190,8 @@
           "w": 11.5,
           "depth": 0.6,
           "mx": 62,
-          "my": 62.1,
-          "mw": 25,
+          "my": 67.5,
+          "mw": 34,
           "hotspots": [
             {
               "x": 48,
@@ -370,7 +370,8 @@
           "my": 79,
           "mw": 80
         }
-      ]
+      ],
+      "text_m": "Stuknij kropkę, żeby zobaczyć opis."
     },
     {
       "id": "orbita",
@@ -460,7 +461,8 @@
           "mw": 8
         }
       ],
-      "stay": true
+      "stay": true,
+      "title_m": "wybierz swoją|~orbitę~"
     },
     {
       "id": "flagi",
@@ -591,7 +593,8 @@
           "my": 69,
           "mw": 36
         }
-      ]
+      ],
+      "title_m": "tu już wbiłem|flagi"
     },
     {
       "id": "baza",

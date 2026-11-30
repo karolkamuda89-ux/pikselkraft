@@ -107,7 +107,9 @@ def clean(data):
         scenes.append({
             'id': _text(raw.get('id'), 40) or f'scena-{len(scenes) + 1}',
             'title': _text(raw.get('title'), 120),
+            'title_m': _text(raw.get('title_m'), 120),   # inny podzial na linie na telefon (opcjonalnie)
             'text': _text(raw.get('text'), 400),
+            'text_m': _text(raw.get('text_m'), 200),   # krotszy tekst na telefon (opcjonalnie)
             'bg': _text(raw.get('bg'), 300) or '#05070d',
             'intro': raw.get('intro') if raw.get('intro') in INTROS else '',
             # 'script' – stara nazwa pola outro (zgodnosc wstecz)
@@ -144,6 +146,8 @@ def load():
         s['lines'] = [_words(line) for line in s['title'].split('|') if line.strip()]
         # najdluzsza linia (w znakach) – rozmiar tytulu dopasowuje sie, zeby kazda linia zmiescila sie w jednym wierszu
         s['longest'] = max((len(' '.join(w['t'] for w in line)) for line in s['lines']), default=10)
+        s['lines_m'] = [_words(line) for line in s['title_m'].split('|') if line.strip()]
+        s['longest_m'] = max((len(' '.join(w['t'] for w in line)) for line in s['lines_m']), default=10)
         # na telefonie scena z pakietami / realizacjami pokazuje karty zamiast planet i flag
         for o in s['objects']:
             o['offer_data'] = OFFERS.get(o['offer'])   # cena i opis zawsze z cennika (jedno zrodlo)
