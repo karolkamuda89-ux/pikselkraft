@@ -44,7 +44,7 @@ Klienci docelowi: lokalne małe firmy (warsztaty, usługi, nieruchomości, gabin
   bardzo stara, bez wersji mobilnej i HTTPS), sole.pl (biuro nieruchomości Teneryfa/Polska, panel do ofert),
   Chata Górska (obiekt noclegowy, tylko zrzuty – strona offline; kod github.com/karolkamuda89-ux/chatagorska.pl),
   miejsce na przyszły sklep demo (Karol nie ma jeszcze sklepu w portfolio – nie twierdzić, że ma).
-- E-mail: kontakt@pikselkraft.pl jeśli da się założyć w OVH, inaczej Gmail Karola.
+- E-mail: kontakt.pikselkraft@gmail.com (skrzynki w domenie pikselkraft.pl nie ma – nie podawać kontakt@pikselkraft.pl).
 - Nigdy nie obiecywać pozycji w Google.
 
 ## Plan pracy

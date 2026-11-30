@@ -13,7 +13,7 @@ PROJECTS = [
     {
         'slug': 'sajgon',
         'name': 'Sajgon Andrychów',
-        'url': '',   # strona jeszcze nie jest publicznie dostepna – tylko podglad (zrzut z lokalnej wersji)
+        'url': 'https://sajgonandrychow.pl/',
         'summary': 'Restauracja wietnamska: menu edytowane w panelu, konta klientów i zamówienia online z płatnością.',
     },
     {
@@ -31,7 +31,7 @@ PROJECTS = [
     {
         'slug': 'chata',
         'name': 'Chata Górska',
-        'url': '',   # strona obecnie offline – tylko podglad
+        'url': 'https://chatagorska.pl/',
         'summary': 'Dom w górach z jacuzzi i sauną. Strona ma kalendarz wolnych terminów i rezerwację.',
     },
 ]

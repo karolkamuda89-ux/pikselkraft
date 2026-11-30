@@ -1432,3 +1432,14 @@ h3 { font-size: 20px; font-weight: 800; }
     .scene-copy:has(.scene-title--m) .scene-title:not(.scene-title--m) { display: none; }
     .scene-copy .scene-title--m { display: block; }
 }
+/* podstrona Realizacje: makieta laptopa i telefonu przy kazdym projekcie */
+.case-devices { margin: 18px 0 20px; }
+@media (min-width: 720px) {
+    .case-devices { height: 250px; }
+    .case-devices .pr-laptop { width: 380px; }
+    .case-devices .pr-phone { left: 330px; top: 46px; width: 104px; }
+}
+@media (max-width: 719px) {
+    .case-devices .pr-laptop { width: 80%; }
+    .case-devices .pr-phone { left: auto; right: 0; top: 30px; width: 24%; }
+}

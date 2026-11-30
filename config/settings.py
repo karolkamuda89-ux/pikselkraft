@@ -40,8 +40,8 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SSL_REDIRECT', 'True') == 'True'
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    # HSTS: na start 1 godzina; gdy wszystko dziala, mozna podniesc (np. 31536000 = rok).
-    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '3600'))
+    # HSTS: przegladarka przez rok laczy sie tylko po HTTPS (HTTPS dziala od 2026-11-30; subdomen nie obejmuje)
+    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '31536000'))
 
 
 INSTALLED_APPS = [
@@ -142,7 +142,7 @@ SITE_NAME = 'Pikselkraft'
 SITE_TAGLINE = 'Strony internetowe dla małych firm'
 SITE_OWNER = 'Karol Kamuda'
 SITE_PHONE = '531 210 548'   # w formie do wyswietlania; link tel: z +48 tworzy sie sam
-SITE_EMAIL = os.environ.get('SITE_EMAIL', 'kontakt@pikselkraft.pl')
+SITE_EMAIL = os.environ.get('SITE_EMAIL', 'kontakt.pikselkraft@gmail.com')   # bez skrzynki w domenie (decyzja 2026-11-30)
 SITE_FACEBOOK = ''           # adres fanpage'a, gdy powstanie (puste = ikona sie nie wyswietla)
 
 # Pamiec podreczna (limit wysylek formularza): pliki na dysku, wspolne dla procesow strony.

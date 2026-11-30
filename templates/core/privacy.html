@@ -2,7 +2,7 @@
 {% comment %}Polityka prywatnosci – tresc do sprawdzenia przez Karola przed publikacja.{% endcomment %}
 
 {% block title %}Polityka prywatności | {{ site_name }}{% endblock %}
-{% block description %}Jak {{ site_name }} przetwarza dane przesłane formularzem kontaktowym.{% endblock %}
+{% block description %}Jak {{ site_name }} przetwarza dane z formularzy: komu je przekazuje, jak długo je przechowuje i jakie masz prawa.{% endblock %}
 {% block body_class %}page-text{% endblock %}
 
 {% block content %}
@@ -19,6 +19,20 @@
 
         <h2>Jak długo</h2>
         <p>Dane przechowuję przez czas potrzebny do obsługi zapytania, a jeśli dojdzie do współpracy – przez czas jej trwania i wymagany przepisami okres przechowywania dokumentów.</p>
+
+        {% comment %} Sekcje "Komu przekazuje dane" i "Kopie zapasowe" dopisane 2026-11-30 – DO PRZEJRZENIA przez prawnika
+           (mama Karola) przed uznaniem za ostateczne. {% endcomment %}
+        <h2>Komu przekazuję dane</h2>
+        <p>Nie sprzedaję danych i nie udostępniam ich do celów marketingowych. Dostęp do nich mają tylko firmy, które technicznie obsługują stronę:</p>
+        <ul>
+            <li><strong>Hetzner Online GmbH</strong> (Niemcy) – serwer, na którym działa strona i baza danych z wiadomościami,</li>
+            <li><strong>Google</strong> (usługa Gmail) – skrzynka, na którą trafiają powiadomienia o nowych zapytaniach i z której odpowiadam,</li>
+            <li><strong>Cloudflare</strong> (usługa R2) – miejsce przechowywania kopii zapasowych bazy danych.</li>
+        </ul>
+        <p>Google i Cloudflare to firmy z USA. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, odbywa się to na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską albo programu EU-US Data Privacy Framework.</p>
+
+        <h2>Kopie zapasowe</h2>
+        <p>Codziennie wykonywana jest kopia zapasowa bazy danych. Kopie dzienne są przechowywane 14 dni, tygodniowe 8 tygodni, a potem są automatycznie usuwane. Gdy usunę Twoje dane z bazy, znikną także z kopii, najpóźniej po 8 tygodniach.</p>
 
         <h2>Twoje prawa</h2>
         <p>Masz prawo dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania, przeniesienia oraz cofnięcia zgody w dowolnym momencie. Możesz też złożyć skargę do Prezesa UODO.</p>

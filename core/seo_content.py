@@ -44,7 +44,7 @@ CITIES = [
     },
     {
         'slug': 'wadowice', 'name': 'Wadowice', 'loc': 'w Wadowicach', 'gen': 'Wadowic',
-        'title': 'Strony internetowe Wadowice – dla firm, noclegów i gastronomii | Pikselkraft',
+        'title': 'Strony internetowe Wadowice – firmy i noclegi | Pikselkraft',
         'description': 'Strony internetowe dla firm z Wadowic: noclegi z rezerwacją, restauracje z menu i zamówieniami, '
                        'strony firmowe z panelem. Spotkanie na miejscu, ceny od 800 zł.',
         'lead': 'Do Wadowic przyjeżdżają turyści i pielgrzymi z całej Polski i zza granicy. Dla noclegów, restauracji '
@@ -73,7 +73,7 @@ CITIES = [
     },
     {
         'slug': 'kety', 'name': 'Kęty', 'loc': 'w Kętach', 'gen': 'Kęt',
-        'title': 'Strony internetowe Kęty – strony firmowe i katalogi produktów | Pikselkraft',
+        'title': 'Strony internetowe Kęty – firmy i katalogi | Pikselkraft',
         'description': 'Strony internetowe dla firm z Kęt: strony firmowe, katalog produktów w panelu, wersje językowe '
                        'dla klientów z zagranicy. Spotkanie na miejscu, ceny od 1100 zł.',
         'lead': 'Kęty to miasto zakładów produkcyjnych i firm, które współpracują z innymi firmami. Klient z działu zakupów '
@@ -101,7 +101,7 @@ CITIES = [
     },
     {
         'slug': 'kozy', 'name': 'Kozy', 'loc': 'w Kozach', 'gen': 'Kóz',
-        'title': 'Strony internetowe Kozy – proste strony dla fachowców i małych firm | Pikselkraft',
+        'title': 'Strony internetowe Kozy – dla fachowców | Pikselkraft',
         'description': 'Strony internetowe dla firm z Kóz: strona-wizytówka od 800 zł w 3–7 dni, strony firmowe z galerią '
                        'realizacji. Spotkanie na miejscu.',
         'lead': 'Kozy to jedna z największych wsi w Polsce, tuż obok Bielska-Białej, i działa tu mnóstwo fachowców i małych firm. '
@@ -131,9 +131,9 @@ CITIES = [
     },
     {
         'slug': 'krakow', 'name': 'Kraków', 'loc': 'w Krakowie', 'gen': 'Krakowa',
-        'title': 'Strony internetowe Kraków – dla małych firm, restauracji i usług | Pikselkraft',
-        'description': 'Strony internetowe dla małych firm z Krakowa: projekt od zera, panel do edycji, sklepy i zamówienia online. '
-                       'Często bywam w Krakowie, więc możemy się spotkać. Ceny od 800 zł.',
+        'title': 'Strony internetowe Kraków dla małych firm | Pikselkraft',
+        'description': 'Strony dla małych firm z Krakowa: projekt od zera, panel do edycji, sklepy i zamówienia online. '
+                       'Często bywam w Krakowie. Od 800 zł.',
         'lead': 'W Krakowie bywam często, więc z firmami z miasta i okolic mogę spotkać się na miejscu. Robię strony dla małych '
                 'firm, którym nie jest potrzebna agencja z kilkuosobowym zespołem, tylko jedna osoba, która zaprojektuje, '
                 'zakoduje i wdroży stronę.',
@@ -164,7 +164,7 @@ CITIES = [
     },
     {
         'slug': 'bielsko-biala', 'name': 'Bielsko-Biała', 'loc': 'w Bielsku-Białej', 'gen': 'Bielska-Białej',
-        'title': 'Strony internetowe Bielsko-Biała – dla firm z Bielska i Beskidów | Pikselkraft',
+        'title': 'Strony internetowe Bielsko-Biała i Beskidy | Pikselkraft',
         'description': 'Strony internetowe dla firm z Bielska-Białej i okolic: strony firmowe z panelem, sklepy, strony dla '
                        'noclegów w Beskidach. Spotkanie na miejscu, ceny od 800 zł.',
         'lead': 'Bielsko-Biała jest niedaleko Andrychowa, więc z firmami z miasta spotykam się na miejscu. Robię strony dla '
@@ -252,7 +252,8 @@ FAQ = [
      'W dwóch częściach: pierwszą dopiero po akceptacji pierwszej wersji projektu, drugą przy odbiorze strony.'),
     ('Czy będę mógł sam zmieniać treści na stronie?',
      'Tak, od strony firmowej w górę dostajesz panel do edycji. W stronie firmowej zmieniasz teksty, zdjęcia i galerię, '
-     'a w stronie z pełnym panelem treści wszystkich podstron, oferty, wpisy i galerie. Strona-wizytówka nie ma panelu.'),
+     'a w stronie z pełnym panelem treści wszystkich podstron, oferty, wpisy i galerie. Strona-wizytówka jest '
+     'bez panelu, ale gdy dobierzesz do niej narzędzie, np. blog albo galerię, dostaje prosty panel do jego obsługi.'),
     ('Czy pomożesz z domeną i hostingiem?',
      'Tak. Mogę utrzymywać stronę na swoim serwerze (Hosting) albo zająć się wszystkim łącznie z domeną i drobnymi '
      'zmianami (Opieka). Ceny obu pakietów są w cenniku. Domena jest zawsze zarejestrowana na Ciebie.', 'pricing'),
@@ -290,9 +291,9 @@ FAQ = [
 # Sklep internetowy i zamowienia online (/sklep-internetowy/): sklepy (WooCommerce albo szyte na miare w Django)
 # i restauracje z zamowieniami (realna realizacja: Sajgon Andrychow). Dawniej "Strona dla restauracji".
 SHOP = {
-    'title': 'Sklep internetowy i zamówienia online dla firm i restauracji | Pikselkraft',
-    'description': 'Sklep internetowy na WooCommerce albo szyty na miarę oraz zamówienia online dla restauracji: płatności, '
-                   'dostawy, faktury, panel zamówień. Bez prowizji dla portali. Realizacja: Sajgon Andrychów.',
+    'title': 'Sklep internetowy i zamówienia online | Pikselkraft',
+    'description': 'Sklep na WooCommerce albo szyty na miarę i zamówienia online dla restauracji: płatności, '
+                   'dostawy, faktury, bez prowizji dla portali.',
     'lead': 'Sprzedaż i zamówienia przez własną stronę, a nie przez portal, który pobiera prowizję od każdego zamówienia '
             'i trzyma kontakt do Twoich klientów u siebie. Robię sklepy internetowe i strony restauracji z zamówieniami online.',
     'groups': [
