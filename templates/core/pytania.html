@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}Pytania i odpowiedzi – strony internetowe | {{ site_name }}{% endblock %}
+{% block description %}Ile kosztuje strona, ile trwa wykonanie, kiedy płacę, czy sam zmienię treści, do kogo należy strona: odpowiedzi na najczęstsze pytania.{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Pytania i odpowiedzi</span>
+        <h1>Najczęstsze pytania o stronę internetową</h1>
+        <p class="lead">Jeśli czegoś tu brakuje, po prostu zapytaj.</p>
+        {% include 'core/_faq.html' %}
+        <p class="seo-more">Zobacz też: <a href="{% url 'core:pricing' %}">cennik</a> · <a href="{% url 'core:cases' %}">realizacje</a> · <a href="{% url 'core:contract' %}">wzór umowy</a></p>
+        {% include 'core/_page_cta.html' %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% comment %} Sklep internetowy i zamowienia online – tresc w core/seo_content.py (SHOP) {% endcomment %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block description %}{{ r.description }}{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Sklepy i zamówienia online</span>
+        <h1>Sklep internetowy i zamówienia online</h1>
+        <p class="lead">{{ r.lead }}</p>
+        {% for heading, intro, features in r.groups %}
+        <h2 class="seo-h2">{{ heading }}</h2>
+        <p>{{ intro }}</p>
+        <div class="feature-grid">
+            {% for h, p in features %}<div class="feature"><h3>{{ h }}</h3><p>{{ p }}</p></div>{% endfor %}
+        </div>
+        {% endfor %}
+        <h2 class="seo-h2">Najczęstsze pytania</h2>
+        {% include 'core/_faq.html' with faq=r.faq %}
+        <p class="seo-more">Zobacz realizację: <a href="{% url 'core:cases' %}">Sajgon Andrychów</a> · <a href="{% url 'core:pricing' %}">cennik</a></p>
+        {% include 'core/_page_cta.html' with cta_title="Chcesz sprzedawać przez własną stronę?" %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% comment %}
+  Strona bledu 404. Django uzywa jej automatycznie, gdy DEBUG=False (na serwerze).
+  Lokalnie (DEBUG=True) mozna ja obejrzec pod adresem /podglad-404/.
+{% endcomment %}
+
+{% block title %}Nie znaleziono strony | {{ site_name }}{% endblock %}
+{% block description %}Nie ma takiej strony. Przejdź na stronę główną {{ site_name }}.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}page-text{% endblock %}
+
+{% block content %}
+<section class="section not-found">
+    <div class="container narrow">
+        <p class="not-found-code" aria-hidden="true">404</p>
+        <h1>Tu piksele się rozsypały</h1>
+        <p class="lead">Nie ma takiej strony, link mógł się zmienić. Zacznij od strony głównej albo po prostu napisz.</p>
+        <div class="actions">
+            <a href="{% url 'core:home' %}" class="btn btn-lg">Strona główna</a>
+            <a href="{% url 'core:home' %}#kontakt" class="btn btn-lg btn-ghost">Napisz do mnie</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

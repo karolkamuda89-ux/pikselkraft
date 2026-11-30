@@ -1,0 +1,21 @@
+"""Panel administracyjny (/admin/): wiadomosci z formularza kontaktowego."""
+from django.contrib import admin
+
+from .models import ContactMessage
+
+admin.site.site_header = 'Pikselkraft – panel'
+admin.site.site_title = 'Pikselkraft'
+admin.site.index_title = 'Zarządzanie stroną'
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ['name', 'email', 'phone', 'estimate', 'services', 'created_at', 'is_read', 'email_sent']
+    list_filter = ['is_read', 'created_at']
+    list_editable = ['is_read']
+    search_fields = ['name', 'email', 'phone', 'company', 'message']
+    readonly_fields = ['name', 'email', 'phone', 'company', 'message', 'estimate', 'services', 'created_at', 'email_sent']
+
+    def has_add_permission(self, request):
+        # Wiadomosci przychodza tylko z formularza na stronie
+        return False

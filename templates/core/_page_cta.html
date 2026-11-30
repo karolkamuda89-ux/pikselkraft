@@ -1,0 +1,9 @@
+{% comment %} Wezwanie do kontaktu na koncu podstron {% endcomment %}
+<aside class="page-cta">
+    <h2>{{ cta_title|default:"Porozmawiajmy o Twojej stronie" }}</h2>
+    <p>Napisz albo zadzwoń, a odpowiem z pomysłem na stronę i wyceną. Płacisz dopiero po akceptacji projektu.</p>
+    <div class="page-cta-buttons">
+        <a class="btn btn-lg" href="{% url 'core:home' %}#kontakt">Napisz do mnie</a>
+        <a class="btn btn-lg btn-ghost" href="{{ site_phone_href }}">Zadzwoń: {{ site_phone }}</a>
+    </div>
+</aside>

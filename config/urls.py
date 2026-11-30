@@ -1,0 +1,27 @@
+"""Glowna mapa adresow URL projektu.
+
+Panel administracyjny Django jest pod /admin/, a adresy strony obsluguje aplikacja `core`.
+"""
+from django.conf import settings
+from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
+from django.urls import include, path
+
+from core.sitemaps import sitemaps
+from core.views import favicon, robots_txt
+
+urlpatterns = [
+    # Panel administracyjny Django (logowanie kontem superuzytkownika)
+    path('admin/', admin.site.urls),
+    # SEO: mapa strony i instrukcje dla robotow wyszukiwarek
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
+    path('robots.txt', robots_txt, name='robots'),
+    # Przegladarki same pytaja o /favicon.ico – przekierowujemy do ikonki w static/
+    path('favicon.ico', favicon),
+    path('', include('core.urls')),
+]
+
+if settings.DEBUG:
+    # Podglad strony bledu 404 – lokalnie Django zamiast niej pokazuje swoja strone diagnostyczna
+    from django.views.defaults import page_not_found
+    urlpatterns += [path('podglad-404/', lambda request: page_not_found(request, None))]

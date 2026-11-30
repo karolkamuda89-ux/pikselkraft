@@ -1,0 +1,9 @@
+Inter (inter-latin.woff2, inter-pl.woff2)
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Czcionka udostepniona na licencji SIL Open Font License, wersja 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+Wolno ja uzywac, osadzac na stronach i rozpowszechniac (takze komercyjnie); nie wolno sprzedawac samej czcionki.
+
+Pliki pobrane z Google Fonts (wersja v20). inter-pl.woff2 to wycinek zestawu "latin-ext"
+z samymi polskimi literami (U+0100-017F) – zrobiony narzedziem fontTools (pyftsubset).

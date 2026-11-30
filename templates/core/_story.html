@@ -1,0 +1,104 @@
+{% load static %}
+{% comment %}
+  Historia "Rakieta": sceny sterowane przewijaniem (static/js/story.js). Scena jest przyklejona do ekranu,
+  a przewijanie "odtwarza" jej animacje (start rakiety, paralaksa, najazd kamery).
+  Dane: core/scenes.json (opis pol w core/scenes.py). Ustawianie warstw: /?edycja=1 (tylko lokalnie).
+  Bez JavaScriptu albo przy "ograniczonym ruchu" sceny stoja nieruchomo jedna pod druga.
+{% endcomment %}
+<section class="story" id="historia" data-story data-static-url="{% get_static_prefix %}"{% if story_edit %} data-edit data-save-url="{% url 'core:scenes_save' %}"{% endif %} aria-label="Historia: rakieta">
+    <h1 class="visually-hidden">Strony internetowe dla firm: Andrychów, Wadowice, Kęty, Kozy i cała Polska</h1>
+    <div class="story-stage">
+        {% for scene in scenes %}
+        <div class="scene{% if forloop.first %} is-active{% endif %}" data-scene="{{ scene.id }}" data-title="{{ scene.title }}" data-intro="{{ scene.intro }}" data-outro="{{ scene.outro }}" data-stars="{{ scene.stars }}" data-bg="{{ scene.bg }}"{% if scene.shade %} data-shade{% endif %}{% if scene.cta %} data-cta{% endif %}{% if scene.stay %} data-stay{% endif %}{% if scene.cards %} data-cards="{{ scene.cards }}"{% endif %}{% if scene.kicker %} data-kicker="{{ scene.kicker }}"{% endif %} style="background: {{ scene.bg }}">
+            <div class="scene-cam">
+                {# tla (cover) wypelniaja cala scene #}
+                {% for o in scene.objects %}{% if o.cover %}{% include 'core/_story_obj.html' with o=o n=forloop.counter first=forloop.parentloop.first %}{% endif %}{% endfor %}
+                <div class="scene-stars" aria-hidden="true"></div>
+                {% comment %} obiekty leza w "pudelku sceny" o stalych proporcjach (16:9 komputer, 9:16 telefon), skalowanym jak tlo –
+                   dzieki temu zawsze stoja na horyzoncie tla, niezaleznie od ksztaltu okna {% endcomment %}
+                <div class="scene-box">
+                    {% for o in scene.objects %}{% if not o.cover %}{% include 'core/_story_obj.html' with o=o n=forloop.counter first=forloop.parentloop.first %}{% endif %}{% endfor %}
+                </div>
+            </div>
+            {% if scene.shade %}<div class="scene-shade" aria-hidden="true"></div>{% endif %}
+            <div class="scene-copy container">
+                {% if scene.kicker %}<p class="scene-kicker">{{ scene.kicker }}</p>{% endif %}
+                {% if scene.cta %}<p class="countdown" data-countdown aria-hidden="true">T-<span>10</span></p>{% endif %}
+                <h2 class="scene-title" style="--tl: {{ scene.longest }}">{% for line in scene.lines %}<span class="line"><span class="line-in">{% for w in line %}<span class="w{% if w.fx %} w--{{ w.fx }}{% endif %}">{{ w.t }}{% if w.fx == 'underline' %}<svg class="w-underline" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 5, 95 17, 140 9 S 190 7, 197 11"/></svg>{% elif w.fx == 'orbit' %}<svg class="w-orbit w-orbit--back" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 30 A96 25 0 0 1 196 30"/></svg><svg class="w-orbit w-orbit--front" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M196 30 A96 25 0 0 1 4 30"/><circle class="w-orbit-moon" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" path="M196 30 A96 25 0 0 1 4 30 A96 25 0 0 1 196 30"/></circle></svg>{% endif %}</span>{% if not forloop.last %} {% endif %}{% endfor %}</span></span>{% endfor %}</h2>
+                <p class="scene-text">{{ scene.text }}</p>
+                {% if scene.cards %}{% comment %} tylko telefon: karty zamiast planet / flag (story.js, style .scene-cards) {% endcomment %}
+                <div class="scene-cards">
+                    {% if scene.cards == 'offer' %}
+                    <p class="scene-cards-lead">Wybierz pakiet, żeby zobaczyć szczegóły:</p>
+                    {% for opt in base_options %}<button type="button" class="scene-card" data-offer-open="{{ opt.id }}"><b>{{ opt.label }}</b><span>{% if opt.price %}od {{ opt.price }} zł{% else %}wycena indywidualna{% endif %}</span></button>{% endfor %}
+                    {% else %}
+                    <p class="scene-cards-lead">Wybierz projekt, żeby zobaczyć całą stronę:</p>
+                    {% for p in scene.projects %}<button type="button" class="scene-card" data-project="{{ p.slug }}"><b>{{ p.name }}</b><span>zobacz projekt</span></button>{% endfor %}
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% if scene.cta %}
+                <div class="scene-cta">
+                    <a href="#kontakt" class="btn btn-lg btn-launch">Odpal misję: napisz do mnie</a>
+                    <a href="#oferta" class="btn btn-lg btn-ghost" data-open-offer>Zobacz ofertę</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        {# wspolny "color grading" wszystkich scen: winieta, ziarno filmowe, ten sam odcien #}
+        <div class="story-grade" aria-hidden="true"></div>
+        <div class="story-hint" aria-hidden="true">przewiń, żeby odpalić</div>
+        {# widoczny tylko z animacjami (story.js zdejmuje hidden): od razu do oferty #}
+        {# postep: kreska biezacej sceny wypelnia sie do automatycznego przejscia dalej #}
+        <div class="story-progress" aria-hidden="true"></div>
+        <button type="button" class="story-skip" hidden>Pomiń intro <span aria-hidden="true">↓</span></button>
+        {% comment %} Oferta po ostatniej scenie (story.js): scena rozmywa sie i ciemnieje, wlatuja kafelki pakietow;
+           klik w kafelek wysuwa wycene z wybranym pakietem. Pelna sekcja Oferta nizej zostaje (bez JS, Google). {% endcomment %}
+        {% comment %} Pelna oferta pakietu – wysuwa sie po kliknieciu planety / ksiezyca w scenie z planetami (story.js).
+           Opisy z core/pricing.py; sa w kodzie strony, wiec Google je widzi. {% endcomment %}
+        <aside class="planet-drawer" data-planet-drawer aria-label="Oferta pakietu" inert>
+            <button type="button" class="offer-drawer-close" data-planet-close aria-label="Zamknij ofertę">×</button>
+            <span class="eyebrow">Oferta</span>
+            <h2 class="planet-drawer-title">Strona skrojona pod Twoją firmę</h2>
+            {% for opt in base_options %}
+            <article class="offer-card planet-offer" data-planet-offer="{{ opt.id }}" hidden>
+                {% include 'core/_offer_card.html' with full=True %}
+                <div class="planet-offer-cta">
+                    <button type="button" class="btn" data-offer-calc="{{ opt.id }}">Policz wycenę</button>
+                    <a href="#kontakt" class="btn btn-ghost" data-planet-close data-pick="base-{{ opt.id }}" data-pick-label="{{ opt.label }}">Napisz do mnie</a>
+                </div>
+            </article>
+            {% endfor %}
+            {% include 'core/_extras.html' %}
+            {% include 'core/_care.html' %}
+            <ul class="included">
+                <li class="included-title">W każdej cenie:</li>
+                {% for item in included %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+            <p class="note">Płatność w&nbsp;dwóch częściach, pierwszą dopiero po akceptacji pierwszej wersji projektu.</p>
+        </aside>
+        <div class="story-offer" data-story-offer aria-hidden="true" inert>
+            <div class="story-offer-inner container">
+                <span class="eyebrow">Oferta</span>
+                <h2 class="story-offer-title">Strona skrojona pod Twoją firmę</h2>
+                <p class="lead">Od strony firmowej w górę dostajesz panel, w którym sam zmieniasz treści. Kliknij pakiet, żeby policzyć wycenę.</p>
+                <div class="offer-grid">
+                    {% for opt in base_options %}
+                    <article class="offer-card offer-tile">
+                        {% include 'core/_offer_card.html' with tile=True %}
+                        <button type="button" class="offer-tile-btn" data-offer-pick="{{ opt.id }}">Policz wycenę <span aria-hidden="true">→</span></button>
+                    </article>
+                    {% endfor %}
+                </div>
+                <p class="offer-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>Bezpieczeństwo w standardzie.</b> Strony na Django z wbudowaną ochroną przed CSRF, SQL injection i XSS, szyfrowane HTTPS i kopie zapasowe w hostingu.</span></p>
+            </div>
+            <aside class="offer-drawer" data-offer-drawer aria-label="Wycena" inert>
+                <button type="button" class="offer-drawer-close" data-offer-close aria-label="Zamknij wycenę">×</button>
+                <span class="eyebrow">Wycena</span>
+                <h3 class="offer-drawer-title">Policz orientacyjną cenę</h3>
+                {% include 'core/_calc.html' with p='h' tiles=True %}
+            </aside>
+        </div>
+    </div>
+</section>

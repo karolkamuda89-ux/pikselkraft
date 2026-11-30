@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+.idea/
+.vscode/
+*.log
+.claude/
+.cache/
+
+# surowe grafiki i oryginaly PNG scen – zrodla do obrobki, strona uzywa wersji WebP (zostaja tylko lokalnie)
+pikselkraft_zdjecia/
+static/img/sceny/*.png

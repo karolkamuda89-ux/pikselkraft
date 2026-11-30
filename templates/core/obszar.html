@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}Strony internetowe Andrychów, Wadowice, Kęty, Kozy i okolice | {{ site_name }}{% endblock %}
+{% block description %}Tworzę strony internetowe dla firm z Andrychowa, Wadowic, Kęt, Kóz, Bielska-Białej, Oświęcimia i okolic, ze spotkaniem na miejscu. Zdalnie z całą Polską.{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Obszar działania</span>
+        <h1>Strony internetowe w okolicy Andrychowa</h1>
+        <p class="lead">Mieszkam w Inwałdzie koło Andrychowa. Z firmami z okolicy spotykam się na miejscu: pokazuję projekt na żywo i ustalamy szczegóły przy jednym stole.</p>
+        <div class="city-grid">
+            {% for c in cities %}
+            <a class="city-card" href="{% url 'core:city' c.slug %}"><b>Strony internetowe {{ c.name }}</b><span>{{ c.lead|truncatewords:18 }}</span></a>
+            {% endfor %}
+        </div>
+        <h2 class="seo-h2">Pozostałe miejscowości</h2>
+        <p>Działam też w: {{ nearby|join:", " }} oraz w miejscowościach gminy Andrychów: {{ gmina|join:", " }}.</p>
+        <h2 class="seo-h2">Cała Polska zdalnie</h2>
+        <p>Projekt omawiamy przez telefon albo wideo, a podgląd strony widzisz na bieżąco. Przykład: strona <a href="{% url 'core:cases' %}">Auto Szyby Pleszew</a> powstała w całości zdalnie.</p>
+        {% include 'core/_page_cta.html' %}
+    </div>
+</section>
+{% endblock %}

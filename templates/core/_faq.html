@@ -1,0 +1,10 @@
+{% comment %} Pytania i odpowiedzi (rozwijane). faq = [(pytanie, odpowiedz[, 'pricing'])] – 3. element dodaje link do
+   cennika (pomijany na samej stronie cennika: no_links=True) {% endcomment %}
+<div class="faq">
+    {% for item in faq %}
+    <details class="faq-item"{% if forloop.first %} open{% endif %}>
+        <summary>{{ item.0 }}</summary>
+        <p>{{ item.1 }}{% if item.2 == 'pricing' and not no_links %} <a href="{% url 'core:pricing' %}">Zobacz cennik →</a>{% endif %}</p>
+    </details>
+    {% endfor %}
+</div>

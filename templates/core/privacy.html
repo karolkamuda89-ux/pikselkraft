@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% comment %}Polityka prywatnosci – tresc do sprawdzenia przez Karola przed publikacja.{% endcomment %}
+
+{% block title %}Polityka prywatności | {{ site_name }}{% endblock %}
+{% block description %}Jak {{ site_name }} przetwarza dane przesłane formularzem kontaktowym.{% endblock %}
+{% block body_class %}page-text{% endblock %}
+
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Dokumenty</span>
+        <h1>Polityka prywatności</h1>
+
+        <h2>Kto przetwarza dane</h2>
+        <p>Administratorem danych jest {{ site_owner }} ({{ site_name }}), kontakt: <a href="mailto:{{ site_email }}">{{ site_email }}</a>, tel. {{ site_phone }}.</p>
+
+        <h2>Jakie dane i po co</h2>
+        <p>Dane z formularza kontaktowego (imię, e-mail, telefon, nazwa firmy, treść wiadomości i wybór z kalkulatora) przetwarzam wyłącznie po to, żeby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. a i b RODO).</p>
+
+        <h2>Jak długo</h2>
+        <p>Dane przechowuję przez czas potrzebny do obsługi zapytania, a jeśli dojdzie do współpracy – przez czas jej trwania i wymagany przepisami okres przechowywania dokumentów.</p>
+
+        <h2>Twoje prawa</h2>
+        <p>Masz prawo dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania, przeniesienia oraz cofnięcia zgody w dowolnym momencie. Możesz też złożyć skargę do Prezesa UODO.</p>
+
+        <h2>Pliki cookies</h2>
+        <p>Strona używa tylko niezbędnego ciasteczka zabezpieczającego formularz (CSRF). Nie używam ciasteczek reklamowych ani analitycznych.</p>
+    </div>
+</section>
+{% endblock %}

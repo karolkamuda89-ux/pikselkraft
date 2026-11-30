@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+{% comment %}
+  Strona glowna (one page). Kolejnosc: historia (sceny: oferta = planety, realizacje = flagi, wycena = oferta po ostatniej scenie)
+  -> proces -> o mnie -> kontakt.
+  Teksty to propozycje do poprawienia. Efekty:
+    - historia: pelnoekranowe sceny z obiektami (core/scenes.json, static/js/story.js; ustawianie: /?edycja=1),
+    - kalkulator, podglad projektow, pikselowe przejscia: static/js/main.js.
+{% endcomment %}
+
+{% block title %}Strony internetowe Andrychów, Wadowice, Kęty – dla małych firm | Pikselkraft{% endblock %}
+{% block description %}Projektuję i koduję szybkie strony internetowe dla firm z Andrychowa, Wadowic, Kęt, Kóz i okolic, a zdalnie z całej Polski. Od 800 zł, panel do edycji, płatność po akceptacji projektu.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block extra_head %}
+{# tlo pierwszej sceny pobierane od razu z naglowka (zanim przegladarka dojdzie do historii) – wersja dla danego ekranu #}
+{% with s0=scenes.0 %}{% for o in s0.objects %}{% if o.cover %}
+<link rel="preload" as="image" href="{% static o.src %}" fetchpriority="high"{% if o.src_m %} media="(min-width: 720px) and (min-aspect-ratio: 4/5)"{% endif %}>
+{% if o.src_m %}<link rel="preload" as="image" href="{% static o.src_m %}" fetchpriority="high" media="(max-width: 719px), (max-aspect-ratio: 4/5)">{% endif %}
+{% endif %}{% endfor %}{% endwith %}
+{% endblock %}
+
+{% block content %}
+{# ================= HISTORIA (sceny) ================= #}
+{% include 'core/_story.html' %}
+
+<div class="px-divider" aria-hidden="true"></div>
+
+
+{% comment %} Oferta, realizacje i wycena sa w historii (planety, flagi, oferta z wycena – core/_story.html).
+   Tu zostaje okno podgladu calego projektu (otwierane z flag) i dane cennika dla kalkulatora. {% endcomment %}
+<dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+        <div class="pd-head">
+            <div class="pd-title">
+                <h3 id="project-dialog-title" data-pd-name></h3>
+                <p data-pd-summary></p>
+            </div>
+            <div class="pd-tabs" role="group" aria-label="Widok">
+                <button type="button" data-pd-view="desktop" aria-pressed="true">Komputer</button>
+                <button type="button" data-pd-view="mobile" aria-pressed="false">Telefon</button>
+            </div>
+            <a class="btn btn-sm" data-pd-url target="_blank" rel="noopener">Odwiedź stronę ↗</a>
+            <button type="button" class="pd-close" data-pd-close aria-label="Zamknij podgląd">×</button>
+        </div>
+        <div class="pd-body" data-lenis-prevent>
+            <div class="pd-frame" data-pd-frame>
+                <div class="pd-bar" aria-hidden="true"><i></i><i></i><i></i><span data-pd-host></span></div>
+                <div class="pd-shots" data-pd-shots></div>
+            </div>
+        </div>
+    </dialog>
+    {{ projects|json_script:"projects-data" }}
+{{ pricing|json_script:"pricing-data" }}
+
+{# ================= PROCES ================= #}
+<section class="section section-alt" id="proces">
+    <div class="container">
+        <span class="eyebrow">Jak pracuję</span>
+        <h2 class="reveal">Od rozmowy do gotowej strony</h2>
+        <ol class="steps">
+            <li class="reveal"><span class="step-num">01</span><h3>Rozmowa</h3><p>Opowiadasz o firmie i klientach. Ustalamy zakres i&nbsp;cenę.</p></li>
+            <li class="reveal"><span class="step-num">02</span><h3>Projekt</h3><p>Pokazuję pierwszą wersję. Płacisz pierwszą część dopiero, gdy Ci się podoba.</p></li>
+            <li class="reveal"><span class="step-num">03</span><h3>Kodowanie</h3><p>Buduję stronę, dopracowujemy szczegóły i&nbsp;teksty.</p></li>
+            <li class="reveal"><span class="step-num">04</span><h3>Wdrożenie</h3><p>Podpinam domenę, pocztę i&nbsp;wizytówkę Google. Przez 30 dni poprawiam za darmo.</p></li>
+        </ol>
+    </div>
+</section>
+
+<div class="px-divider" aria-hidden="true"></div>
+
+{# ================= O MNIE ================= #}
+<section class="section" id="o-mnie">
+    <div class="container about">
+        <div class="about-avatar reveal" aria-hidden="true"><span>KK</span></div>
+        <div>
+            <span class="eyebrow">O mnie</span>
+            <h2 class="reveal">Cześć, jestem {{ site_owner }}</h2>
+            <p class="reveal">Robię strony dla  firm: warsztatów, gabinetów, biur nieruchomości i&nbsp;obiektów noclegowych. Sam projektuję, koduję i&nbsp;wdrażam, więc rozmawiasz z&nbsp;jedną osobą od początku do końca.</p>
+            <p class="reveal">Mieszkam w Inwałdzie koło Andrychowa. Z firmami z <a href="{% url 'core:city' 'andrychow' %}">Andrychowa</a>, <a href="{% url 'core:city' 'wadowice' %}">Wadowic</a>, <a href="{% url 'core:city' 'kety' %}">Kęt</a>, <a href="{% url 'core:city' 'kozy' %}">Kóz</a>, <a href="{% url 'core:city' 'bielsko-biala' %}">Bielska-Białej</a> i <a href="{% url 'core:city' 'krakow' %}">Krakowa</a> spotykam się na miejscu, z resztą Polski pracuję zdalnie.</p>
+            <p class="reveal">Studiuję informatykę i&nbsp;mam zdane oba egzaminy zawodowe technika informatyka. Na koncie mam już strony dla restauracji, warsztatu, biura nieruchomości i&nbsp;domu w&nbsp;górach. Zobacz <a href="{% url 'core:cases' %}">moje realizacje</a>.</p>
+            <p class="reveal">Jestem kontaktowy i&nbsp;terminowy: odpisuję najpóźniej następnego dnia roboczego, a&nbsp;termin oddania strony zapisujemy w&nbsp;umowie.</p>
+            <p class="reveal">Strona ma dobrze wyglądać, ale ważniejsze jest dla mnie, żeby szybko działała na telefonie i&nbsp;prowadziła klientów do kontaktu z&nbsp;Tobą.</p>
+            {# krotkie fakty na pierwszy rzut oka #}
+            <ul class="about-facts reveal">
+                <li>Student informatyki</li>
+                <li>Oba egzaminy zawodowe zdane</li>
+                <li><a href="{% url 'core:cases' %}">Realizacje dla firm z różnych branż</a></li>
+                <li>Odpowiedź w&nbsp;1 dzień roboczy</li>
+                <li>Termin w&nbsp;umowie</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="px-divider" aria-hidden="true"></div>
+
+{# ================= KONTAKT ================= #}
+<section class="section section-alt" id="kontakt">
+    <div class="container contact">
+        <div>
+            <span class="eyebrow">Kontakt</span>
+            <h2 class="reveal">Napisz do mnie</h2>
+            <p class="lead reveal">Odpowiadam najpóźniej następnego dnia roboczego. Wolisz porozmawiać? Zadzwoń.</p>
+            <p class="remote-note reveal"><b>Pracuję w całej Polsce.</b> Z firmami z okolic Andrychowa spotykam się na miejscu, z pozostałymi rozmawiam przez telefon albo wideo, a podgląd strony widzisz na bieżąco.</p>
+            <ul class="contact-list">
+                <li><a href="{{ site_phone_href }}">tel. {{ site_phone }}</a></li>
+                <li><a href="mailto:{{ site_email }}">{{ site_email }}</a></li>
+            </ul>
+        </div>
+
+        <form method="post" action="{% url 'core:home' %}#kontakt" class="contact-form" novalidate>
+            {% csrf_token %}
+            {% if messages %}{% for m in messages %}<p class="form-success" role="status">{{ m }}</p>{% endfor %}{% endif %}
+            {% for error in contact_form.non_field_errors %}<p class="form-error" role="alert">{{ error }}</p>{% endfor %}
+
+            <div class="form-row">
+                {% include 'core/_field.html' with field=contact_form.name %}
+                {% include 'core/_field.html' with field=contact_form.company %}
+            </div>
+            <div class="form-row">
+                {% include 'core/_field.html' with field=contact_form.email %}
+                {% include 'core/_field.html' with field=contact_form.phone %}
+            </div>
+            {% include 'core/_field.html' with field=contact_form.message %}
+
+            {# Pulapka na boty – ukryta w CSS #}
+            <div class="hp" aria-hidden="true">{{ contact_form.website.label_tag }}{{ contact_form.website }}</div>
+            <input type="hidden" name="started" value="{{ contact_form.started_token }}">
+
+            <label class="consent{% if contact_form.consent.errors %} has-error{% endif %}">
+                {{ contact_form.consent }}
+                <span>{{ contact_form.consent.label }} <a href="{% url 'core:privacy' %}">Polityka prywatności</a>.</span>
+            </label>
+            {% for error in contact_form.consent.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+
+            <button type="submit" class="btn btn-lg">Wyślij wiadomość</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/story.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+{% endblock %}

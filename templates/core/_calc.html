@@ -1,0 +1,92 @@
+{% comment %} Kalkulator wyceny w trzech krokach: 1) pakiet, 2) narzedzia, 3) dane kontaktowe (obsluga: static/js/main.js).
+   Krok 3 to krotki formularz (telefon, e-mail, wiadomosc, zgoda) wysylany w tle do widoku strony glownej –
+   te same zabezpieczenia przed spamem co glowny formularz (imie i nazwisko, telefon albo e-mail, zgoda).
+   p = przedrostek nazw pol (kazdy kalkulator ma wlasna grupe radiowa); reveal = animacja wejscia sekcji.
+   tiles = krokiem 1 sa kafelki pakietow obok (oferta w historii): kalkulator pokazuje tylko narzedzia,
+   a "Pakiet" / "Zmien pakiet" wraca do kafelkow. {% endcomment %}
+<div class="calc{% if reveal %} reveal{% endif %}" data-calc data-step="{% if tiles %}2{% else %}1{% endif %}"{% if tiles %} data-calc-tiles{% endif %}>
+    <ol class="calc-steps" aria-label="Kroki wyceny">
+        <li><button type="button" data-calc-goto="1" aria-current="step"><b>1</b> Pakiet</button></li>
+        <li><button type="button" data-calc-goto="2"><b>2</b> Narzędzia</button></li>
+        <li><button type="button" data-calc-goto="3"><b>3</b> Dane</button></li>
+    </ol>
+    <fieldset class="calc-group" data-calc-step="1">
+        <legend>Wybierz pakiet</legend>
+        <div class="calc-options">
+            {% for opt in base_options %}
+            <label class="calc-option">
+                <input type="radio" name="calc-base-{{ p }}" data-calc-base value="{{ opt.id }}" {% if forloop.counter == 2 %}checked{% endif %}>
+                <span><strong>{{ opt.label }}</strong><small>{{ opt.hint }}</small></span>
+            </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+    <fieldset class="calc-group" data-calc-step="2">
+        <legend>Dobierz narzędzia</legend>
+        {# podpowiedz pod naglowkiem: ile narzedzi wybrano (main.js) #}
+        <p class="calc-note" data-calc-note aria-live="polite"></p>
+        <div class="calc-options">
+            {% for addon in addons %}
+            <label class="calc-option calc-addon">
+                <input type="checkbox" name="calc-addon-{{ p }}" data-calc-addon value="{{ addon.id }}">
+                {# ceny pojedynczych narzedzi ukryte – kalkulator jest orientacyjny, liczy sie kwota "od" na dole #}
+                <span><strong>{{ addon.label }}</strong>{% if addon.info %}<em class="calc-info">{{ addon.info }}</em>{% endif %}</span>
+            </label>
+            {% endfor %}
+        </div>
+        {# wlasne narzedzie: tekst trafia do wiadomosci w formularzu kontaktowym (main.js) #}
+        <label class="calc-custom">
+            <span><strong>Nie ma tu narzędzia, którego potrzebujesz?</strong> Napisz, czego szukasz. Na pewno to ogarniemy.</span>
+            <input type="text" data-calc-custom maxlength="200" placeholder="np. sklep z voucherami, integracja z Booksy">
+        </label>
+    </fieldset>
+    <div class="calc-group calc-contact" data-calc-step="3">
+        <form class="calc-form" id="calc-form-{{ p }}" data-calc-form method="post" action="{% url 'core:home' %}" novalidate>
+            {% csrf_token %}
+            <p class="calc-form-title">Zostaw kontakt</p>
+            <p class="calc-note">Odpiszę z dokładną wyceną najpóźniej następnego dnia roboczego. Wystarczy telefon albo e-mail.
+                Wolisz od razu porozmawiać? Zadzwoń: <a href="{{ site_phone_href }}">{{ site_phone }}</a></p>
+            <div class="form-field" data-field="name">
+                <label for="calc-name-{{ p }}">Imię i nazwisko <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" name="name" id="calc-name-{{ p }}" autocomplete="name" placeholder="Jan Kowalski">
+            </div>
+            <input type="hidden" name="zrodlo" value="kalkulator">
+            <input type="hidden" name="calc_base" data-calc-form-base>
+            <input type="hidden" name="calc_addons" data-calc-form-addons>
+            <input type="hidden" name="started" value="{{ contact_form.started_token }}">
+            <div class="hp" aria-hidden="true"><label for="calc-website-{{ p }}">Strona WWW</label><input type="text" name="website" id="calc-website-{{ p }}" tabindex="-1" autocomplete="off"></div>
+            <div class="form-row">
+                <div class="form-field" data-field="phone">
+                    <label for="calc-phone-{{ p }}">Telefon</label>
+                    <input type="text" name="phone" id="calc-phone-{{ p }}" autocomplete="tel" inputmode="tel" placeholder="600 000 000">
+                </div>
+                <div class="form-field" data-field="email">
+                    <label for="calc-email-{{ p }}">E-mail</label>
+                    <input type="email" name="email" id="calc-email-{{ p }}" autocomplete="email" placeholder="jan@firma.pl">
+                </div>
+            </div>
+            <div class="form-field" data-field="message">
+                <label for="calc-message-{{ p }}">Wiadomość <small>(opcjonalnie)</small></label>
+                <textarea name="message" id="calc-message-{{ p }}" rows="3" placeholder="Czym się zajmujesz? Masz już stronę albo domenę?"></textarea>
+            </div>
+            <label class="consent" data-field="consent">
+                <input type="checkbox" name="consent">
+                <span>{{ contact_form.consent.label }} <a href="{% url 'core:privacy' %}" target="_blank" rel="noopener">Polityka prywatności</a>.</span>
+            </label>
+            <p class="form-error" data-calc-form-error role="alert" hidden></p>
+        </form>
+        <div class="calc-thanks" data-calc-thanks hidden>
+            <p class="calc-thanks-title">Dzięki, zapytanie dotarło!</p>
+            <p>Odezwę się najpóźniej następnego dnia roboczego z dokładną wyceną.</p>
+        </div>
+    </div>
+    <div class="calc-result">
+        <p class="calc-label">Orientacyjnie</p>
+        <p class="calc-total" data-calc-total>od 1100 zł</p>
+        <p class="calc-picked" data-calc-picked></p>
+        <button type="button" class="btn btn-lg" data-calc-next>Dalej <span aria-hidden="true">→</span></button>
+        <button type="submit" class="btn btn-lg" form="calc-form-{{ p }}" data-calc-submit>Wyślij zapytanie</button>
+        <button type="button" class="calc-back" data-calc-goto="1"><span aria-hidden="true">←</span> Zmień pakiet</button>
+        <button type="button" class="calc-back calc-back-tools" data-calc-goto="2"><span aria-hidden="true">←</span> Wróć do narzędzi</button>
+    </div>
+</div>

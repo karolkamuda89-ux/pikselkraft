@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}Realizacje – strony internetowe dla firm | {{ site_name }}{% endblock %}
+{% block description %}Strony, które zaprojektowałem i zakodowałem: restauracja z zamówieniami online (Andrychów), biuro nieruchomości z panelem ofert, warsztat, dom do wynajęcia w górach.{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Realizacje</span>
+        <h1>Strony, które zrobiłem</h1>
+        <p class="lead">Każdą zaprojektowałem od zera i zakodowałem sam, od restauracji z zamówieniami online po biuro nieruchomości z panelem do ofert.</p>
+        {% for c in cases %}
+        <article class="case">
+            <p class="case-meta">{{ c.kind }} · {{ c.place }}</p>
+            <h2>{{ c.name }}</h2>
+            <p>{{ c.summary }}</p>
+            {% if c.points %}<ul class="offer-features">{% for p in c.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+            <p class="case-links"><a href="{% url 'core:home' %}#realizacje">Zobacz całą stronę</a>{% if c.url %} · <a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.url|cut:"https://"|cut:"/" }} ↗</a>{% endif %}</p>
+        </article>
+        {% endfor %}
+        {% include 'core/_page_cta.html' with cta_title="Chcesz podobną stronę?" %}
+    </div>
+</section>
+{% endblock %}

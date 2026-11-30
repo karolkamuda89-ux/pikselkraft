@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}{{ city.title }}{% endblock %}
+{% block description %}{{ city.description }}{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <nav class="crumbs" aria-label="Jesteś tutaj"><a href="{% url 'core:area' %}">Obszar działania</a> › {{ city.name }}</nav>
+        <span class="eyebrow">{{ city.name }}</span>
+        <h1>Strony internetowe {{ city.name }}</h1>
+        <p class="lead">{{ city.lead }}</p>
+        {% for h, p in city.sections %}<h2 class="seo-h2">{{ h }}</h2><p>{{ p }}</p>{% endfor %}
+
+        {% if case %}
+        <article class="case case-inline">
+            <p class="case-meta">Realizacja · {{ case.kind }} · {{ case.place }}</p>
+            <h3>{{ case.name }}</h3>
+            <p>{{ case.summary }}</p>
+            <p class="case-links"><a href="{% url 'core:cases' %}">Wszystkie realizacje</a></p>
+        </article>
+        {% endif %}
+
+        <a class="pricing-link" href="{% url 'core:pricing' %}">
+            <span><b>Pakiety i ceny</b>Wszystkie pakiety, narzędzia oraz hosting i opiekę z cenami opisałem w jednym miejscu. Są takie same dla każdej miejscowości.</span>
+            <i aria-hidden="true">Zobacz cennik →</i>
+        </a>
+
+        <h2 class="seo-h2">Pytania firm {{ city.loc }}</h2>
+        {% include 'core/_faq.html' with faq=city.faq %}
+
+        <p class="remote-note"><b>Nie jesteś z okolicy?</b> Pracuję zdalnie z firmami z całej Polski. Rozmawiamy przez telefon albo wideo, a podgląd strony widzisz na bieżąco.</p>
+        <p class="seo-more">Pracuję też w: {% for o in others %}<a href="{% url 'core:city' o.slug %}">{{ o.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %} i <a href="{% url 'core:area' %}">okolicznych miejscowościach</a>.</p>
+        {% include 'core/_page_cta.html' %}
+    </div>
+</section>
+{% endblock %}

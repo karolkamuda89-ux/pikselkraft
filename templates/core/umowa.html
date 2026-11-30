@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% comment %}Wzor umowy – tresc w core/umowa.py; plik do pobrania: scripts/wzor_umowy_docx.py -> static/docs/{% endcomment %}
+
+{% block title %}Wzór umowy | {{ site_name }}{% endblock %}
+{% block description %}Wzór umowy o wykonanie strony internetowej: zakres, terminy, poprawki, prawa autorskie, opieka i dane osobowe.{% endblock %}
+{% block body_class %}page-text{% endblock %}
+
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Dokumenty</span>
+        <h1>Wzór umowy</h1>
+        <p class="lead">{{ lead }}</p>
+        <p><a class="btn" href="{% static 'docs/wzor-umowy-pikselkraft.docx' %}" download>Pobierz wzór (.docx)</a></p>
+
+        <article class="contract">
+            <h2 class="contract-title">{{ title }}</h2>
+            {% for line in parties %}<p>{{ line }}</p>{% endfor %}
+            {% for heading, items in sections %}
+            <h3>{{ heading }}</h3>
+            <ol>
+                {% for item in items %}
+                <li>{{ item.text }}{% if item.points %}<ol type="a">{% for p in item.points %}<li>{{ p }}</li>{% endfor %}</ol>{% endif %}</li>
+                {% endfor %}
+            </ol>
+            {% endfor %}
+            <p class="contract-sign"><span>Zleceniodawca</span><span>Zleceniobiorca</span></p>
+        </article>
+        <p class="note">{{ note }}</p>
+    </div>
+</section>
+{% endblock %}

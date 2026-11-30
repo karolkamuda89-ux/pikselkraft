@@ -1,0 +1,206 @@
+"""Testy strony. Uruchomienie: python manage.py test"""
+import time
+
+from django.core import mail
+from django.test import TestCase
+from django.urls import reverse
+
+from . import pricing
+from .forms import make_started_token
+from .models import ContactMessage
+
+
+class PagesTests(TestCase):
+    def test_home_page_returns_200(self):
+        response = self.client.get(reverse('core:home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'href="tel:+48531210548"')
+
+    def test_privacy_robots_sitemap(self):
+        self.assertEqual(self.client.get(reverse('core:privacy')).status_code, 200)
+        self.assertContains(self.client.get('/robots.txt'), 'Sitemap:')
+        self.assertContains(self.client.get('/sitemap.xml'), '<urlset')
+
+
+class ContactFormTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()   # limit wysylek z jednego IP nie moze przechodzic miedzy testami
+
+    def post(self, **extra):
+        data = {
+            'name': 'Jan', 'email': 'jan@firma.pl', 'phone': '', 'company': '', 'message': 'Potrzebuję strony',
+            'consent': 'on',
+            # znacznik sprzed 10 s (czlowiek) albo z tej chwili (bot – zbyt szybka wysylka)
+            'started': make_started_token(time.time() if extra.pop('fast', False) else time.time() - 10),
+            'calc_base': 'firmowa', 'calc_addons': 'blog,jezyk',
+        }
+        headers = {k: extra.pop(k) for k in list(extra) if k.startswith('HTTP_')}   # naglowki, nie pola formularza
+        data.update(extra)
+        return self.client.post(reverse('core:home'), data, **headers)
+
+    def test_valid_message_is_saved_with_server_side_estimate(self):
+        response = self.post()
+        self.assertRedirects(response, '/#kontakt', fetch_redirect_response=False)
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.estimate, 'Strona firmowa + Druga wersja językowa + Blog / aktualności – od 1800 zł')
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_services_and_care_are_saved(self):
+        self.post(extras=['przebudowa', 'seo-start'], care='opieka')
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.services, 'Usługi: Przebudowa istniejącej strony, Audyt SEO i wizytówka Google; Po starcie: Opieka')
+        self.assertIn('Po starcie: Opieka', mail.outbox[0].body)
+
+    def test_message_optional_when_something_picked(self):
+        self.post(message='', calc_addons='')
+        self.assertEqual(ContactMessage.objects.get().estimate, 'Strona firmowa – od 1100 zł')
+
+    def test_message_required_when_nothing_picked(self):
+        response = self.post(message='', calc_base='', calc_addons='')
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_calculator_step3_in_background(self):
+        # krok 3 kalkulatora: wysylka w tle -> JSON; zapis z pakietem i narzedziami, wiadomosc opcjonalna
+        response = self.post(name='Jan Kowalski', message='', zrodlo='kalkulator', calc_addons='blog',
+                             HTTP_X_REQUESTED_WITH='fetch')
+        self.assertEqual(response.json(), {'ok': True})
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.name, 'Jan Kowalski')
+        self.assertEqual(msg.estimate, 'Strona firmowa + Blog / aktualności – od 1400 zł')
+
+    def test_calculator_step3_errors_as_json(self):
+        response = self.post(name='', email='', phone='', zrodlo='kalkulator', HTTP_X_REQUESTED_WITH='fetch')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('email', response.json()['errors'])
+        self.assertIn('name', response.json()['errors'])   # imie i nazwisko wymagane takze w kalkulatorze
+
+    def test_main_form_still_requires_name(self):
+        response = self.post(name='')
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_email_or_phone_required(self):
+        response = self.post(email='')
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_honeypot_is_silently_dropped(self):
+        response = self.post(website='http://spam')
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_too_fast_submit_is_silently_dropped(self):
+        self.post(fast=True)
+        self.assertFalse(ContactMessage.objects.exists())
+
+
+class PricingTests(TestCase):
+    def test_shop_is_individual(self):
+        self.assertIn('wycena indywidualna', pricing.describe('sklep', []))
+
+    def test_tools_have_no_limit(self):
+        # kazdy pakiet przyjmuje dowolna liczbe narzedzi, a kwote liczy serwer
+        ids = [a['id'] for a in pricing.ADDONS]
+        counted = pricing.describe('firmowa', ids).split(' – ')[0].count(' + ')
+        self.assertEqual(counted, len(ids))
+        self.assertEqual(pricing.describe('landing', ['blog']), 'Strona-wizytówka (landing) + Blog / aktualności – od 1100 zł')
+
+    def test_care_plans_have_all_periods(self):
+        # kazdy plan opieki ma cene dla kazdego okresu, a dluzszy okres nie jest drozszy w przeliczeniu na miesiac
+        for plan in pricing.care_table():
+            monthly = [p['monthly'] for p in plan['price_list']]
+            self.assertEqual(len(monthly), len(pricing.CARE_PERIODS))
+            self.assertEqual(monthly, sorted(monthly, reverse=True))
+
+    def test_unknown_base_gives_empty(self):
+        self.assertEqual(pricing.describe('cos', ['blog']), '')
+
+
+class ScenesTests(TestCase):
+    def test_home_renders_scenes(self):
+        response = self.client.get(reverse('core:home'))
+        self.assertContains(response, 'data-story')
+        self.assertContains(response, 'class="scene')
+
+    def test_clean_drops_unsafe_paths_and_clamps_numbers(self):
+        from .scenes import clean
+        out = clean([{'title': 'a', 'objects': [
+            {'src': '../settings.py', 'x': 1},
+            {'src': 'img/sceny/rakieta.webp', 'x': 999, 'depth': 5, 'blend': 'zle', 'role': 'rocket'},
+        ]}])
+        self.assertEqual(len(out[0]['objects']), 1)
+        obj = out[0]['objects'][0]
+        self.assertEqual((obj['x'], obj['depth'], obj['blend'], obj['role']), (200, 1, '', 'rocket'))
+
+    def test_offer_and_project_only_from_known_ids(self):
+        from .scenes import clean
+        out = clean([{'title': 'a', 'intro': 'arrive', 'outro': 'depart', 'objects': [
+            {'src': 'img/a.webp', 'offer': 'landing', 'project': 'nieznany'},
+            {'src': 'img/b.webp', 'offer': 'nieznany', 'project': 'sole'},
+        ]}])
+        a, b = out[0]['objects']
+        self.assertEqual((a['offer'], a['project'], b['offer'], b['project']), ('landing', '', '', 'sole'))
+        self.assertEqual((out[0]['intro'], out[0]['outro']), ('arrive', 'depart'))
+
+    def test_home_shows_prices_from_pricing(self):
+        # ceny na ksiezycach pochodza z cennika, nie z pliku scen
+        from .pricing import BASE_OPTIONS
+        html = self.client.get(reverse('core:home')).content.decode()
+        self.assertIn(f"od {BASE_OPTIONS[0]['price']} zł", html)
+        self.assertIn('data-project="sole"', html)
+
+    def test_contract_page_and_footer_link(self):
+        # wzor umowy: podstrona z paragrafami i link w stopce kazdej strony
+        html = self.client.get(reverse('core:contract')).content.decode()
+        self.assertIn('Prawa autorskie', html)
+        self.assertIn('wzor-umowy-pikselkraft.docx', html)
+        self.assertIn(reverse('core:contract'), self.client.get(reverse('core:home')).content.decode())
+
+    def test_mobile_cards_for_offer_and_projects(self):
+        # sceny z pakietami i realizacjami maja karty dla telefonu
+        html = self.client.get(reverse('core:home')).content.decode()
+        self.assertIn('data-cards="offer"', html)
+        self.assertIn('data-cards="projects"', html)
+        self.assertIn('data-offer-open="landing"', html)
+
+    def test_save_endpoint_disabled_without_debug(self):
+        # testy dzialaja z DEBUG=False – tak jak serwer produkcyjny
+        response = self.client.post(reverse('core:scenes_save'), '{"scenes": []}', content_type='application/json')
+        self.assertEqual(response.status_code, 404)
+
+
+class SeoTests(TestCase):
+    def test_seo_pages_render_with_h1(self):
+        for name, args in [('core:pricing', []), ('core:cases', []), ('core:faq', []), ('core:area', []),
+                           ('core:shop', []), ('core:city', ['andrychow']), ('core:city', ['kety'])]:
+            html = self.client.get(reverse(name, args=args)).content.decode()
+            self.assertIn('<h1>', html, name)
+            self.assertIn('application/ld+json', html, name)
+
+    def test_city_pages_are_unique_and_unknown_city_404(self):
+        a = self.client.get(reverse('core:city', args=['andrychow'])).content.decode()
+        w = self.client.get(reverse('core:city', args=['wadowice'])).content.decode()
+        self.assertIn('Strony internetowe Andrychów', a)
+        self.assertIn('Sajgon', a)
+        self.assertNotIn('Sajgon przy ul. Krakowskiej', w)      # tresc miast nie jest kopia z podmieniona nazwa
+        self.assertEqual(self.client.get('/strony-internetowe-warszawa/').status_code, 404)
+
+    def test_structured_data_is_valid_json(self):
+        import json, re
+        html = self.client.get(reverse('core:city', args=['wadowice'])).content.decode()
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, flags=re.S)
+        types = [json.loads(b)['@type'] for b in blocks]
+        self.assertIn('ProfessionalService', types)
+        self.assertIn('FAQPage', types)
+        self.assertIn('BreadcrumbList', types)
+
+    def test_robots_llms_and_sitemap(self):
+        robots = self.client.get('/robots.txt').content.decode()
+        self.assertIn('OAI-SearchBot', robots)
+        self.assertIn('Sitemap:', robots)
+        self.assertIn('od 800 zł', self.client.get('/llms.txt').content.decode())
+        sitemap = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('/strony-internetowe-kozy/', sitemap)
+        self.assertIn('/cennik/', sitemap)

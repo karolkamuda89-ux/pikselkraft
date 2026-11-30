@@ -1,0 +1,25 @@
+# Usluga systemd uruchamiajaca strone (Gunicorn + Django).
+# Instalacja: cp deploy/pikselkraft.service /etc/systemd/system/ && systemctl enable --now pikselkraft
+[Unit]
+Description=Strona pikselkraft.pl (Gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=pikselkraft
+# grupa www-data: nginx moze laczyc sie z gniazdem Gunicorna
+Group=www-data
+WorkingDirectory=/home/pikselkraft/app
+RuntimeDirectory=pikselkraft
+# 2 procesy wystarcza dla strony-wizytowki; serwer dzielony z szybypleszew.pl i api bota
+ExecStart=/home/pikselkraft/app/venv/bin/gunicorn config.wsgi:application \
+    --workers 2 \
+    --bind unix:/run/pikselkraft/gunicorn.sock \
+    --umask 007 \
+    --timeout 60 \
+    --access-logfile - \
+    --error-logfile -
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

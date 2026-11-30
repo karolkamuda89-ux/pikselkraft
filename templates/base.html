@@ -1,0 +1,114 @@
+{% load static %}
+{% comment %}
+  Szablon bazowy – wspolny dla wszystkich podstron (header z menu, stopka).
+  Podstrony rozszerzaja go przez {% extends 'base.html' %} i wypelniaja bloki:
+  title, description, body_class, content (opcjonalnie: robots, extra_head, scripts).
+  Dane marki ({{ site_phone }}, {{ site_email }}) pochodza z core/context_processors.py.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pikselkraft – strony internetowe dla małych firm | Karol Kamuda{% endblock %}</title>
+    <meta name="description" content="{% block description %}Projektuję i koduję szybkie, czytelne strony internetowe dla małych firm. Ceny od 800 zł, płatność dopiero po akceptacji projektu. Tel. {{ site_phone }}{% endblock %}">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    {% block robots %}{% endblock %}
+
+    {# Podglad linku przy udostepnianiu (Facebook, Messenger – Open Graph). Brakuje jeszcze img/og-image.jpg 1200x630 #}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ site_name }} – {{ site_tagline|lower }}">
+    <meta property="og:description" content="Szybkie, czytelne strony dla małych firm. Projekt od zera, wersja na telefon, pomoc przy wdrożeniu.">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:site_name" content="{{ site_name }}">
+    <meta property="og:locale" content="pl_PL">
+
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <meta name="theme-color" content="#0b0c0f">
+
+    {# czcionki: na iPhonie / Macu systemowa SF Pro (nic sie nie pobiera), gdzie indziej Inter z naszego serwera (static/fonts) #}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}{% if asset_v %}?v={{ asset_v }}{% endif %}">
+
+    {# Dane strukturalne dla Google i czatow AI (schema.org) – core/seo.py; podstrony dokladaja swoje w extra_head #}
+    {{ schema_org }}
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% url 'core:home' as home_url %}
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ home_url }}" class="brand" aria-label="{{ site_name }} – strona główna"><i aria-hidden="true"></i>{{ site_name }}</a>
+
+            {# telefon: sluchawka obok menu (numer jest tez w rozwijanym menu) #}
+            <a href="{{ site_phone_href }}" class="header-call" aria-label="Zadzwoń: {{ site_phone }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+            <button class="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Menu główne">
+                <ul>
+                    <li><a href="{{ home_url }}#oferta">Oferta</a></li>
+                    <li><a href="{{ home_url }}#realizacje">Realizacje</a></li>
+                    <li><a href="{{ home_url }}#wycena">Wycena</a></li>
+                    <li><a href="{{ home_url }}#o-mnie">O mnie</a></li>
+                </ul>
+                <a href="{{ site_phone_href }}" class="nav-phone" aria-label="Zadzwoń: {{ site_phone }}" title="Zadzwoń: {{ site_phone }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>{{ site_phone }}</a>
+                <a href="{{ home_url }}#kontakt" class="btn btn-sm">Napisz do mnie</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="{{ home_url }}" class="brand"><i aria-hidden="true"></i>{{ site_name }}</a>
+                <p class="footer-note">{{ site_tagline }}. Projekt, kod i wdrożenie: {{ site_owner }}.<br>Andrychów i okolice na miejscu, cała Polska zdalnie.</p>
+            </div>
+            <nav class="footer-cols" aria-label="Stopka">
+                <div>
+                    <h2>Oferta</h2>
+                    <a href="{% url 'core:pricing' %}">Cennik stron</a>
+                    <a href="{% url 'core:cases' %}">Realizacje</a>
+                    <a href="{% url 'core:shop' %}">Sklep internetowy i zamówienia online</a>
+                    <a href="{% url 'core:faq' %}">Pytania i odpowiedzi</a>
+                </div>
+                <div>
+                    <h2>Okolica</h2>
+                    <a href="{% url 'core:city' 'andrychow' %}">Strony internetowe Andrychów</a>
+                    <a href="{% url 'core:city' 'wadowice' %}">Strony internetowe Wadowice</a>
+                    <a href="{% url 'core:city' 'kety' %}">Strony internetowe Kęty</a>
+                    <a href="{% url 'core:city' 'kozy' %}">Strony internetowe Kozy</a>
+                    <a href="{% url 'core:city' 'bielsko-biala' %}">Strony internetowe Bielsko-Biała</a>
+                    <a href="{% url 'core:city' 'krakow' %}">Strony internetowe Kraków</a>
+                    <a href="{% url 'core:area' %}">Obszar działania</a>
+                </div>
+                <div>
+                    <h2>Kontakt</h2>
+                    <a href="{{ site_phone_href }}">tel. {{ site_phone }}</a>
+                    <a href="mailto:{{ site_email }}">{{ site_email }}</a>
+                    {% if site_facebook %}<a href="{{ site_facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
+                </div>
+            </nav>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; {% now "Y" %} {{ site_name }}</p>
+            <nav class="footer-docs" aria-label="Dokumenty">
+                <a href="{% url 'core:contract' %}">Wzór umowy</a>
+                <a href="{% url 'core:privacy' %}">Polityka prywatności</a>
+            </nav>
+        </div>
+    </footer>
+
+    {# GSAP 3.12.5 + ScrollTrigger (animacje) i Lenis 1.1.13 (plynne przewijanie) z wlasnego serwera (static/js/vendor):
+       bez dodatkowych polaczen z obcymi CDN na starcie i bez wysylania adresow IP odwiedzajacych do firm trzecich #}
+    <script src="{% static 'js/vendor/gsap.min.js' %}" defer></script>
+    <script src="{% static 'js/vendor/ScrollTrigger.min.js' %}" defer></script>
+    <script src="{% static 'js/vendor/lenis.min.js' %}" defer></script>
+    <script src="{% static 'js/main.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,6 @@
+Django>=6.0,<6.1
+# Serwer produkcyjny
+gunicorn>=23.0
+# Baza PostgreSQL na serwerze (adres w DATABASE_URL)
+psycopg[binary]>=3.2
+dj-database-url>=2.2
