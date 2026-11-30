@@ -22,6 +22,10 @@ urlpatterns = [
     # Weryfikacja wlasciciela domeny w Google Search Console (plik pobrany z Search Console, tresc 1:1)
     path('googleb6ce55e33ff219e7.html',
          lambda request: HttpResponse('google-site-verification: googleb6ce55e33ff219e7.html', content_type='text/html')),
+    # Weryfikacja Bing Webmaster Tools (musi zostac na stale)
+    path('BingSiteAuth.xml',
+         lambda request: HttpResponse('<?xml version="1.0"?>\n<users>\n\t<user>694AED4074EB54089D5D2F9A6BEF4528</user>\n</users>\n',
+                                      content_type='application/xml')),
     path('', include('core.urls')),
 ]
 
