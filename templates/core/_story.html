@@ -9,7 +9,9 @@
     <h1 class="visually-hidden">Strony internetowe dla firm: Andrychów, Wadowice, Kęty, Kozy i cała Polska</h1>
     <div class="story-stage">
         {% for scene in scenes %}
-        <div class="scene{% if forloop.first %} is-active{% endif %}" data-scene="{{ scene.id }}" data-title="{{ scene.title }}"{% if scene.title_m %} data-title-m="{{ scene.title_m }}"{% endif %} data-intro="{{ scene.intro }}" data-outro="{{ scene.outro }}" data-stars="{{ scene.stars }}" data-bg="{{ scene.bg }}"{% if scene.shade %} data-shade{% endif %}{% if scene.cta %} data-cta{% endif %}{% if scene.stay %} data-stay{% endif %}{% if scene.cards %} data-cards="{{ scene.cards }}"{% endif %}{% if scene.kicker %} data-kicker="{{ scene.kicker }}"{% endif %} style="background: {{ scene.bg }}">
+        <div class="scene{% if forloop.first %} is-active{% endif %}" data-scene="{{ scene.id }}" data-title="{{ scene.title }}"{% if scene.title_m %} data-title-m="{{ scene.title_m }}"{% endif %}{% if scene.blur_m %} data-blur-m="{{ scene.blur_m }}"{% endif %} data-intro="{{ scene.intro }}" data-outro="{{ scene.outro }}" data-stars="{{ scene.stars }}" data-bg="{{ scene.bg }}"{% if scene.shade %} data-shade{% endif %}{% if scene.cta %} data-cta{% endif %}{% if scene.stay %} data-stay{% endif %}{% if scene.cards %} data-cards="{{ scene.cards }}"{% endif %}{% if scene.kicker %} data-kicker="{{ scene.kicker }}"{% endif %} style="background: {{ scene.bg }}">
+            {% if scene.blur_m %}{# telefon: gotowe rozmyte tlo (lekki obrazek z wolnym ruchem) zamiast rozmywania calej sceny na zywo #}
+            <picture class="scene-blur" aria-hidden="true"><source media="(max-width: 719px), (max-aspect-ratio: 4/5)" data-srcset="{% static scene.blur_m %}"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></picture>{% endif %}
             <div class="scene-cam">
                 {# tla (cover) wypelniaja cala scene #}
                 {% for o in scene.objects %}{% if o.cover %}{% include 'core/_story_obj.html' with o=o n=forloop.counter first=forloop.parentloop.first %}{% endif %}{% endfor %}
@@ -29,10 +31,10 @@
                 {% if scene.cards %}{% comment %} tylko telefon: karty zamiast planet / flag (story.js, style .scene-cards) {% endcomment %}
                 <div class="scene-cards">
                     {% if scene.cards == 'offer' %}
-                    <p class="scene-cards-lead">Wybierz pakiet, żeby zobaczyć szczegóły:</p>
+                    <p class="scene-cards-lead">Stuknij pakiet, żeby zobaczyć szczegóły:</p>
                     {% for opt in base_options %}<button type="button" class="scene-card" data-offer-open="{{ opt.id }}"><b>{{ opt.label }}</b><span>{% if opt.price %}od {{ opt.price }} zł{% else %}wycena indywidualna{% endif %}</span></button>{% endfor %}
                     {% else %}
-                    <p class="scene-cards-lead">Wybierz projekt, żeby zobaczyć całą stronę:</p>
+                    <p class="scene-cards-lead">Stuknij projekt, żeby zobaczyć całą stronę:</p>
                     {% for p in scene.projects %}<button type="button" class="scene-card" data-project="{{ p.slug }}"><b>{{ p.name }}</b><span>zobacz projekt</span></button>{% endfor %}
                     {% endif %}
                 </div>

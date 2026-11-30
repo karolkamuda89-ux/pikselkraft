@@ -1158,7 +1158,7 @@
 
     function serialize() {
       return scenes.map(s => ({
-        id: s.dataset.scene, title: s.dataset.title || '', title_m: s.dataset.titleM || '', text: s.querySelector('.scene-text').textContent.trim(), text_m: s.querySelector('.scene-text--m')?.textContent.trim() || '',
+        id: s.dataset.scene, title: s.dataset.title || '', title_m: s.dataset.titleM || '', blur_m: s.dataset.blurM || '', text: s.querySelector('.scene-text').textContent.trim(), text_m: s.querySelector('.scene-text--m')?.textContent.trim() || '',
         bg: s.dataset.bg || '', intro: s.dataset.intro || '', outro: s.dataset.outro || '',
         shade: s.hasAttribute('data-shade'), stars: parseInt(s.dataset.stars, 10) || 0, cta: s.hasAttribute('data-cta'), stay: s.hasAttribute('data-stay'), kicker: s.dataset.kicker || '',
         objects: objs(s).map(o => {

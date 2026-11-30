@@ -108,6 +108,7 @@ def clean(data):
             'id': _text(raw.get('id'), 40) or f'scena-{len(scenes) + 1}',
             'title': _text(raw.get('title'), 120),
             'title_m': _text(raw.get('title_m'), 120),   # inny podzial na linie na telefon (opcjonalnie)
+            'blur_m': _text(raw.get('blur_m'), 200),     # telefon: gotowe rozmyte tlo sceny z kartami (zamiast blur na zywo)
             'text': _text(raw.get('text'), 400),
             'text_m': _text(raw.get('text_m'), 200),   # krotszy tekst na telefon (opcjonalnie)
             'bg': _text(raw.get('bg'), 300) or '#05070d',
@@ -128,14 +129,17 @@ def _words(line):
     """Linia tytulu -> slowa z wyroznieniem: ^wystrzel^ -> ogien, _dobra_ -> podkreslenie (style w style.css)."""
     out = []
     for w in line.split():
-        fx = ''
+        fx, after = '', ''
+        # znak interpunkcyjny za wyroznionym slowem (np. "_pakiet_,") – poza efektem, zeby nie byl podkreslony
+        while len(w) > 3 and w[-1] in '.,!?:;' and w[-2] in '^_~':
+            after, w = w[-1] + after, w[:-1]
         if len(w) > 2 and w[0] == w[-1] == '^':
             fx, w = 'fire', w[1:-1]
         elif len(w) > 2 and w[0] == w[-1] == '_':
             fx, w = 'underline', w[1:-1]
         elif len(w) > 2 and w[0] == w[-1] == '~':
             fx, w = 'orbit', w[1:-1]
-        out.append({'t': w, 'fx': fx})
+        out.append({'t': w, 'fx': fx, 'after': after})
     return out
 
 

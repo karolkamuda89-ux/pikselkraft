@@ -462,7 +462,8 @@
         }
       ],
       "stay": true,
-      "title_m": "wybierz swoją|~orbitę~"
+      "title_m": "wybierz _pakiet_,|który cię|interesuje",
+      "blur_m": "img/sceny/s3-rozmyte-m.webp"
     },
     {
       "id": "flagi",
@@ -594,7 +595,8 @@
           "mw": 36
         }
       ],
-      "title_m": "tu już wbiłem|flagi"
+      "title_m": "to moje|_realizacje_",
+      "blur_m": "img/sceny/s4-rozmyte-m.webp"
     },
     {
       "id": "baza",

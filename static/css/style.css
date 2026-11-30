@@ -1443,3 +1443,21 @@ h3 { font-size: 20px; font-weight: 800; }
     .case-devices .pr-laptop { width: 80%; }
     .case-devices .pr-phone { left: auto; right: 0; top: 30px; width: 24%; }
 }
+
+/* ---------- telefon, sceny z kartami: gotowe rozmyte tlo z wolnym ruchem ----------
+   Wczesniej cala scena (tlo, planety, flagi) byla rozmywana na zywo filtrem blur – przy kazdym ruchu warstw telefon
+   liczyl rozmycie od nowa (lag). Teraz to jeden lekki obrazek (3 KB) przesuwany przez karte graficzna. */
+.scene-blur { display: none; }
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+    .scene:has(.scene-blur) .scene-cam { display: none; }
+    .scene-blur { display: block; position: absolute; inset: 0; overflow: hidden; z-index: 0; background: #05070d; }
+    .scene-blur img {
+        width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; will-change: transform;
+        animation: blur-drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes blur-drift {
+        from { transform: scale(1.12) translate3d(-2.5%, -1.5%, 0); }
+        to { transform: scale(1.2) translate3d(2.5%, 1.5%, 0); }
+    }
+}
+@media (prefers-reduced-motion: reduce) { .scene-blur img { animation: none; } }
