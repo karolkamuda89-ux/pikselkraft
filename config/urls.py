@@ -5,6 +5,7 @@ Panel administracyjny Django jest pod /admin/, a adresy strony obsluguje aplikac
 from django.conf import settings
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
+from django.http import HttpResponse
 from django.urls import include, path
 
 from core.sitemaps import sitemaps
@@ -18,6 +19,9 @@ urlpatterns = [
     path('robots.txt', robots_txt, name='robots'),
     # Przegladarki same pytaja o /favicon.ico – przekierowujemy do ikonki w static/
     path('favicon.ico', favicon),
+    # Weryfikacja wlasciciela domeny w Google Search Console (plik pobrany z Search Console, tresc 1:1)
+    path('googleb6ce55e33ff219e7.html',
+         lambda request: HttpResponse('google-site-verification: googleb6ce55e33ff219e7.html', content_type='text/html')),
     path('', include('core.urls')),
 ]
 
