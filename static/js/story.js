@@ -207,7 +207,9 @@
         last = now;
         if (rate <= 0.01 && !P.length) { if (drawn) { ctx.clearRect(0, 0, W, H); drawn = false; } return; }
         // zrodlo: dysze rakiety (dol obrazka), liczone na biezaco, bo rakieta sie wznosi
-        const img = story.querySelector('.scene.is-active .obj-rocket .obj-img') || story.querySelector('.obj-rocket .obj-img');
+        let img = story.querySelector('.scene.is-active .obj-rocket .obj-img') || story.querySelector('.obj-rocket .obj-img');
+        // rakieta ukryta (np. telefon, scena z kartami) ma zerowy rozmiar – bez tego iskry lecialyby z rogu ekranu
+        if (img && !img.getBoundingClientRect().width) img = null;
         if (img && rate > 0.01) {
           const r = img.getBoundingClientRect(), st = stage.getBoundingClientRect();
           const x0 = r.left + r.width / 2 - st.left, y0 = r.top + r.height * 0.97 - st.top;
