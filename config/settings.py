@@ -143,7 +143,7 @@ SITE_TAGLINE = 'Strony internetowe dla małych firm'
 SITE_OWNER = 'Karol Kamuda'
 SITE_PHONE = '531 210 548'   # w formie do wyswietlania; link tel: z +48 tworzy sie sam
 SITE_EMAIL = os.environ.get('SITE_EMAIL', 'kontakt.pikselkraft@gmail.com')   # bez skrzynki w domenie (decyzja 2026-11-30)
-SITE_FACEBOOK = ''           # adres fanpage'a, gdy powstanie (puste = ikona sie nie wyswietla)
+SITE_FACEBOOK = 'https://www.facebook.com/profile.php?id=61596952387090'   # fanpage (gdy bedzie nazwa @pikselkraft – podmienic na facebook.com/pikselkraft)
 
 # Google Ads: tag Google i konwersje (identyfikatory sa publiczne – i tak widac je w kodzie strony).
 # Tag laduje sie dopiero po zgodzie w pasku cookies (static/js/consent.js). Lokalnie (DEBUG) domyslnie wylaczony.
