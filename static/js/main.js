@@ -178,6 +178,7 @@
             calc.classList.add('is-sent');
             form.hidden = true;
             calc.querySelector('[data-calc-thanks]').hidden = false;
+            if (window.pkConversion) window.pkConversion('form');   // Google Ads (static/js/consent.js)
             update();
             return;
           }

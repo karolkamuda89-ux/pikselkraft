@@ -1,0 +1,12 @@
+{# Pasek zgody na cookies + tag Google (Google Ads). Tag laduje sie dopiero po "Akceptuje" – logika w static/js/consent.js.
+   Identyfikatory z config/settings.py (GOOGLE_TAG_ID, ADS_SEND_TO_*). #}
+{% load static %}
+<div class="cookie-bar" data-cookie-bar role="dialog" aria-label="Zgoda na pliki cookies" hidden>
+    <p>Za Twoją zgodą wczytuję tag Google, żeby sprawdzać, czy reklamy przyprowadzają klientów. Bez zgody nic takiego się nie zapisuje. <a href="{% url 'core:privacy' %}#cookies">Szczegóły</a></p>
+    <div class="cookie-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Tylko niezbędne</button>
+        <button type="button" class="btn btn-sm" data-consent="granted">Akceptuję</button>
+    </div>
+</div>
+{{ google_tag|json_script:"google-tag" }}
+<script src="{% static 'js/consent.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>

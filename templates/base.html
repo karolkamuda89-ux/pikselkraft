@@ -17,7 +17,7 @@
 
     {# Podglad linku przy udostepnianiu (Facebook, Messenger – Open Graph) #}
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ site_name }} – {{ site_tagline|lower }}">
+    <meta property="og:title" content="{{ site_name }} – szybkie strony internetowe z SEO i GEO">
     <meta property="og:description" content="Szybkie, czytelne strony dla małych firm. Projekt od zera, wersja na telefon, pomoc przy wdrożeniu.">
     <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     <meta property="og:site_name" content="{{ site_name }}">
@@ -106,6 +106,7 @@
             <nav class="footer-docs" aria-label="Dokumenty">
                 <a href="{% url 'core:contract' %}">Wzór umowy</a>
                 <a href="{% url 'core:privacy' %}">Polityka prywatności</a>
+                {% if google_tag %}<button type="button" class="footer-cookie-btn" data-cookie-open>Ustawienia cookies</button>{% endif %}
             </nav>
         </div>
     </footer>
@@ -116,6 +117,7 @@
     <script src="{% static 'js/vendor/ScrollTrigger.min.js' %}" defer></script>
     <script src="{% static 'js/vendor/lenis.min.js' %}" defer></script>
     <script src="{% static 'js/main.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+    {% if google_tag %}{% include 'core/_consent.html' %}{% endif %}
     {% block scripts %}{% endblock %}
 </body>
 </html>

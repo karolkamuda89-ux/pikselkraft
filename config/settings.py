@@ -145,6 +145,13 @@ SITE_PHONE = '531 210 548'   # w formie do wyswietlania; link tel: z +48 tworzy 
 SITE_EMAIL = os.environ.get('SITE_EMAIL', 'kontakt.pikselkraft@gmail.com')   # bez skrzynki w domenie (decyzja 2026-11-30)
 SITE_FACEBOOK = ''           # adres fanpage'a, gdy powstanie (puste = ikona sie nie wyswietla)
 
+# Google Ads: tag Google i konwersje (identyfikatory sa publiczne – i tak widac je w kodzie strony).
+# Tag laduje sie dopiero po zgodzie w pasku cookies (static/js/consent.js). Lokalnie (DEBUG) domyslnie wylaczony.
+# ADS_SEND_TO_* = wartosc 'send_to' z fragmentu kodu zdarzenia konwersji, np. 'AW-123456789/AbCdEf'; puste = nie zliczamy.
+GOOGLE_TAG_ID = os.environ.get('GOOGLE_TAG_ID', '' if DEBUG else 'AW-18604971999')
+ADS_SEND_TO_FORM = os.environ.get('ADS_SEND_TO_FORM', 'AW-18604971999/2b64CMXX8sIdEN-vxadF')
+ADS_SEND_TO_PHONE = os.environ.get('ADS_SEND_TO_PHONE', '')
+
 # Pamiec podreczna (limit wysylek formularza): pliki na dysku, wspolne dla procesow strony.
 CACHES = {
     'default': {
