@@ -1482,6 +1482,8 @@ h3 { font-size: 20px; font-weight: 800; }
     color: var(--sub); font-size: 14px; line-height: 1.5;
 }
 .cookie-bar[hidden] { display: none; }
+.cookie-bar { transition: opacity .35s ease, transform .35s ease; }
+.is-quaking .cookie-bar { opacity: 0; transform: translateY(14px); pointer-events: none; transition-duration: .15s; }
 .cookie-bar p { flex: 1 1 320px; margin: 0; }
 .cookie-bar a { color: var(--ember); }
 .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }

@@ -168,7 +168,12 @@
   gsap.ticker.add(() => {
     const a = fx.shake, b = fx.tremble;
     const sh = a > 0.01 ? `translate3d(${((Math.random() - 0.5) * a * 12).toFixed(1)}px,${((Math.random() - 0.5) * a * 9).toFixed(1)}px,0)` : '';
-    if (sh !== lastShake) { stage.style.transform = sh; lastShake = sh; }
+    if (sh !== lastShake) {
+      stage.style.transform = sh;
+      // na czas wstrzasu pasek cookies chowa sie (nieruchomy pasek na trzesacej sie scenie wyglada, jakby to on trzepal)
+      if (!sh !== !lastShake) document.documentElement.classList.toggle('is-quaking', !!sh);
+      lastShake = sh;
+    }
     const tr = b > 0.01 ? `translate3d(${((Math.random() - 0.5) * b * 3.5).toFixed(1)}px,0,0)` : '';
     if (tr !== lastTremble) { bodies.forEach(el => { el.style.transform = tr; }); lastTremble = tr; }
     if (!lite || fx.sparks > 0.01) sparks.frame(lite ? fx.sparks * 0.4 : fx.sparks);
