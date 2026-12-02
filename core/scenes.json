@@ -149,7 +149,16 @@
       ],
       "intro": "",
       "outro": "launch",
-      "badge": "Pracuję w"
+      "badge": "Pracuję w",
+      "badge_tags": [
+        "WordPress",
+        "WooCommerce",
+        "Django",
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
     },
     {
       "id": "planeta",
