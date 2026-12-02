@@ -8,7 +8,7 @@ from .seo_content import CITIES
 class StaticViewSitemap(Sitemap):
     def items(self):
         pages = [('core:home', (), 1.0, 'monthly'), ('core:pricing', (), 0.9, 'monthly'),
-                 ('core:cases', (), 0.8, 'monthly'), ('core:shop', (), 0.7, 'monthly'),
+                 ('core:cases', (), 0.8, 'monthly'), ('core:shop', (), 0.7, 'monthly'), ('core:wordpress', (), 0.7, 'monthly'),
                  ('core:faq', (), 0.6, 'monthly'), ('core:area', (), 0.6, 'monthly')]
         pages += [('core:city', (c['slug'],), 0.8, 'monthly') for c in CITIES]
         pages += [('core:contract', (), 0.3, 'yearly'), ('core:privacy', (), 0.2, 'yearly')]

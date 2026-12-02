@@ -16,7 +16,7 @@ None = wycena indywidualna (kalkulator nie pokazuje kwoty).
 # 'wp'         = wersja na WordPressie (ten sam pakiet i cena "od"; lekki motyw + motyw potomny, bez kreatorow typu Elementor).
 # Czasy realizacji ustalone z Karolem (2026-11-21). Narzedzia: bez limitu w kazdym pakiecie (decyzja Karola 2026-11-30).
 BASE_OPTIONS = [
-    {'id': 'landing', 'label': 'Strona-wizytówka (landing)', 'hint': 'Jedna strona: oferta, o firmie, kontakt', 'price': 800,
+    {'id': 'landing', 'label': 'Strona-wizytówka', 'hint': 'Jedna strona: oferta, o firmie, kontakt', 'price': 800,
      'panel': 'Bez panelu do edycji: gotowa strona, która po prostu działa',
      'for': 'Dla firmy, która chce dobrze wyglądać w sieci i być łatwa do znalezienia, np. zakładu usługowego, warsztatu albo gabinetu.',
      'features': [

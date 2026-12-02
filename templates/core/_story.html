@@ -28,6 +28,7 @@
                 {% if scene.cta %}<p class="countdown" data-countdown aria-hidden="true">T-<span>10</span></p>{% endif %}
                 {% include 'core/_scene_title.html' with lines=scene.lines longest=scene.longest %}{% if scene.lines_m %}{% include 'core/_scene_title.html' with lines=scene.lines_m longest=scene.longest_m mobile=True %}{% endif %}
                 <p class="scene-text">{{ scene.text }}</p>{% if scene.text_m %}<p class="scene-text scene-text--m">{{ scene.text_m }}</p>{% endif %}
+                {% if scene.badge %}<a class="scene-badge" href="{% url 'core:wordpress' %}"><span class="scene-badge-tags"><b>WordPress</b><b>WooCommerce</b><b>Django</b></span><span class="scene-badge-text">{{ scene.badge }} <span aria-hidden="true">→</span></span></a>{% endif %}
                 {% if scene.cards %}{% comment %} tylko telefon: karty zamiast planet / flag (story.js, style .scene-cards) {% endcomment %}
                 <div class="scene-cards">
                     {% if scene.cards == 'offer' %}

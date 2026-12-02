@@ -185,6 +185,14 @@ def city_page(request, city):
                  }, [seo.city_service(request, c), seo.faq(c['faq'])])
 
 
+def wordpress_page(request):
+    """Strony i sklepy na WordPressie (dla klientow, ktorzy szukaja wlasnie WordPressa)."""
+    from . import seo, seo_content
+    r = seo_content.WORDPRESS
+    return _page(request, 'core/wordpress.html', [('Strony na WordPressie', '/strony-wordpress/')],
+                 {'r': r, 'base_options': pricing.BASE_OPTIONS}, [seo.faq(r['faq'])])
+
+
 def shop_page(request):
     """Sklep internetowy i zamowienia online (sklepy + restauracje)."""
     from . import seo, seo_content
@@ -215,7 +223,7 @@ def llms_txt(request):
     for c in pricing.care_table():
         lines.append(f'- {c["label"]}: od {c["price_list"][-1]["monthly"]} zł/mies. (płatne rocznie). {c["hint"]}')
     lines += ['', '## Strony', f'- [Cennik]({url}/cennik/)', f'- [Realizacje]({url}/realizacje/)',
-              f'- [Pytania i odpowiedzi]({url}/pytania/)', f'- [Sklep internetowy i zamówienia online]({url}/sklep-internetowy/)',
+              f'- [Pytania i odpowiedzi]({url}/pytania/)', f'- [Sklep internetowy i zamówienia online]({url}/sklep-internetowy/)', f'- [Strony na WordPressie]({url}/strony-wordpress/)',
               f'- [Obszar działania]({url}/obszar-dzialania/)', f'- [Wzór umowy]({url}/wzor-umowy/)']
     return HttpResponse('\n'.join(lines) + '\n', content_type='text/plain; charset=utf-8')
 

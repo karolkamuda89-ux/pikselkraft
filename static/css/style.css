@@ -1498,3 +1498,33 @@ h3 { font-size: 20px; font-weight: 800; }
 .offer-wp-mini { display: block; margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: #cfc8bd; }
 .offer-wp-mini b { display: inline-block; margin-right: 7px; padding: 0 6px; border-radius: 3px; background: var(--ember-soft); color: var(--ember); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
 .offer-tile .offer-wp-mini { margin: 10px 0 0; }
+
+/* pierwszy ekran: wyrozniony pasek WordPress / WooCommerce / Django (scenes.json, pole "badge") */
+.scene-badge {
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 22px; padding: 10px 16px 10px 10px;
+    width: fit-content; max-width: 100%; align-self: flex-start;
+    border: 1px solid rgba(255, 157, 66, .55); border-radius: 999px; background: rgba(11, 12, 15, .62);
+    box-shadow: 0 0 0 4px rgba(255, 157, 66, .08), 0 10px 30px rgba(0, 0, 0, .35);
+    color: #f4efe8; font-size: 15px; font-weight: 600; text-decoration: none; pointer-events: auto;
+    transition: border-color .2s, background .2s;
+}
+.scene-badge:hover { border-color: var(--ember); background: rgba(11, 12, 15, .8); }
+.scene-badge-tags { display: inline-flex; gap: 6px; }
+.scene-badge-tags b { padding: 3px 9px; border-radius: 999px; background: var(--ember-soft); color: var(--ember); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.scene-badge-tags b:first-child { background: var(--ember); color: #0b0c0f; }
+.scene-badge-text span { color: var(--ember); }
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+    .scene-badge { margin-top: 14px; padding: 8px 12px 8px 8px; border-radius: 16px; font-size: 14px; }
+    .scene-badge-tags b { font-size: 11px; padding: 2px 7px; }
+}
+/* pelna karta pakietu: link do podstrony WordPress */
+.offer-wp a { color: var(--ember); white-space: nowrap; }
+/* podstrona /strony-wordpress/: pakiety */
+.wp-packages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0 8px; }
+.wp-package { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--sub); text-decoration: none; transition: border-color .2s, translate .2s; }
+.wp-package:hover { border-color: var(--ember); translate: 0 -3px; }
+.wp-package b { color: var(--ink); font-size: 17px; }
+.wp-package-price { color: var(--ember); font-weight: 700; }
+.wp-package-text { font-size: 14px; line-height: 1.5; }
+.wp-package-more { margin-top: auto; padding-top: 6px; color: var(--ember); font-size: 14px; font-weight: 600; }
+@media (max-width: 600px) { .wp-packages { grid-template-columns: 1fr; } }

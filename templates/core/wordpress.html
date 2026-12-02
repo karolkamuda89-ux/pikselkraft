@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% comment %} Strony na WordPressie – tresc w core/seo_content.py (WORDPRESS), ceny z core/pricing.py {% endcomment %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block description %}{{ r.description }}{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">WordPress</span>
+        <h1>Strony internetowe na WordPressie</h1>
+        <p class="lead">{{ r.lead }}</p>
+        {% for heading, intro, features in r.groups %}
+        <h2 class="seo-h2">{{ heading }}</h2>
+        <p>{{ intro }}</p>
+        <div class="feature-grid">
+            {% for h, p in features %}<div class="feature"><h3>{{ h }}</h3><p>{{ p }}</p></div>{% endfor %}
+        </div>
+        {% if forloop.first %}
+        <h2 class="seo-h2">Pakiety na WordPressie</h2>
+        <p>Każdy pakiet zrobię na WordPressie w tej samej cenie.</p>
+        <div class="wp-packages">
+            {% for opt in base_options %}<a class="wp-package" href="{% url 'core:home' %}?wybor=base-{{ opt.id }}#kontakt" data-pick="base-{{ opt.id }}" data-pick-label="{{ opt.label }}">
+                <b>{{ opt.label }}</b>
+                <span class="wp-package-price">{% if opt.price %}od {{ opt.price }} zł{% else %}wycena indywidualna{% endif %}</span>
+                <span class="wp-package-text">{{ opt.wp }}</span>
+                <span class="wp-package-more">Zapytaj o ten pakiet →</span>
+            </a>{% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+        <h2 class="seo-h2">Najczęstsze pytania</h2>
+        {% include 'core/_faq.html' with faq=r.faq %}
+        <p class="seo-more">Zobacz też: <a href="{% url 'core:shop' %}">sklep internetowy</a> · <a href="{% url 'core:pricing' %}">cennik</a> · <a href="{% url 'core:cases' %}">realizacje</a></p>
+        {% include 'core/_page_cta.html' with cta_title="Chcesz stronę na WordPressie?" %}
+    </div>
+</section>
+{% endblock %}

@@ -343,3 +343,58 @@ SHOP = {
          'Tak. Wiele restauracji zostawia portal dla nowych klientów, a stałych zaprasza do zamawiania przez własną stronę.'),
     ],
 }
+
+
+# Strony na WordPressie (/strony-wordpress/): dla klientow, ktorzy szukaja wykonawcy wlasnie na WordPressie.
+# Teksty po humanizerze (2026-12-02). Ceny jak w pakietach (core/pricing.py).
+WORDPRESS = {
+    'title': 'Strony na WordPressie – Andrychów, Wadowice | Pikselkraft',
+    'description': 'Strony i sklepy na WordPressie: lekki motyw bez Elementora, prosty panel i blog. '
+                   'Andrychów, Wadowice, Kęty i cała Polska. Od 800 zł.',
+    'lead': 'Znasz WordPressa albo ktoś Ci go polecił? Zrobię na nim stronę firmową, blog albo sklep na WooCommerce. '
+            'Wygląd projektuję od zera pod Twoją firmę, a strona ładuje się szybko, bo stoi na lekkim motywie.',
+    'groups': [
+        ('Jak buduję strony na WordPressie',
+         'Panel jest ten sam co wszędzie. O szybkości i wygodzie decyduje to, jak strona jest zbudowana.',
+         [
+             ('Lekki motyw', 'GeneratePress albo Kadence z motywem potomnym. Wygląd piszę w kodzie, więc strona nie dźwiga zbędnych skryptów.'),
+             ('Bez Elementora i Divi', 'Kreatory stron dokładają dużo kodu i spowalniają stronę, zwłaszcza na telefonie. '
+                                       'Treści edytujesz w standardowym edytorze bloków.'),
+             ('Gotowe sekcje do wstawiania', 'Przygotowuję bloki w wyglądzie Twojej strony, np. ofertę, opinie czy galerię. '
+                                             'Wstawiasz je i zmieniasz tylko tekst i zdjęcia.'),
+             ('Blog jak post na Facebooku', 'Tytuł, tekst, zdjęcia i publikujesz. Zdjęcia same się zmniejszają i zapisują w formacie WebP.'),
+             ('Mało wtyczek', 'Tylko sprawdzone, np. do formularza, kopii zapasowych i SEO. Każda wtyczka to kolejna rzecz '
+                              'do aktualizowania, więc nie dokładam ich na zapas.'),
+             ('SEO od startu', 'Tytuły i opisy stron, mapa strony, dane firmy dla Google, podpięcie Search Console i wizytówki Google.'),
+         ]),
+        ('Sklep na WooCommerce',
+         'Gdy chcesz sprzedawać, dokładam do WordPressa WooCommerce.',
+         [
+             ('Płatności i dostawy', 'BLIK, przelewy i karty, paczkomaty InPost i kurierzy.'),
+             ('Faktury', 'Przez program do fakturowania, np. Fakturownię, także w KSeF.'),
+             ('Produkty i zamówienia w panelu', 'Dodajesz produkty, warianty i promocje, a zamówienia widzisz w jednym miejscu.'),
+         ]),
+        ('Po starcie strony',
+         'WordPress, motyw i wtyczki trzeba regularnie aktualizować. W pakiecie Opieka robię to za Ciebie.',
+         [
+             ('Aktualizacje', 'WordPress, motyw i wtyczki, po sprawdzeniu, że nic się nie psuje.'),
+             ('Kopie zapasowe', 'Codzienna kopia strony i bazy danych.'),
+             ('Drobne zmiany', 'Do 30 minut w miesiącu, np. godziny otwarcia albo ceny.'),
+         ]),
+    ],
+    'faq': [
+        ('Ile kosztuje strona na WordPressie?',
+         'Tyle samo co strona pisana od zera: wizytówka od 800 zł, strona firmowa od 1100 zł, strona z pełnym panelem '
+         'od 1700 zł. Sklep wyceniam indywidualnie.'),
+        ('Mam już stronę na WordPressie. Zajmiesz się nią?',
+         'Tak. Mogę przejąć opiekę nad stroną albo ją przebudować, jeśli jest wolna albo przestarzała. '
+         'Najpierw sprawdzam, co działa, a co trzeba poprawić.'),
+        ('Dostanę dostęp administratora?',
+         'Tak. Strona jest Twoja, masz pełny dostęp do panelu, a po zakończeniu współpracy dostajesz też kopię plików i bazy danych.'),
+        ('WordPress czy Django, co wybrać?',
+         'WordPress sprawdzi się, gdy chcesz znanego panelu, prowadzisz dużo wpisów albo potrzebujesz sklepu z gotowymi '
+         'integracjami. Django wybierz, gdy zależy Ci na jak największej szybkości, na stronie bez wtyczek do aktualizowania '
+         'albo na nietypowych funkcjach, np. zamówieniach online czy rezerwacjach. Pakiet kosztuje tyle samo w obu wersjach. '
+         'Jeśli nie masz zdania, doradzę po krótkiej rozmowie.'),
+    ],
+}

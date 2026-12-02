@@ -120,6 +120,7 @@ def clean(data):
             'cta': bool(raw.get('cta')),
             'stay': bool(raw.get('stay')),   # scena nie przechodzi dalej sama (np. planety – ktos czyta opisy pakietow)
             'kicker': _text(raw.get('kicker'), 120),
+            'badge': _text(raw.get('badge'), 120),   # wyrozniony pasek pod tekstem (pierwsza scena: WordPress), link do /strony-wordpress/
             'objects': objects,
         })
     return scenes

@@ -105,7 +105,7 @@ class PricingTests(TestCase):
         ids = [a['id'] for a in pricing.ADDONS]
         counted = pricing.describe('firmowa', ids).split(' – ')[0].count(' + ')
         self.assertEqual(counted, len(ids))
-        self.assertEqual(pricing.describe('landing', ['blog']), 'Strona-wizytówka (landing) + Blog / aktualności – od 1100 zł')
+        self.assertEqual(pricing.describe('landing', ['blog']), 'Strona-wizytówka + Blog / aktualności – od 1100 zł')
 
     def test_care_plans_have_all_periods(self):
         # kazdy plan opieki ma cene dla kazdego okresu, a dluzszy okres nie jest drozszy w przeliczeniu na miesiac
