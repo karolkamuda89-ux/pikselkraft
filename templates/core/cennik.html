@@ -18,6 +18,15 @@
             {% for item in included %}<li>{{ item }}</li>{% endfor %}
         </ul>
 
+        <h2 class="seo-h2">Od czego zależy cena strony internetowej</h2>
+        <p>{{ guide.intro }}</p>
+        <div class="feature-grid price-compare">
+            {% for who, price, note in guide.compare %}<div class="feature"><h3>{{ who }}</h3><p class="price-compare-range">{{ price }}</p><p>{{ note }}</p></div>{% endfor %}
+        </div>
+        <div class="feature-grid price-factors">
+            {% for h, p in guide.factors %}<div class="feature"><h3>{{ h }}</h3><p>{{ p }}</p></div>{% endfor %}
+        </div>
+
         <h2 class="seo-h2">Narzędzia do wyboru</h2>
         <p>Do każdego pakietu możesz dobrać dowolne narzędzia, bez limitu. W projekcie indywidualnym uwzględnię je w wycenie po rozmowie.</p>
         <ul class="tool-list">{% for a in addons %}<li><span>{{ a.label }}{% if a.info %}<small>{{ a.info }}</small>{% endif %}</span><b>+{{ a.price }}{% if a.price_max %}–{{ a.price_max }}{% endif %} zł</b></li>{% endfor %}</ul>

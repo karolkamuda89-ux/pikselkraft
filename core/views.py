@@ -145,6 +145,7 @@ def pricing_page(request):
     return _page(request, 'core/cennik.html', [('Cennik', '/cennik/')], {
         'base_options': pricing.BASE_OPTIONS, 'addons': pricing.ADDONS, 'included': pricing.INCLUDED,
         'extras': pricing.EXTRAS, 'care_plans': pricing.care_table(), 'care_periods': pricing.CARE_PERIODS, 'faq': qas,
+        'guide': seo_content.PRICE_GUIDE,
     }, [seo.faq(qas)])
 
 

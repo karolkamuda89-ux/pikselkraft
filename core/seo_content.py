@@ -398,3 +398,38 @@ WORDPRESS = {
          'Jeśli nie masz zdania, doradzę po krótkiej rozmowie.'),
     ],
 }
+
+
+# Cennik (/cennik/): od czego zalezy cena strony i porownanie z rynkiem (haslo "strona internetowa cena", 100-1 tys./mies.)
+PRICE_GUIDE = {
+    'intro': 'Cena strony zależy głównie od tego, ile ma podstron, czy sam chcesz ją edytować i czy ma coś sprzedawać albo rezerwować.',
+    'compare': [
+        ('Kreator stron (np. Wix)', 'abonament, zwykle kilkadziesiąt złotych miesięcznie',
+         'Robisz stronę sam z gotowego szablonu i płacisz, dopóki strona działa.'),
+        ('Freelancer', 'zwykle od 800 do kilku tysięcy złotych',
+         'Jedna osoba projektuje i koduje stronę. U mnie od 800 zł, a pierwszą część płacisz po akceptacji projektu.'),
+        ('Agencja', 'zwykle od kilku do kilkunastu tysięcy złotych',
+         'Pracuje zespół: projektant, programista i opiekun klienta. To dobre przy dużych projektach.'),
+    ],
+    'factors': [
+        ('Liczba podstron', 'Wizytówka na jednej stronie kosztuje mniej niż strona z osobną podstroną dla każdej usługi.'),
+        ('Panel do edycji', 'Jeśli chcesz sam zmieniać teksty, ceny i zdjęcia, strona potrzebuje panelu. W pakiecie firmowym '
+                            'edytujesz wybrane rzeczy, w pakiecie z pełnym panelem wszystko.'),
+        ('Sprzedaż i rezerwacje', 'Sklep, zamówienia online, płatności i kalendarz terminów to osobne systemy, więc wyceniam je indywidualnie.'),
+        ('Teksty i zdjęcia', 'Gdy masz własne, płacisz mniej. Teksty mogę napisać za Ciebie za 150–300 zł.'),
+        ('Narzędzia', 'Blog, galeria, druga wersja językowa czy opinie z Google to dodatki od 200 zł za narzędzie.'),
+        ('Utrzymanie', 'Po starcie płacisz za serwer i domenę. U mnie hosting kosztuje od 30 zł miesięcznie, a opieka z domeną od 80 zł.'),
+    ],
+}
+
+# Bielsko-Biala: najwiekszy rynek w okolicy (100-1 tys. wyszukiwan/mies.) – dodatkowe sekcje i pytanie o cene
+_bielsko = next(c for c in CITIES if c['slug'] == 'bielsko-biala')
+_bielsko['sections'] = list(_bielsko['sections']) + [
+    ('Bielsko i okolice', 'Pracuję z firmami z Bielska-Białej, Czechowic-Dziedzic, Szczyrku, Wilkowic, Jaworza, Buczkowic i Kóz. '
+                          'Z Andrychowa do Bielska jadę około pół godziny, więc spotkamy się na miejscu.'),
+    ('Sklep albo strona na WordPressie', 'Sklep internetowy robię na WooCommerce albo szyty na miarę. '
+                                         'Jeśli znasz WordPressa, zrobię na nim też zwykłą stronę firmową.'),
+]
+_bielsko['faq'] = [('Ile kosztuje strona internetowa w Bielsku-Białej?',
+                    'Tyle samo co w innych miastach: wizytówka od 800 zł, strona firmowa od 1100 zł, strona z pełnym panelem od 1700 zł. '
+                    'Sklep i system rezerwacji wyceniam indywidualnie.')] + list(_bielsko['faq'])

@@ -1499,23 +1499,11 @@ h3 { font-size: 20px; font-weight: 800; }
 .offer-wp-mini b { display: inline-block; margin-right: 7px; padding: 0 6px; border-radius: 3px; background: var(--ember-soft); color: var(--ember); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
 .offer-tile .offer-wp-mini { margin: 10px 0 0; }
 
-/* pierwszy ekran: wyrozniony pasek WordPress / WooCommerce / Django (scenes.json, pole "badge") */
-.scene-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 22px; padding: 8px 14px 8px 16px;
-    width: fit-content; max-width: 100%; align-self: flex-start;
-    border: 1px solid rgba(255, 157, 66, .55); border-radius: 22px; background: rgba(11, 12, 15, .62);
-    box-shadow: 0 0 0 4px rgba(255, 157, 66, .08), 0 10px 30px rgba(0, 0, 0, .35);
-    color: #f4efe8; font-size: 15px; font-weight: 600; text-decoration: none; pointer-events: auto;
-    transition: border-color .2s, background .2s;
-}
-.scene-badge:hover { border-color: var(--ember); background: rgba(11, 12, 15, .8); }
+/* pierwszy ekran: tagi technologii rozwijane pod napisem "Pracuje w" (scenes.json: badge, badge_tags) */
 .scene-badge-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .scene-badge-tags b { padding: 3px 9px; border-radius: 999px; background: var(--ember-soft); color: var(--ember); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .scene-badge-tags b:first-child { background: var(--ember); color: #0b0c0f; }
-.scene-badge-label { color: var(--sub); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.scene-badge-arrow { color: var(--ember); font-size: 15px; }
 @media (max-width: 719px), (max-aspect-ratio: 4/5) {
-    .scene-badge { margin-top: 14px; padding: 7px 12px 7px 14px; gap: 6px 10px; }
     .scene-badge-tags b { font-size: 11px; padding: 2px 7px; }
 }
 /* pelna karta pakietu: link do podstrony WordPress */
@@ -1530,19 +1518,23 @@ h3 { font-size: 20px; font-weight: 800; }
 .wp-package-more { margin-top: auto; padding-top: 6px; color: var(--ember); font-size: 14px; font-weight: 600; }
 @media (max-width: 600px) { .wp-packages { grid-template-columns: 1fr; } }
 
-/* telefon: zamiast paska sam napis "Pracuje w", technologie rozwijane (details) */
-.scene-tech { display: none; }
-@media (max-width: 719px), (max-aspect-ratio: 4/5) {
-    .scene-badge { display: none; }
-    .scene-tech { display: block; margin-top: 14px; pointer-events: auto; }
-    .scene-tech summary {
-        display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer;
-        color: var(--sub); font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    }
-    .scene-tech summary::-webkit-details-marker { display: none; }
-    .scene-tech summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid var(--ember); border-bottom: 1.5px solid var(--ember); transform: rotate(45deg); transition: transform .2s, margin .2s; }
-    .scene-tech[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
-    .scene-tech-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; animation: tech-in .25s ease-out; }
-    .scene-tech-body a { color: var(--ember); font-size: 14px; font-weight: 600; text-decoration: none; }
-    @keyframes tech-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* napis "Pracuje w"; technologie rozwijane po kliknieciu (details) – telefon i komputer */
+.scene-tech { display: block; margin-top: 20px; pointer-events: auto; }
+.scene-tech summary {
+    display: inline-flex; align-items: center; gap: 7px; list-style: none; cursor: pointer;
+    color: var(--sub); font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transition: color .2s;
 }
+.scene-tech summary:hover { color: var(--ink); }
+.scene-tech summary::-webkit-details-marker { display: none; }
+.scene-tech summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid var(--ember); border-bottom: 1.5px solid var(--ember); transform: rotate(45deg); transition: transform .2s, margin .2s; }
+.scene-tech[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.scene-tech-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 560px; margin-top: 12px; animation: tech-in .25s ease-out; }
+.scene-tech-body a { color: var(--ember); font-size: 14px; font-weight: 600; text-decoration: none; }
+.scene-tech-body a:hover { text-decoration: underline; }
+@keyframes tech-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 719px), (max-aspect-ratio: 4/5) { .scene-tech { margin-top: 14px; } }
+
+/* cennik: porownanie kreator / freelancer / agencja */
+.price-compare { margin-bottom: 14px; }
+.price-compare .price-compare-range { margin: 2px 0 8px; color: var(--ember); font-weight: 600; }
+@media (min-width: 900px) { .price-factors { grid-template-columns: repeat(3, 1fr); } }
