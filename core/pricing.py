@@ -12,6 +12,7 @@ None = wycena indywidualna (kalkulator nie pokazuje kwoty).
 # 'panel'      = co klient sam zmienia (karty oferty, ksiezyce w historii),
 # 'for'        = dla kogo (jedno zdanie), 'features' = co dokladnie jest w pakiecie (karty w sekcji Oferta),
 # 'time'       = typowy czas realizacji.
+# 'wp'         = wersja na WordPressie (ten sam pakiet i cena "od"; lekki motyw + motyw potomny, bez kreatorow typu Elementor).
 # Czasy realizacji ustalone z Karolem (2026-11-21). Narzedzia: bez limitu w kazdym pakiecie (decyzja Karola 2026-11-30).
 BASE_OPTIONS = [
     {'id': 'landing', 'label': 'Strona-wizytówka (landing)', 'hint': 'Jedna strona: oferta, o firmie, kontakt', 'price': 800,
@@ -24,7 +25,8 @@ BASE_OPTIONS = [
          'mapa dojazdu, godziny otwarcia, linki do Facebooka i Instagrama',
          'podpięcie wizytówki Google i dane firmy dla wyszukiwarek',
      ],
-     'time': '3–7 dni'},
+     'time': '3–7 dni',
+     'wp': 'Wolisz WordPressa? Mogę zrobić tę stronę na nim. Dostajesz wtedy prosty panel do zmiany tekstów i zdjęć.'},
     {'id': 'firmowa', 'label': 'Strona firmowa', 'hint': 'Kilka podstron, galeria, formularz', 'price': 1100,
      'panel': 'Panel rozszerzony: teksty, zdjęcia i galeria realizacji',
      'for': 'Dla firmy z szerszą ofertą, która chce pokazać usługi, realizacje i zbudować zaufanie przed pierwszym telefonem.',
@@ -35,7 +37,9 @@ BASE_OPTIONS = [
          'formularz kontaktowy i szybki kontakt z telefonu',
          'narzędzia do wyboru bez limitu, np. blog, opinie Google, rezerwacje',
      ],
-     'time': '7–14 dni'},
+     'time': '7–14 dni',
+     'wp': 'Panel do wyboru: mój albo WordPress. Na WordPressie stawiam lekki motyw z własnym kodem. '
+           'Elementora i podobnych kreatorów nie używam, bo spowalniają stronę.'},
     {'id': 'cms', 'label': 'Strona z pełnym panelem', 'hint': 'Rozbudowana strona, którą rozwijasz sam', 'price': 1700,
      'panel': 'Pełny panel: treści wszystkich podstron, oferty, wpisy, galerie',
      'for': 'Dla firmy, która często zmienia oferty, cenniki albo teksty i chce robić to sama, bez czekania na informatyka.',
@@ -46,7 +50,9 @@ BASE_OPTIONS = [
          'statusy, np. „dostępne”, „zarezerwowane”, „sprzedane”',
          'narzędzia do wyboru bez limitu, np. druga wersja językowa, blog, rezerwacje',
      ],
-     'time': '14–28 dni'},
+     'time': '14–28 dni',
+     'wp': 'Pełny panel w Django albo WordPress z edytorem bloków. Wybierasz, w czym wolisz pracować, '
+           'a jeśli nie wiesz, podpowiem, co pasuje do Twojej strony.'},
     # id zostaje "sklep" (uzywa go tez scena 3 w core/scenes.json)
     {'id': 'sklep', 'label': 'Projekt indywidualny', 'hint': 'Sklep (WooCommerce albo szyty na miarę), restauracja z zamówieniami, płatności online, konta klientów', 'price': None,
      'panel': 'Panel szyty na miarę: produkty, zamówienia, płatności, klienci',
@@ -60,7 +66,8 @@ BASE_OPTIONS = [
          'kalendarz wolnych terminów i rezerwacje',
          'powiadomienia e-mail o nowych zamówieniach i rezerwacjach',
      ],
-     'time': 'termin ustalamy po rozmowie'},
+     'time': 'termin ustalamy po rozmowie',
+     'wp': 'WooCommerce, gdy chcesz znany panel i gotowe integracje. Sklep szyty na miarę w Django, gdy sprzedajesz w nietypowy sposób.'},
 ]
 
 # Narzedzia (dodatki) – klient zaznacza dowolne, w kazdym pakiecie.
@@ -144,6 +151,7 @@ CARE_PLANS = [
          'domena .pl w cenie, zarejestrowana na Ciebie (odnawiam ją za Ciebie)',
          'drobne zmiany w treści do 30 minut w miesiącu (np. godziny, ceny, zdjęcia)',
          'pierwszeństwo przy zgłoszeniach',
+         'przy stronie na WordPressie: aktualizacje WordPressa, motywu i wtyczek',
      ]},
 ]
 

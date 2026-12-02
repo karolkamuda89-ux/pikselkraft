@@ -270,9 +270,20 @@ FAQ = [
      'Nie, pracuję zdalnie w całej Polsce. Z firmami z Andrychowa, Wadowic, Kęt, Kóz i okolic chętnie spotykam się '
      'na miejscu, a z pozostałymi rozmawiamy przez telefon albo wideo. Strona Auto Szyby Pleszew powstała w całości zdalnie.'),
     ('Na czym robisz strony?',
-     'Strony robię na Django (Python). Są szybkie, bezpieczne i nie wymagają ciągłych aktualizacji wtyczek, a panel do edycji '
-     'jest przygotowany pod konkretną stronę, więc jest prosty w obsłudze. Sklepy robię na WooCommerce (WordPress) z własnym '
-     'wyglądem, gdy liczą się gotowe integracje i znany panel, albo szyte na miarę w Django, gdy sklep ma nietypowe potrzeby.'),
+     'Na Django (Python) albo na WordPressie, zależnie od potrzeb. Strona w Django jest bardzo szybka, nie ma wtyczek '
+     'do aktualizowania, a panel robię pod konkretną stronę. WordPress ma panel, który zna wiele osób. '
+     'Sklepy robię na WooCommerce albo w Django, szyte na miarę.'),
+    ('Robisz strony na WordPressie?',
+     'Tak, na WordPressie zrobię każdy pakiet, jeśli go znasz albo po prostu wolisz. Używam lekkiego motywu (GeneratePress '
+     'albo Kadence) z motywem potomnym, w którym piszę wygląd pod Twoją markę. Elementora, Divi i podobnych kreatorów '
+     'nie stosuję, bo mocno spowalniają stronę. Teksty zmieniasz w edytorze bloków, a wpis na blogu dodajesz podobnie '
+     'jak post na Facebooku. Wtyczek instaluję niewiele i tylko sprawdzone, a w pakiecie Opieka aktualizuję WordPressa, '
+     'motyw i wtyczki.', 'pricing'),
+    ('WordPress czy Django, co wybrać?',
+     'WordPress sprawdzi się, gdy chcesz znanego panelu, prowadzisz dużo wpisów albo potrzebujesz sklepu z gotowymi '
+     'integracjami. Django wybierz, gdy zależy Ci na jak największej szybkości, na stronie bez wtyczek do aktualizowania '
+     'albo na nietypowych funkcjach, np. zamówieniach online czy rezerwacjach. Pakiet kosztuje tyle samo w obu wersjach. '
+     'Jeśli nie masz zdania, doradzę po krótkiej rozmowie.', 'pricing'),
     ('Czy zrobisz sklep na WooCommerce?',
      'Tak. Sklep na WooCommerce dostaje własny wygląd, a nie gotowy szablon, do tego płatności online, dostawy (np. InPost) '
      'i faktury przez program do fakturowania. Produkty, zamówienia i promocje obsługujesz sam w panelu WordPressa. '
@@ -282,8 +293,8 @@ FAQ = [
      'najczęstszymi atakami: podszywaniem się pod formularze (CSRF), wstrzykiwaniem kodu do bazy danych (SQL injection), '
      'złośliwymi skryptami (XSS) i osadzaniem strony w cudzej ramce (clickjacking). Strona ma też szyfrowane połączenie HTTPS '
      'i ochronę formularzy przed spamem, a w pakietach Hosting i Opieka codzienne kopie zapasowe. Strony w Django nie mają '
-     'wtyczek od różnych autorów, przez które najczęściej włamuje się do stron. W sklepach na WooCommerce używam tylko '
-     'sprawdzonych wtyczek, a w pakiecie Opieka regularnie je aktualizuję.'),
+     'wtyczek od różnych autorów, przez które najczęściej włamuje się do stron. Na stronach i w sklepach na WordPressie '
+     'używam tylko sprawdzonych wtyczek, a w pakiecie Opieka regularnie je aktualizuję.'),
     ('Czy dostanę umowę?',
      'Tak, każdą współpracę zaczynamy od umowy na piśmie. Wzór umowy możesz przeczytać przed rozmową.'),
 ]

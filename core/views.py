@@ -203,7 +203,7 @@ def llms_txt(request):
              f'Kontakt: tel. {settings.SITE_PHONE}, {settings.SITE_EMAIL}', '', '## Pakiety']
     for o in pricing.BASE_OPTIONS:
         price = f'od {o["price"]} zł' if o['price'] else 'wycena indywidualna'
-        lines.append(f'- {o["label"]} – {price}, czas realizacji: {o["time"]}. {o["for"]}')
+        lines.append(f'- {o["label"]} – {price}, czas realizacji: {o["time"]}. {o["for"]} {o.get("wp", "")}'.rstrip())
     lines += ['', '## Narzędzia do wyboru (do pakietu)']
     for a in pricing.ADDONS:
         lines.append(f'- {a["label"]}: {a["info"]}')
