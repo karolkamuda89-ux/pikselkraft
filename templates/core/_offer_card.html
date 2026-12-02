@@ -7,6 +7,7 @@
 {% if opt.wp %}<p class="offer-wp"><span class="offer-wp-tag">WordPress</span>{{ opt.wp }}</p>{% endif %}
 {% elif tile %}
 <ul class="offer-features offer-features--tile">{% for f in opt.features|slice:":3" %}<li>{{ f }}</li>{% endfor %}</ul>
+{% if opt.wp_short %}<p class="offer-wp-mini"><b>WordPress</b>{{ opt.wp_short }}</p>{% endif %}
 {% endif %}
 <p class="price">{% if opt.price %}od <strong>{{ opt.price }} zł</strong>{% else %}<strong>wycena indywidualna</strong>{% endif %}</p>
 {% if full or tile %}<p class="offer-time">Czas realizacji: {{ opt.time }}</p>{% endif %}

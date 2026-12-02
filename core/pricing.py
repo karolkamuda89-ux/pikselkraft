@@ -12,6 +12,7 @@ None = wycena indywidualna (kalkulator nie pokazuje kwoty).
 # 'panel'      = co klient sam zmienia (karty oferty, ksiezyce w historii),
 # 'for'        = dla kogo (jedno zdanie), 'features' = co dokladnie jest w pakiecie (karty w sekcji Oferta),
 # 'time'       = typowy czas realizacji.
+# 'wp_short'   = to samo w jednej linijce (karta przy planecie, kafelki w wycenie).
 # 'wp'         = wersja na WordPressie (ten sam pakiet i cena "od"; lekki motyw + motyw potomny, bez kreatorow typu Elementor).
 # Czasy realizacji ustalone z Karolem (2026-11-21). Narzedzia: bez limitu w kazdym pakiecie (decyzja Karola 2026-11-30).
 BASE_OPTIONS = [
@@ -26,6 +27,7 @@ BASE_OPTIONS = [
          'podpięcie wizytówki Google i dane firmy dla wyszukiwarek',
      ],
      'time': '3–7 dni',
+     'wp_short': 'Możliwa też wersja na WordPressie, z panelem.',
      'wp': 'Wolisz WordPressa? Mogę zrobić tę stronę na nim. Dostajesz wtedy prosty panel do zmiany tekstów i zdjęć.'},
     {'id': 'firmowa', 'label': 'Strona firmowa', 'hint': 'Kilka podstron, galeria, formularz', 'price': 1100,
      'panel': 'Panel rozszerzony: teksty, zdjęcia i galeria realizacji',
@@ -38,6 +40,7 @@ BASE_OPTIONS = [
          'narzędzia do wyboru bez limitu, np. blog, opinie Google, rezerwacje',
      ],
      'time': '7–14 dni',
+     'wp_short': 'Panel do wyboru: mój albo WordPress.',
      'wp': 'Panel do wyboru: mój albo WordPress. Na WordPressie stawiam lekki motyw z własnym kodem. '
            'Elementora i podobnych kreatorów nie używam, bo spowalniają stronę.'},
     {'id': 'cms', 'label': 'Strona z pełnym panelem', 'hint': 'Rozbudowana strona, którą rozwijasz sam', 'price': 1700,
@@ -51,6 +54,7 @@ BASE_OPTIONS = [
          'narzędzia do wyboru bez limitu, np. druga wersja językowa, blog, rezerwacje',
      ],
      'time': '14–28 dni',
+     'wp_short': 'Panel do wyboru: Django albo WordPress.',
      'wp': 'Pełny panel w Django albo WordPress z edytorem bloków. Wybierasz, w czym wolisz pracować, '
            'a jeśli nie wiesz, podpowiem, co pasuje do Twojej strony.'},
     # id zostaje "sklep" (uzywa go tez scena 3 w core/scenes.json)
@@ -67,6 +71,7 @@ BASE_OPTIONS = [
          'powiadomienia e-mail o nowych zamówieniach i rezerwacjach',
      ],
      'time': 'termin ustalamy po rozmowie',
+     'wp_short': 'WooCommerce albo sklep szyty na miarę.',
      'wp': 'WooCommerce, gdy chcesz znany panel i gotowe integracje. Sklep szyty na miarę w Django, gdy sprzedajesz w nietypowy sposób.'},
 ]
 
