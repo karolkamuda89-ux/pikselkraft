@@ -131,8 +131,8 @@ CITIES = [
     },
     {
         'slug': 'krakow', 'name': 'Kraków', 'loc': 'w Krakowie', 'gen': 'Krakowa',
-        'title': 'Strony internetowe Kraków dla małych firm | Pikselkraft',
-        'description': 'Strony dla małych firm z Krakowa: projekt od zera, panel do edycji, sklepy i zamówienia online. '
+        'title': 'Strony internetowe Kraków | Pikselkraft',
+        'description': 'Strony dla firm z Krakowa: projekt od zera, panel do edycji, sklepy i zamówienia online. '
                        'Często bywam w Krakowie. Od 800 zł.',
         'lead': 'W Krakowie bywam często, więc z firmami z miasta i okolic mogę spotkać się na miejscu. Robię strony dla małych '
                 'firm, którym nie jest potrzebna agencja z kilkuosobowym zespołem, tylko jedna osoba, która zaprojektuje, '

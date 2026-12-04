@@ -169,7 +169,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Dane marki wyswietlane w szablonach (header, kontakt, stopka, dane strukturalne)
 # ---------------------------------------------------------------------------
 SITE_NAME = 'Pikselkraft'
-SITE_TAGLINE = 'Strony internetowe dla małych firm'
+SITE_TAGLINE = 'Szybkie strony internetowe dla firm'
 SITE_OWNER = 'Karol Kamuda'
 SITE_PHONE = '531 210 548'   # w formie do wyswietlania; link tel: z +48 tworzy sie sam
 SITE_EMAIL = os.environ.get('SITE_EMAIL', 'kontakt.pikselkraft@gmail.com')   # bez skrzynki w domenie (decyzja 2026-11-30)
