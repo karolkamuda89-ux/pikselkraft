@@ -858,16 +858,20 @@ h3 { font-size: 20px; font-weight: 800; }
 /* telefon: w scenach z pakietami i realizacjami zamiast planet / flag – rozmyte tlo i karty */
 .scene-cards { display: none; }
 @media (max-width: 719px), (max-aspect-ratio: 4/5) {
-    .scene[data-cards] .scene-cards { display: grid; gap: 10px; margin-top: 18px; }
+    /* kafelki 2 x 2: nazwa u gory, cena / "zobacz projekt" na dole */
+    .scene[data-cards] .scene-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
     .scene[data-cards] .scene-text { display: none; }
-    .scene-cards-lead { margin: 0 0 2px; color: #ddd6cc; font-size: 15px; }
+    .scene-cards-lead { grid-column: 1 / -1; margin: 0 0 2px; color: #ddd6cc; font-size: 15px; }
     .scene-card {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 15px 16px;
-        border: 1px solid var(--line); border-radius: 10px; background: rgba(20, 22, 28, .88); color: var(--ink);
+        display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px;
+        width: 100%; aspect-ratio: 1; padding: 16px 14px;
+        border: 1px solid var(--line); border-radius: 12px; background: rgba(20, 22, 28, .88); color: var(--ink);
         text-align: left; cursor: pointer; box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
     }
-    .scene-card b { font-family: var(--font-head); font-size: 16px; font-weight: 700; }
-    .scene-card span { flex-shrink: 0; color: var(--ember); font-size: 14px; font-weight: 600; }
+    .scene-card b { font-family: var(--font-head); font-size: 17px; font-weight: 700; line-height: 1.25; }
+    /* niskie telefony (np. iPhone SE): splaszczone kafelki, zeby nie wchodzily na "Przewin" i "Pomin intro" */
+    @media (max-height: 760px) { .scene-card { aspect-ratio: 4 / 3; padding: 12px 14px; } .scene-card b { font-size: 16px; } }
+    .scene-card span { color: var(--ember); font-size: 14px; font-weight: 600; }
     .scene-card span::after { content: " ›"; }
     .scene-card:active { border-color: var(--ember); }
     /* tlo rozmyte i nieruchome (bez petli – rozmycie liczy sie wtedy raz), bez rakiety i etykiet */
