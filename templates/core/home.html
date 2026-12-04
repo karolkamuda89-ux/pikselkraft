@@ -92,7 +92,8 @@
     </div>
 </section>
 
-{% if google.reviews %}
+{# sekcja pokazuje sie, gdy wizytowka ma opinie; tresci opinii dochodza, gdy Google je udostepni w API #}
+{% if google.count and google.rating >= 4 %}
 {# ================= OPINIE z wizytowki Google (core/google_reviews.py, odswiezane same co 12 h) ================= #}
 <section class="section section-alt" id="opinie">
     <div class="container">
@@ -100,7 +101,7 @@
         <h2 class="reveal">Co mówią klienci</h2>
         <p class="reviews-summary reveal"><span class="reviews-stars" aria-hidden="true">{% for i in "12345" %}<span{% if forloop.counter > google.stars_full %} class="off"{% endif %}>★</span>{% endfor %}</span>
             <b>{{ google.rating|floatformat:1 }}</b> na podstawie {{ google.count }} opinii w&nbsp;Google</p>
-        <div class="reviews-grid">
+        {% if google.reviews %}<div class="reviews-grid">
             {% for r in google.reviews %}
             <figure class="review-card reveal">
                 <div class="review-head"><span class="review-avatar" aria-hidden="true">{{ r.initial }}</span>
@@ -110,7 +111,7 @@
                 <blockquote>{{ r.text|linebreaksbr }}</blockquote>
             </figure>
             {% endfor %}
-        </div>
+        </div>{% endif %}
         <p class="reviews-links">
             {% if google.url %}<a href="{{ google.url }}" target="_blank" rel="noopener">Zobacz wszystkie opinie w Google →</a>{% endif %}
             {% if google.write_url %}<a href="{{ google.write_url }}" target="_blank" rel="noopener">Wystaw opinię</a>{% endif %}
