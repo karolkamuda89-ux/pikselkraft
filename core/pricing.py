@@ -12,11 +12,12 @@ None = wycena indywidualna (kalkulator nie pokazuje kwoty).
 # 'panel'      = co klient sam zmienia (karty oferty, ksiezyce w historii),
 # 'for'        = dla kogo (jedno zdanie), 'features' = co dokladnie jest w pakiecie (karty w sekcji Oferta),
 # 'time'       = typowy czas realizacji.
+# 'card'       = krotki opis na kafelku pakietu (telefon, scena z planetami).
 # 'wp_short'   = to samo w jednej linijce (karta przy planecie, kafelki w wycenie).
 # 'wp'         = wersja na WordPressie (ten sam pakiet i cena "od"; lekki motyw + motyw potomny, bez kreatorow typu Elementor).
 # Czasy realizacji ustalone z Karolem (2026-11-21). Narzedzia: bez limitu w kazdym pakiecie (decyzja Karola 2026-11-30).
 BASE_OPTIONS = [
-    {'id': 'landing', 'label': 'Strona-wizytówka', 'hint': 'Jedna strona: oferta, o firmie, kontakt', 'price': 800,
+    {'id': 'landing', 'card': 'Jedna strona z ofertą i kontaktem', 'label': 'Strona-wizytówka', 'hint': 'Jedna strona: oferta, o firmie, kontakt', 'price': 800,
      'panel': 'Bez panelu do edycji: gotowa strona, która po prostu działa',
      'for': 'Dla firmy, która chce dobrze wyglądać w sieci i być łatwa do znalezienia, np. zakładu usługowego, warsztatu albo gabinetu.',
      'features': [
@@ -29,7 +30,7 @@ BASE_OPTIONS = [
      'time': '3–7 dni',
      'wp_short': 'Możliwa też wersja na WordPressie, z panelem.',
      'wp': 'Wolisz WordPressa? Mogę zrobić tę stronę na nim. Dostajesz wtedy prosty panel do zmiany tekstów i zdjęć.'},
-    {'id': 'firmowa', 'label': 'Strona firmowa', 'hint': 'Kilka podstron, galeria, formularz', 'price': 1100,
+    {'id': 'firmowa', 'card': 'Kilka podstron, galeria i prosty panel', 'label': 'Strona firmowa', 'hint': 'Kilka podstron, galeria, formularz', 'price': 1100,
      'panel': 'Panel rozszerzony: teksty, zdjęcia i galeria realizacji',
      'for': 'Dla firmy z szerszą ofertą, która chce pokazać usługi, realizacje i zbudować zaufanie przed pierwszym telefonem.',
      'features': [
@@ -43,7 +44,7 @@ BASE_OPTIONS = [
      'wp_short': 'Panel do wyboru: mój albo WordPress.',
      'wp': 'Panel do wyboru: mój albo WordPress. Na WordPressie stawiam lekki motyw z własnym kodem. '
            'Elementora i podobnych kreatorów nie używam, bo spowalniają stronę.'},
-    {'id': 'cms', 'label': 'Strona z pełnym panelem', 'hint': 'Rozbudowana strona, którą rozwijasz sam', 'price': 1700,
+    {'id': 'cms', 'card': 'Sam zmieniasz treść każdej podstrony', 'label': 'Strona z pełnym panelem', 'hint': 'Rozbudowana strona, którą rozwijasz sam', 'price': 1700,
      'panel': 'Pełny panel: treści wszystkich podstron, oferty, wpisy, galerie',
      'for': 'Dla firmy, która często zmienia oferty, cenniki albo teksty i chce robić to sama, bez czekania na informatyka.',
      'features': [
@@ -58,7 +59,7 @@ BASE_OPTIONS = [
      'wp': 'Pełny panel w Django albo WordPress z edytorem bloków. Wybierasz, w czym wolisz pracować, '
            'a jeśli nie wiesz, podpowiem, co pasuje do Twojej strony.'},
     # id zostaje "sklep" (uzywa go tez scena 3 w core/scenes.json)
-    {'id': 'sklep', 'label': 'Projekt indywidualny', 'hint': 'Sklep (WooCommerce albo szyty na miarę), restauracja z zamówieniami, płatności online, konta klientów', 'price': None,
+    {'id': 'sklep', 'card': 'Sklep, zamówienia lub rezerwacje online', 'label': 'Projekt indywidualny', 'hint': 'Sklep (WooCommerce albo szyty na miarę), restauracja z zamówieniami, płatności online, konta klientów', 'price': None,
      'panel': 'Panel szyty na miarę: produkty, zamówienia, płatności, klienci',
      'for': 'Gdy strona ma sprzedawać albo obsługiwać klientów: zamówienia, rezerwacje terminów, płatności, konta.',
      'features': [

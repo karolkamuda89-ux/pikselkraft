@@ -34,10 +34,10 @@
                 <div class="scene-cards">
                     {% if scene.cards == 'offer' %}
                     <p class="scene-cards-lead">Stuknij pakiet, żeby zobaczyć szczegóły:</p>
-                    {% for opt in base_options %}<button type="button" class="scene-card" data-offer-open="{{ opt.id }}"><b>{{ opt.label }}</b><span>{% if opt.price %}od {{ opt.price }} zł{% else %}wycena indywidualna{% endif %}</span></button>{% endfor %}
+                    {% for opt in base_options %}<button type="button" class="scene-card" data-offer-open="{{ opt.id }}"><b>{{ opt.label }}</b>{% if opt.card %}<small>{{ opt.card }}</small>{% endif %}<span>{% if opt.price %}od {{ opt.price }} zł{% else %}wycena indywidualna{% endif %}</span></button>{% endfor %}
                     {% else %}
                     <p class="scene-cards-lead">Stuknij projekt, żeby zobaczyć całą stronę:</p>
-                    {% for p in scene.projects %}<button type="button" class="scene-card" data-project="{{ p.slug }}"><b>{{ p.name }}</b><span>zobacz projekt</span></button>{% endfor %}
+                    {% for p in scene.projects %}<button type="button" class="scene-card" data-project="{{ p.slug }}"><b>{{ p.name }}</b>{% if p.card %}<small>{{ p.card }}</small>{% endif %}<span>zobacz projekt</span></button>{% endfor %}
                     {% endif %}
                 </div>
                 {% endif %}

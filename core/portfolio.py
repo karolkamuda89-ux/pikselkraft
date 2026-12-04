@@ -12,24 +12,28 @@ from django.templatetags.static import static
 PROJECTS = [
     {
         'slug': 'sajgon',
+        'card': 'Restauracja z zamówieniami online',   # krotki opis na kafelku (telefon, scena z flagami)
         'name': 'Sajgon Andrychów',
         'url': 'https://sajgonandrychow.pl/',
         'summary': 'Restauracja wietnamska: menu edytowane w panelu, konta klientów i zamówienia online z płatnością.',
     },
     {
         'slug': 'szyby',
+        'card': 'Odnowiona strona z blogiem i galerią',   # krotki opis na kafelku (telefon, scena z flagami)
         'name': 'Auto Szyby Pleszew',
         'url': 'https://szybypleszew.pl/',
         'summary': 'Przebudowa bardzo starej strony: wersja na telefon, HTTPS, galeria z panelu, blog, opinie Google.',
     },
     {
         'slug': 'sole',
+        'card': 'Biuro nieruchomości z ofertami w panelu',   # krotki opis na kafelku (telefon, scena z flagami)
         'name': 'sole.pl',
         'url': 'https://sole.pl/',
         'summary': 'Biuro nieruchomości (Teneryfa / Polska) z panelem do dodawania ofert.',
     },
     {
         'slug': 'chata',
+        'card': 'Dom w górach z kalendarzem rezerwacji',   # krotki opis na kafelku (telefon, scena z flagami)
         'name': 'Chata Górska',
         'url': 'https://chatagorska.pl/',
         'summary': 'Dom w górach z jacuzzi i sauną. Strona ma kalendarz wolnych terminów i rezerwację.',
