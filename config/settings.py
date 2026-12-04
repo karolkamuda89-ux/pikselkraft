@@ -8,6 +8,8 @@ import os
 import sys
 from pathlib import Path
 
+from django.utils.csp import CSP
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Lokalny plik .env (wzor: .env.example) z kluczami i haslami – NIE trafia do Gita (.gitignore).
@@ -43,6 +45,32 @@ if not DEBUG:
     # HSTS: przegladarka przez rok laczy sie tylko po HTTPS (HTTPS dziala od 2026-11-30; subdomen nie obejmuje)
     SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '31536000'))
 
+# Content-Security-Policy (wbudowane w Django 6: django.middleware.csp): skad przegladarka moze ladowac zasoby.
+# Skrypty BEZ 'unsafe-inline' - na stronie nie ma skryptow wpisanych w HTML ani onclick="", wszystko w static/js,
+# wiec wstrzykniety <script> sie nie wykona. Style z 'unsafe-inline', bo kilka elementow ma style="..." w szablonach.
+# Domeny Google: tag Google Ads (static/js/consent.js) laduje sie z googletagmanager.com i wysyla dane do tych adresow
+# (*.doubleclick.net, bo Google zmienia poddomeny, np. ad.doubleclick.net wyszlo dopiero w tescie w przegladarce).
+# Dodajesz nowa usluge zewnetrzna (np. mape, czat, czcionki z Google) -> dopisz jej domene tutaj, inaczej zostanie zablokowana.
+_GOOGLE_ADS = [
+    'https://www.googletagmanager.com', 'https://www.googleadservices.com',
+    'https://*.doubleclick.net', 'https://www.google.com', 'https://www.google.pl',
+]
+SECURE_CSP = {
+    'default-src': [CSP.SELF],
+    'script-src': [CSP.SELF, *_GOOGLE_ADS],
+    'style-src': [CSP.SELF, CSP.UNSAFE_INLINE],
+    'img-src': [CSP.SELF, 'data:', *_GOOGLE_ADS],
+    'font-src': [CSP.SELF],
+    'connect-src': [CSP.SELF, *_GOOGLE_ADS, 'https://*.google-analytics.com', 'https://*.analytics.google.com'],
+    'frame-src': ['https://*.doubleclick.net', 'https://www.googletagmanager.com'],
+    'form-action': [CSP.SELF],
+    'frame-ancestors': [CSP.NONE],
+    'base-uri': [CSP.SELF],
+    'object-src': [CSP.NONE],
+    # tylko na serwerze: lokalnie (http://localhost) przegladarka probowalaby wszystko pobierac przez https
+    'upgrade-insecure-requests': not DEBUG,
+}
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -59,6 +87,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # naglowek Content-Security-Policy z SECURE_CSP (nizej w tym pliku)
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
