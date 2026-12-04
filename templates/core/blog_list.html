@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% comment %} Lista wpisow na blogu – wpisy dodajesz w panelu /admin/ (Blog) {% endcomment %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}Blog o stronach internetowych dla firm | {{ site_name }}{% endblock %}
+{% block description %}Poradniki dla małych firm: ile kosztuje strona internetowa, WordPress czy kod od zera, wizytówka Google i lokalne SEO.{% endblock %}
+{% block content %}
+<section class="section page-text-inner">
+    <div class="container narrow">
+        <span class="eyebrow">Blog</span>
+        <h1>Blog o stronach dla firm</h1>
+        <p class="lead">Krótkie poradniki z tego, o co najczęściej pytają mnie klienci: ceny, technologie, czas realizacji i widoczność w Google.</p>
+        <div class="blog-list">
+            {% for p in posts %}
+            <a class="blog-card" href="{{ p.get_absolute_url }}">
+                <span class="blog-meta">{{ p.published|date:"j E Y" }} · {{ p.minutes }} min czytania</span>
+                <h2>{{ p.title }}</h2>
+                <p>{{ p.lead }}</p>
+                <span class="blog-more">Czytaj →</span>
+            </a>
+            {% empty %}
+            <p>Wkrótce pojawią się tu pierwsze wpisy.</p>
+            {% endfor %}
+        </div>
+        {% include 'core/_page_cta.html' %}
+    </div>
+</section>
+{% endblock %}

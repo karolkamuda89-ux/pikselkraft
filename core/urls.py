@@ -22,6 +22,8 @@ urlpatterns = [
     path('strony-internetowe-<slug:city>/', views.city_page, name='city'),
     path('sklep-internetowy/', views.shop_page, name='shop'),
     path('strony-wordpress/', views.wordpress_page, name='wordpress'),
+    path('blog/', views.blog_list, name='blog'),
+    path('blog/<slug:slug>/', views.blog_post, name='blog_post'),
     # dawny adres (strona tylko dla restauracji) – stale przekierowanie, zeby linki i Google trafialy w nowe miejsce
     path('strona-dla-restauracji/', RedirectView.as_view(url='/sklep-internetowy/', permanent=True)),
     path('llms.txt', views.llms_txt, name='llms'),

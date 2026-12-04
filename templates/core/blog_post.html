@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% comment %} Wpis na blogu – tresc z panelu (core/models.BlogPost), formatowanie w core/blog.py {% endcomment %}
+{% block body_class %}page-text page-seo{% endblock %}
+{% block extra_head %}{{ page_schema }}{% endblock %}
+{% block title %}{{ post.title }}{% if post.title|length <= 48 %} | {{ site_name }}{% endif %}{% endblock %}
+{% block description %}{{ post.description }}{% endblock %}
+{% block content %}
+<article class="section page-text-inner">
+    <div class="container narrow">
+        <a class="eyebrow" href="{% url 'core:blog' %}">Blog</a>
+        <h1>{{ post.title }}</h1>
+        <p class="blog-meta">{{ post.published|date:"j E Y" }} · {{ post.minutes }} min czytania · {{ site_owner }}</p>
+        <p class="lead">{{ post.lead }}</p>
+        <div class="blog-body">{{ post.body_html }}</div>
+        {% if others %}
+        <h2 class="seo-h2">Przeczytaj też</h2>
+        <ul class="blog-others">{% for o in others %}<li><a href="{{ o.get_absolute_url }}">{{ o.title }}</a></li>{% endfor %}</ul>
+        {% endif %}
+        {% include 'core/_page_cta.html' %}
+    </div>
+</article>
+{% endblock %}

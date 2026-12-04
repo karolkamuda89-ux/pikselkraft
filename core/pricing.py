@@ -76,6 +76,11 @@ BASE_OPTIONS = [
      'wp': 'WooCommerce, gdy chcesz znany panel i gotowe integracje. Sklep szyty na miarę w Django, gdy sprzedajesz w nietypowy sposób.'},
 ]
 
+# Ta sama linijka przy kazdym pakiecie (karta pakietu, karta przy planecie, kafelki wyceny): mozna dolozyc narzedzia.
+TOOLS_NOTE = 'Możesz dołożyć narzędzia, np. kalendarz rezerwacji, blog albo galerię.'
+for _opt in BASE_OPTIONS:
+    _opt['tools'] = TOOLS_NOTE
+
 # Narzedzia (dodatki) – klient zaznacza dowolne, w kazdym pakiecie.
 # 'price' = kwota doliczana w kalkulatorze (dolna granica); 'price_max' (opcjonalnie) = gorna granica pokazywana jako zakres.
 # UWAGA: kwoty dodatkow to propozycja do zatwierdzenia przez Karola.

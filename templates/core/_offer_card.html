@@ -4,10 +4,12 @@
 <p class="offer-panel">{{ opt.panel }}</p>
 {% if full %}
 <ul class="offer-features">{% for f in opt.features %}<li>{{ f }}</li>{% endfor %}</ul>
+{% if opt.tools %}<p class="offer-wp-mini offer-tools"><b>+ narzędzia</b>{{ opt.tools }}</p>{% endif %}
 {% if opt.wp %}<p class="offer-wp"><span class="offer-wp-tag">WordPress</span>{{ opt.wp }} <a href="{% url 'core:wordpress' %}">Więcej o stronach na WordPressie →</a></p>{% endif %}
 {% elif tile %}
 <ul class="offer-features offer-features--tile">{% for f in opt.features|slice:":3" %}<li>{{ f }}</li>{% endfor %}</ul>
 {% if opt.wp_short %}<p class="offer-wp-mini"><b>WordPress</b>{{ opt.wp_short }}</p>{% endif %}
+{% if opt.tools %}<p class="offer-wp-mini offer-tools"><b>+ narzędzia</b>{{ opt.tools }}</p>{% endif %}
 {% endif %}
 <p class="price">{% if opt.price %}od <strong>{{ opt.price }} zł</strong>{% else %}<strong>wycena indywidualna</strong>{% endif %}</p>
 {% if full or tile %}<p class="offer-time">Czas realizacji: {{ opt.time }}</p>{% endif %}

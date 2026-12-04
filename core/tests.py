@@ -204,3 +204,24 @@ class SeoTests(TestCase):
         sitemap = self.client.get('/sitemap.xml').content.decode()
         self.assertIn('/strony-internetowe-kozy/', sitemap)
         self.assertIn('/cennik/', sitemap)
+
+
+class BlogTests(TestCase):
+    def test_lista_i_wpis(self):
+        from .models import BlogPost
+        r = self.client.get('/blog/')
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'Ile kosztuje strona internetowa')   # wpisy z migracji 0004
+        r = self.client.get('/blog/ile-kosztuje-strona-internetowa/')
+        self.assertContains(r, '<h2>Od czego zależy cena</h2>', html=True)
+        self.assertContains(r, 'BlogPosting')
+        # ukryty wpis -> 404
+        BlogPost.objects.filter(slug='ile-kosztuje-strona-internetowa').update(is_published=False)
+        self.assertEqual(self.client.get('/blog/ile-kosztuje-strona-internetowa/').status_code, 404)
+
+    def test_tresc_jest_ekranowana(self):
+        from .blog import render
+        html = render('<script>alert(1)</script>\n\n[link](javascript:alert(1)) i [ok](/cennik/)')
+        self.assertNotIn('<script>', html)
+        self.assertNotIn('href="javascript', html)
+        self.assertIn('<a href="/cennik/">ok</a>', html)

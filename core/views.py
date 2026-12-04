@@ -194,6 +194,34 @@ def wordpress_page(request):
                  {'r': r, 'base_options': pricing.BASE_OPTIONS}, [seo.faq(r['faq'])])
 
 
+def blog_list(request):
+    """Lista wpisow na blogu."""
+    from .models import BlogPost
+    posts = BlogPost.objects.filter(is_published=True)
+    return _page(request, 'core/blog_list.html', [('Blog', '/blog/')], {'posts': posts})
+
+
+def blog_post(request, slug):
+    """Pojedynczy wpis na blogu (dane strukturalne BlogPosting dla Google)."""
+    from django.shortcuts import get_object_or_404
+    from . import seo
+    from .models import BlogPost
+    post = get_object_or_404(BlogPost, slug=slug, is_published=True)
+    url = seo.base_url(request)
+    article = {
+        '@context': 'https://schema.org', '@type': 'BlogPosting',
+        'headline': post.title, 'description': post.description,
+        'datePublished': post.published.isoformat(), 'dateModified': post.updated_at.date().isoformat(),
+        'mainEntityOfPage': f'{url}{post.get_absolute_url()}',
+        'author': {'@type': 'Person', 'name': settings.SITE_OWNER, 'url': f'{url}/'},
+        'publisher': {'@id': f'{url}/#firma'},
+        'inLanguage': 'pl-PL',
+    }
+    others = BlogPost.objects.filter(is_published=True).exclude(pk=post.pk)[:3]
+    return _page(request, 'core/blog_post.html', [('Blog', '/blog/'), (post.title, post.get_absolute_url())],
+                 {'post': post, 'others': others}, [article])
+
+
 def shop_page(request):
     """Sklep internetowy i zamowienia online (sklepy + restauracje)."""
     from . import seo, seo_content
@@ -224,7 +252,7 @@ def llms_txt(request):
     for c in pricing.care_table():
         lines.append(f'- {c["label"]}: od {c["price_list"][-1]["monthly"]} zł/mies. (płatne rocznie). {c["hint"]}')
     lines += ['', '## Strony', f'- [Cennik]({url}/cennik/)', f'- [Realizacje]({url}/realizacje/)',
-              f'- [Pytania i odpowiedzi]({url}/pytania/)', f'- [Sklep internetowy i zamówienia online]({url}/sklep-internetowy/)', f'- [Strony na WordPressie]({url}/strony-wordpress/)',
+              f'- [Pytania i odpowiedzi]({url}/pytania/)', f'- [Sklep internetowy i zamówienia online]({url}/sklep-internetowy/)', f'- [Strony na WordPressie]({url}/strony-wordpress/)', f'- [Blog]({url}/blog/)',
               f'- [Obszar działania]({url}/obszar-dzialania/)', f'- [Wzór umowy]({url}/wzor-umowy/)']
     return HttpResponse('\n'.join(lines) + '\n', content_type='text/plain; charset=utf-8')
 

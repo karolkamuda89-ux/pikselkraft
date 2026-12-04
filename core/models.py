@@ -1,4 +1,4 @@
-"""Modele bazy danych: wiadomosci z formularza kontaktowego."""
+"""Modele bazy danych: wiadomosci z formularza kontaktowego i wpisy na blogu."""
 from django.db import models
 
 
@@ -27,3 +27,40 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f'{self.name} – {self.created_at:%d.%m.%Y %H:%M}'
+
+
+class BlogPost(models.Model):
+    """Wpis na blogu (/blog/). Tresc piszesz zwyklym tekstem – formatowanie opisane w core/blog.py."""
+
+    title = models.CharField('Tytuł', max_length=150)
+    slug = models.SlugField('Adres (część po /blog/)', max_length=160, unique=True,
+                            help_text='Np. ile-kosztuje-strona-internetowa. Bez polskich znaków i spacji.')
+    description = models.CharField('Opis dla Google', max_length=160,
+                                   help_text='Do 160 znaków. Pokazuje się pod tytułem w wynikach wyszukiwania.')
+    lead = models.TextField('Wstęp', help_text='1–3 zdania na początek wpisu i na liście wpisów.')
+    body = models.TextField('Treść', help_text='## śródtytuł, - punkt listy, **pogrubienie**, [tekst](/adres/), pusta linia = nowy akapit.')
+    published = models.DateField('Data publikacji')
+    is_published = models.BooleanField('Opublikowany', default=True, help_text='Odznacz, żeby ukryć wpis na stronie.')
+    updated_at = models.DateTimeField('Ostatnia zmiana', auto_now=True)
+
+    class Meta:
+        ordering = ['-published', '-id']
+        verbose_name = 'wpis na blogu'
+        verbose_name_plural = 'Blog'
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse('core:blog_post', args=[self.slug])
+
+    @property
+    def body_html(self):
+        from .blog import render
+        return render(self.body)
+
+    @property
+    def minutes(self):
+        """Szacowany czas czytania (ok. 200 slow na minute)."""
+        return max(1, round(len(f'{self.lead} {self.body}'.split()) / 200))

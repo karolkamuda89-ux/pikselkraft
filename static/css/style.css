@@ -136,7 +136,9 @@ h3 { font-size: 20px; font-weight: 800; }
 .story.is-live .scene.is-active .scene-cam { will-change: transform; animation: cam-breathe 14s ease-in-out infinite alternate; }
 @keyframes cam-breathe { to { transform: scale(1.04); } }
 /* sceny niewidoczne nie sa w ogole renderowane (nawet ich petle); wychodzaca – do konca przenikania */
-.story.is-live .scene:not(.is-active):not(.is-leaving) { content-visibility: hidden; }
+/* (od pierwszego kadru, nie dopiero po starcie story.js - wczesniej przegladarka ukladala na starcie wszystkie 5 scen,
+   ok. 600 elementow, choc widac tylko pierwsza; story.js i tak wlacza to od razu, wiec nic sie nie zmienia w dzialaniu) */
+.scene:not(.is-active):not(.is-leaving) { content-visibility: hidden; }
 .story.is-live .scene:not(.is-active):not(.is-leaving) * { animation-play-state: paused !important; }
 
 /* "pudelko sceny": stale proporcje (16:9, na telefonie 9:16), skalowane jak tlo (cover) i wysrodkowane.
@@ -668,6 +670,8 @@ h3 { font-size: 20px; font-weight: 800; }
 /* ---------- oferta w historii (po ostatniej scenie) ---------- */
 .story-offer { position: absolute; inset: 0; z-index: 45; display: flex; align-items: center; visibility: hidden; pointer-events: none; }
 .story.is-offer .story-offer { visibility: visible; pointer-events: auto; }
+/* oferta po ostatniej scenie: dopoki zamknieta, przegladarka jej nie uklada (ok. 200 elementow mniej na starcie strony) */
+.story:not(.is-offer) .story-offer { content-visibility: hidden; }
 .story--static .story-offer { display: none; }
 .story.is-offer .story-skip, .story.is-offer .story-progress, .story.is-offer .story-hint { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .story-offer-inner { padding-top: var(--header-h); }   /* szerokosc i marginesy z .container */
@@ -1546,3 +1550,26 @@ h3 { font-size: 20px; font-weight: 800; }
 .price-compare { margin-bottom: 14px; }
 .price-compare .price-compare-range { margin: 2px 0 8px; color: var(--ember); font-weight: 600; }
 @media (min-width: 900px) { .price-factors { grid-template-columns: repeat(3, 1fr); } }
+
+/* linijka "+ narzedzia" przy pakiecie (core/pricing.py TOOLS_NOTE) – jak linijka WordPress, inny kolor etykiety */
+.offer-tools { margin-top: 8px; }
+.offer-tools b { background: rgba(255, 255, 255, .08); color: var(--ink); }
+.offer-card .offer-tools { margin: 14px 0 0; }
+
+/* ---------- blog (/blog/) ---------- */
+.blog-list { display: grid; gap: 16px; margin: 30px 0 10px; }
+.blog-card { display: block; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--sub); text-decoration: none; transition: border-color .2s, translate .2s; }
+.blog-card:hover { border-color: var(--ember); translate: 0 -3px; }
+.blog-card h2 { margin: 6px 0 8px; color: var(--ink); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.3; }
+.blog-card p { margin: 0 0 12px; line-height: 1.6; }
+.blog-meta { display: block; margin: 0; color: var(--sub); font-size: 13px; }
+article .blog-meta { margin: 4px 0 18px; }
+.blog-more { color: var(--ember); font-weight: 600; font-size: 14px; }
+.blog-body { line-height: 1.75; }
+.blog-body h2 { margin: 38px 0 12px; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.3; }
+.blog-body h3 { margin: 26px 0 8px; font-size: 19px; }
+.blog-body ul, .blog-body ol { margin: 0 0 18px; padding-left: 22px; }
+.blog-body li { margin: 6px 0; }
+.blog-body a { color: var(--ember); }
+.blog-others { padding-left: 20px; line-height: 1.8; }
+.blog-others a { color: var(--ember); }
