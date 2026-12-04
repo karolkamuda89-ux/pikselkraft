@@ -92,6 +92,34 @@
     </div>
 </section>
 
+{% if google.reviews %}
+{# ================= OPINIE z wizytowki Google (core/google_reviews.py, odswiezane same co 12 h) ================= #}
+<section class="section section-alt" id="opinie">
+    <div class="container">
+        <span class="eyebrow">Opinie</span>
+        <h2 class="reveal">Co mówią klienci</h2>
+        <p class="reviews-summary reveal"><span class="reviews-stars" aria-hidden="true">{% for i in "12345" %}<span{% if forloop.counter > google.stars_full %} class="off"{% endif %}>★</span>{% endfor %}</span>
+            <b>{{ google.rating|floatformat:1 }}</b> na podstawie {{ google.count }} opinii w&nbsp;Google</p>
+        <div class="reviews-grid">
+            {% for r in google.reviews %}
+            <figure class="review-card reveal">
+                <div class="review-head"><span class="review-avatar" aria-hidden="true">{{ r.initial }}</span>
+                    <div><b>{% if r.author_url %}<a href="{{ r.author_url }}" target="_blank" rel="noopener nofollow">{{ r.author }}</a>{% else %}{{ r.author }}{% endif %}</b>
+                    <span class="review-when">{{ r.when }}</span></div>
+                    <span class="review-stars" aria-label="Ocena {{ r.rating }} na 5">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% endif %}{% endfor %}</span></div>
+                <blockquote>{{ r.text|linebreaksbr }}</blockquote>
+            </figure>
+            {% endfor %}
+        </div>
+        <p class="reviews-links">
+            {% if google.url %}<a href="{{ google.url }}" target="_blank" rel="noopener">Zobacz wszystkie opinie w Google →</a>{% endif %}
+            {% if google.write_url %}<a href="{{ google.write_url }}" target="_blank" rel="noopener">Wystaw opinię</a>{% endif %}
+            <span class="reviews-source">Opinie pobierane automatycznie z&nbsp;Google</span>
+        </p>
+    </div>
+</section>
+{% endif %}
+
 <div class="px-divider" aria-hidden="true"></div>
 
 {# ================= KONTAKT ================= #}

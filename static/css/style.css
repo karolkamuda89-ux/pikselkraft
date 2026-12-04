@@ -1573,3 +1573,22 @@ article .blog-meta { margin: 4px 0 18px; }
 .blog-body a { color: var(--ember); }
 .blog-others { padding-left: 20px; line-height: 1.8; }
 .blog-others a { color: var(--ember); }
+
+/* ---------- opinie z wizytowki Google (core/google_reviews.py) ---------- */
+.reviews-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 8px 0 26px; color: var(--sub); }
+.reviews-summary b { color: var(--ink); font-size: 20px; }
+.reviews-stars { color: var(--ember); letter-spacing: 2px; font-size: 18px; }
+.reviews-stars .off { color: var(--line); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.review-card { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.review-head > div { flex: 1; min-width: 0; }
+.review-head b { display: block; color: var(--ink); }
+.review-head b a { color: inherit; text-decoration: none; }
+.review-avatar { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--ember-soft); color: var(--ember); font-weight: 700; }
+.review-when { color: var(--sub); font-size: 13px; }
+.review-stars { color: var(--ember); letter-spacing: 1px; }
+.review-card blockquote { margin: 0; color: var(--ink); line-height: 1.6; }
+.reviews-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
+.reviews-links a { color: var(--ember); font-weight: 600; }
+.reviews-source { color: var(--sub); font-size: 13px; }

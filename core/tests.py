@@ -225,3 +225,21 @@ class BlogTests(TestCase):
         self.assertNotIn('<script>', html)
         self.assertNotIn('href="javascript', html)
         self.assertIn('<a href="/cennik/">ok</a>', html)
+
+
+class GoogleReviewsTests(TestCase):
+    def test_bez_klucza_sekcja_sie_nie_pokazuje(self):
+        r = self.client.get('/')
+        self.assertNotContains(r, 'id="opinie"')
+
+    def test_parsowanie_odpowiedzi(self):
+        from .google_reviews import _parse
+        data = {'rating': 5, 'userRatingCount': 3, 'googleMapsUri': 'https://maps.google.com/?cid=1', 'reviews': [
+            {'rating': 5, 'text': {'text': 'Super strona'}, 'authorAttribution': {'displayName': 'Jan'}, 'relativePublishTimeDescription': 'tydzień temu'},
+            {'rating': 2, 'text': {'text': 'Slabo'}, 'authorAttribution': {'displayName': 'X'}},
+            {'rating': 5, 'text': {'text': ''}, 'authorAttribution': {'displayName': 'Y'}},
+        ]}
+        out = _parse(data)
+        self.assertEqual(out['count'], 3)
+        self.assertEqual([r['author'] for r in out['reviews']], ['Jan'])   # slaba i pusta pominiete
+        self.assertEqual(out['reviews'][0]['initial'], 'J')

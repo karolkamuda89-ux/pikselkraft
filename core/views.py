@@ -17,6 +17,7 @@ from django.views.decorators.http import require_POST
 from django.templatetags.static import static
 
 from . import portfolio, pricing, scenes
+from .google_reviews import get_google_reviews
 from .forms import ContactForm
 
 logger = logging.getLogger(__name__)
@@ -107,6 +108,7 @@ def home(request):
         'care_periods': pricing.CARE_PERIODS,
         'projects': portfolio.preview_data(),
         'scenes': scenes.load(),
+        'google': get_google_reviews(),   # opinie z wizytowki Google (core/google_reviews.py)
         # tryb ustawiania obiektow na scenach – tylko lokalnie (DEBUG) i po dopisaniu ?edycja=1
         'story_edit': settings.DEBUG and 'edycja' in request.GET,
     })

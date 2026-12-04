@@ -173,6 +173,15 @@ SITE_TAGLINE = 'Strony internetowe dla małych firm'
 SITE_OWNER = 'Karol Kamuda'
 SITE_PHONE = '531 210 548'   # w formie do wyswietlania; link tel: z +48 tworzy sie sam
 SITE_EMAIL = os.environ.get('SITE_EMAIL', 'kontakt.pikselkraft@gmail.com')   # bez skrzynki w domenie (decyzja 2026-11-30)
+# Opinie z wizytowki Google Pikselkraft (core/google_reviews.py) - pobierane same przez Places API (New), cache 12 h.
+# Klucz API tylko w .env na serwerze (GOOGLE_PLACES_API_KEY). Bez klucza / Place ID sekcja opinii sie nie pokazuje.
+GOOGLE_PLACES_API_KEY = os.environ.get('GOOGLE_PLACES_API_KEY', '')
+GOOGLE_PLACE_ID = os.environ.get('GOOGLE_PLACE_ID', '')
+GOOGLE_REVIEWS_URL = os.environ.get('GOOGLE_REVIEWS_URL', '')   # link do wizytowki (zapasowy, gdy Google go nie poda)
+GOOGLE_REVIEWS_CACHE_SECONDS = 12 * 60 * 60
+if 'test' in sys.argv:
+    GOOGLE_PLACES_API_KEY = ''
+
 SITE_FACEBOOK = 'https://www.facebook.com/profile.php?id=61596952387090'   # fanpage (gdy bedzie nazwa @pikselkraft – podmienic na facebook.com/pikselkraft)
 
 # Google Ads: tag Google i konwersje (identyfikatory sa publiczne – i tak widac je w kodzie strony).
