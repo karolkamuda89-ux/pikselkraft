@@ -11,7 +11,7 @@
         <h1>Ile kosztuje strona internetowa?</h1>
         <p class="lead">Każdy pakiet ma cenę „od”. Ostateczną kwotę ustalamy po krótkiej rozmowie, a płacisz w dwóch częściach: pierwszą dopiero po akceptacji projektu.</p>
         <div class="offer-grid seo-offers">
-            {% for opt in base_options %}<article class="offer-card">{% include 'core/_offer_card.html' with full=True %}<a class="pick-link" href="{% url 'core:home' %}?wybor=base-{{ opt.id }}#kontakt" data-pick="base-{{ opt.id }}" data-pick-label="{{ opt.label }}">Zapytaj o ten pakiet <span aria-hidden="true">→</span></a></article>{% endfor %}
+            {% for opt in base_options %}<article class="offer-card">{% include 'core/_offer_card.html' with full=True %}<a class="pick-link" href="{% url 'core:home' %}?wybor=base-{{ opt.id }}#kontakt" rel="nofollow" data-pick="base-{{ opt.id }}" data-pick-label="{{ opt.label }}">Zapytaj o ten pakiet <span aria-hidden="true">→</span></a></article>{% endfor %}
         </div>
         <ul class="included">
             <li class="included-title">W każdej cenie:</li>

@@ -15,7 +15,7 @@
             </p>
             {% endfor %}
             <ul class="offer-features">{% for f in plan.features %}<li>{{ f }}</li>{% endfor %}</ul>
-            <a class="pick-link" href="{% url 'core:home' %}?wybor=care-{{ plan.id }}#kontakt" data-pick="care-{{ plan.id }}" data-pick-label="pakiet {{ plan.label }}" data-planet-close>Wybieram {{ plan.label }} <span aria-hidden="true">→</span></a>
+            <a class="pick-link" href="{% url 'core:home' %}?wybor=care-{{ plan.id }}#kontakt" rel="nofollow" data-pick="care-{{ plan.id }}" data-pick-label="pakiet {{ plan.label }}" data-planet-close>Wybieram {{ plan.label }} <span aria-hidden="true">→</span></a>
         </article>
         {% endfor %}
     </div>

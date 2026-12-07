@@ -21,7 +21,7 @@
         <h2 class="seo-h2">Pakiety na WordPressie</h2>
         <p>Każdy pakiet zrobię na WordPressie w tej samej cenie.</p>
         <div class="wp-packages">
-            {% for opt in base_options %}<a class="wp-package" href="{% url 'core:home' %}?wybor=base-{{ opt.id }}#kontakt" data-pick="base-{{ opt.id }}" data-pick-label="{{ opt.label }}">
+            {% for opt in base_options %}<a class="wp-package" href="{% url 'core:home' %}?wybor=base-{{ opt.id }}#kontakt" rel="nofollow" data-pick="base-{{ opt.id }}" data-pick-label="{{ opt.label }}">
                 <b>{{ opt.label }}</b>
                 <span class="wp-package-price">{% if opt.price %}od {{ opt.price }} zł{% else %}wycena indywidualna{% endif %}</span>
                 <span class="wp-package-text">{{ opt.wp }}</span>

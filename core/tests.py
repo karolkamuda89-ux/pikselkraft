@@ -199,6 +199,7 @@ class SeoTests(TestCase):
     def test_robots_llms_and_sitemap(self):
         robots = self.client.get('/robots.txt').content.decode()
         self.assertIn('OAI-SearchBot', robots)
+        self.assertIn('Disallow: /*?wybor=', robots)
         self.assertIn('Sitemap:', robots)
         self.assertIn('od 800 zł', self.client.get('/llms.txt').content.decode())
         sitemap = self.client.get('/sitemap.xml').content.decode()

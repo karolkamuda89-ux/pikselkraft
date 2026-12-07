@@ -8,7 +8,7 @@
             <p class="extra-price">{% if e.price %}od <b>{{ e.price }} zł</b>{% else %}<b>{{ e.price_note }}</b>{% endif %}</p>
             <p>{{ e.info }}</p>
             {# caly kafelek klikalny: przewija do formularza i wpisuje usluge do wiadomosci (main.js: data-pick) #}
-            <a class="pick-link" href="{% url 'core:home' %}?wybor=extra-{{ e.id }}#kontakt" data-pick="extra-{{ e.id }}" data-pick-label="{{ e.label }}" data-planet-close>Zapytaj o tę usługę <span aria-hidden="true">→</span></a>
+            <a class="pick-link" href="{% url 'core:home' %}?wybor=extra-{{ e.id }}#kontakt" rel="nofollow" data-pick="extra-{{ e.id }}" data-pick-label="{{ e.label }}" data-planet-close>Zapytaj o tę usługę <span aria-hidden="true">→</span></a>
         </article>
         {% endfor %}
     </div>

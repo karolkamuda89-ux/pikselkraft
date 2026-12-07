@@ -272,9 +272,11 @@ def robots_txt(request):
     """/robots.txt – wszystko dla wyszukiwarek oprocz panelu admina, plus adres mapy strony."""
     # boty wyszukiwarek AI wpuszczone jawnie (ChatGPT, Claude, Perplexity) – strona ma byc polecana przez czaty
     ai_bots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot']
-    lines = ['User-agent: *', 'Disallow: /admin/', '']
+    # /?wybor=... to linki "Zapytaj o pakiet" (wypelniaja formularz); dla Google to duplikaty strony glownej
+    blocked = ['Disallow: /admin/', 'Disallow: /*?wybor=']
+    lines = ['User-agent: *', *blocked, '']
     for bot in ai_bots:
-        lines += [f'User-agent: {bot}', 'Allow: /', 'Disallow: /admin/', '']
+        lines += [f'User-agent: {bot}', 'Allow: /', *blocked, '']
     lines.append(f'Sitemap: {request.build_absolute_uri("/sitemap.xml")}')
     return HttpResponse('\n'.join(lines) + '\n', content_type='text/plain; charset=utf-8')
 
