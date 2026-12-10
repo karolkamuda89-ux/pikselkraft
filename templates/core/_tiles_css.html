@@ -19,13 +19,13 @@ a.k-tile{text-decoration:none}
 .k-head{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-height:clamp(210px,22vw,300px);padding:20px 22px;cursor:pointer;color:var(--fg);font-family:inherit}
 .k-head:focus-visible,a.k-tile:focus-visible{outline:3px solid var(--hl);outline-offset:-3px;border-radius:10px}
 .k-num{align-self:flex-start;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;font-size:12px;font-weight:800;color:var(--bgc);background:var(--fg);border-radius:3px}
-.k-visual{display:flex;flex-direction:column;justify-content:center;flex:1;padding:14px 0;font-weight:900;letter-spacing:-.055em;line-height:.9;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.k-visual{display:flex;flex-direction:column;justify-content:center;flex:1;padding:14px 0;font-family:var(--font-head,inherit);font-weight:800;letter-spacing:-.05em;line-height:.92;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
 .v-big{font-size:clamp(56px,7vw,112px)}
 .v-mid{font-size:clamp(36px,4.2vw,64px)}
 .v-row{display:flex;align-items:baseline;gap:.15em;font-size:clamp(48px,6vw,96px)}
 .v-row small{font-size:.45em;opacity:.55}
 .v-row i{font-style:normal;font-size:.5em;opacity:.7}
-.v-cap{font-size:clamp(16px,1.6vw,22px);letter-spacing:-.02em;font-weight:800;margin-top:8px;color:var(--fgs);line-height:1.15}
+.v-cap{font-size:clamp(16px,1.6vw,22px);letter-spacing:-.01em;font-weight:700;margin-top:8px;color:var(--fgs);line-height:1.15}
 .v-chips{display:flex;flex-wrap:wrap;gap:8px}
 .v-chips b{font-size:clamp(20px,2.3vw,32px);letter-spacing:-.03em;padding:5px 15px;border:3px solid currentColor;border-radius:999px}
 .v-chips b:last-child{color:var(--hl)}
@@ -33,7 +33,7 @@ a.k-tile{text-decoration:none}
 .t-photo .k-visual img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.55}
 .t-photo .k-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,.1),rgba(15,17,21,.92) 75%)}
 .t-photo .k-head{justify-content:flex-end}
-.k-tile .k-title{display:block;margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance;color:var(--fg)}
+.k-tile .k-title{display:block;margin:0;font-family:var(--font-head,inherit);font-size:clamp(20px,1.9vw,25px);line-height:1.18;letter-spacing:-.02em;font-weight:800;text-wrap:balance;color:var(--fg)}
 .k-teaser{display:block;margin-top:6px;color:var(--fgs);font-size:15px;line-height:1.45;max-width:48ch;font-weight:400;letter-spacing:-.005em}
 .k-meta{display:block;margin-top:8px;color:var(--fgs);font-size:13px;font-weight:600}
 .k-more{display:inline-block;align-self:flex-start;margin-top:10px;font-size:14px;font-weight:800;border-bottom:2px solid currentColor;color:var(--fg)}
@@ -60,6 +60,9 @@ a.k-tile{text-decoration:none}
 .k-cta::after{content:" →"}
 .k-cta:hover{box-shadow:inset 0 0 0 1.5px currentColor}
 .is-open .k-cta{display:none}
+/* waska karta: pigulka "Wycena" pod "Czytaj", zamiast na nim */
+.k-tile{container-type:inline-size}
+@container (max-width:360px){.k-cta{position:relative;right:auto;bottom:auto;display:inline-block;margin:-8px 0 18px 22px}}
 /* karta z cenami (poradnik): po lewej tytul + moje ceny, po prawej porownanie */
 .feat{display:grid;grid-template-columns:minmax(230px,.8fr) 2.7fr;gap:20px;padding:16px 18px}
 .feat-txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -77,6 +80,8 @@ a.k-tile{text-decoration:none}
 .g-prices .is-pick em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--hl);padding:3px 8px;border-radius:3px;margin-bottom:8px}
 .g-prices .is-muted{background:transparent;border-style:dashed}
 .g-prices .is-muted span{color:var(--fgs);font-size:clamp(17px,1.6vw,20px)}
+.g-prices b,.g-prices span,.k-num,.k-btn,.k-more,.k-cta{font-family:var(--font-head,inherit)}
+.g-prices span{letter-spacing:-.035em}
 .checks{list-style:none;margin:6px 0 0;padding:0}
 .checks li{position:relative;padding-left:22px;margin:0 0 3px;font-size:14px;line-height:1.4;color:var(--fg)}
 .checks li::before{content:"";position:absolute;left:2px;top:5px;width:9px;height:9px;background:var(--hl);box-shadow:3px 3px 0 rgba(184,90,18,.3)}

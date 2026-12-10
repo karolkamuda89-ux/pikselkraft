@@ -14,9 +14,14 @@
 <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{% url 'core:pricing' %}">
 <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
 <meta name="theme-color" content="#0b0c0f">
+<link rel="preload" href="{% static 'fonts/inter-head-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <style>
+/* Inter tylko do naglowkow: jedna grubosc, tylko potrzebne znaki (static/fonts/inter-head-*.woff2, ok. 14 KB) */
+@font-face{font-family:"Inter Head";font-weight:700 900;font-display:swap;src:url("{% static 'fonts/inter-head-latin.woff2' %}") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+20AC}
+@font-face{font-family:"Inter Head";font-weight:700 900;font-display:swap;src:url("{% static 'fonts/inter-head-pl.woff2' %}") format("woff2");unicode-range:U+0100-017F}
 :root{--bg:#0b0c0f;--card:#16181e;--card2:#1b1e25;--line:#262932;--ink:#f4efe8;--sub:#a39d94;--ember:#ff9d42;--ember-soft:rgba(255,157,66,.12);--ok:#6fd3a0;--err:#ff7a6b;
---font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif}
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+--font-head:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Head",system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
@@ -26,7 +31,7 @@ img{max-width:100%;display:block;height:auto}
 /* naglowek */
 .top{position:sticky;top:0;z-index:20;background:rgba(11,12,15,.94);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:17px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:17px;letter-spacing:-.02em}
 .brand i{width:11px;height:11px;background:var(--ember);box-shadow:5px 5px 0 rgba(255,157,66,.45)}
 .tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .tel b{color:var(--ember)}
@@ -35,7 +40,8 @@ img{max-width:100%;display:block;height:auto}
 .intro h1{margin:.2em 0 .15em}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--ember);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .eyebrow::before{content:"";width:8px;height:8px;background:var(--ember)}
-h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.03em;margin:.3em 0 .25em;font-weight:800;text-wrap:balance}
+h1{font-family:var(--font-head);font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.035em;margin:.3em 0 .25em;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--ember)}
 .intro p{color:var(--sub);font-size:clamp(16px,1.7vw,19px);max-width:60ch;margin:0}
 {% include 'core/_tiles_css.html' %}
 /* przyciski poza kartami (formularz, plywajacy przycisk, pasek cookies) */
@@ -52,7 +58,7 @@ h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.03em;margi
 .author{margin:26px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px)}
 .who{display:flex;gap:16px;align-items:flex-start}
 .avatar{flex:none;display:grid;place-items:center;width:58px;height:58px;background:var(--ember);color:#1a0f05;font-weight:800;border-radius:2px;box-shadow:4px 4px 0 rgba(255,157,66,.35)}
-.author h2{margin:0 0 8px;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em}
+.author h2{font-family:var(--font-head);letter-spacing:-.03em;margin:0 0 8px;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em}
 .author p{margin:0 0 10px;color:var(--sub)}
 form{display:grid;gap:12px}
 label{font-size:14px;font-weight:600}
@@ -90,7 +96,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ember)}
 <main class="wrap">
     <section class="intro">
         <span class="eyebrow">Poradnik 2026</span>
-        <h1>Ile kosztuje strona internetowa?</h1>
+        <h1>Ile kosztuje <em>strona internetowa?</em></h1>
         <p>Konkretne kwoty, ukryte koszty i pytania przed podpisaniem umowy. Kliknij temat, który Cię interesuje.</p>
     </section>
 
