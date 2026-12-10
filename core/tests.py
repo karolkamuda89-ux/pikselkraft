@@ -315,3 +315,13 @@ class PriceGuideTests(TestCase):
         r = self.client.get('/admin/core/landingvisit/')
         self.assertContains(r, 'Lejek (2 wejść')
         self.assertContains(r, 'Na czym firmy najczęściej tracą pieniądze')
+
+    def test_own_visits_are_not_counted(self):
+        from django.contrib.auth.models import User
+        from django.test import override_settings
+        from .models import LandingVisit
+        with override_settings(LANDING_EXCLUDE_IPS={'1.2.3.4'}):
+            self.client.post('/wycena/e/', '{"v":"%s","e":"view"}' % ('c' * 36), content_type='application/json', REMOTE_ADDR='1.2.3.4')
+        self.client.force_login(User.objects.create_superuser('admin2', 'b@b.pl', 'x'))
+        self.event(v='d' * 36, e='view')
+        self.assertEqual(LandingVisit.objects.count(), 0)

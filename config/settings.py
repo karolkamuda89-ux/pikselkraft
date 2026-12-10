@@ -179,6 +179,10 @@ GOOGLE_PLACES_API_KEY = os.environ.get('GOOGLE_PLACES_API_KEY', '')
 GOOGLE_PLACE_ID = os.environ.get('GOOGLE_PLACE_ID', '')
 GOOGLE_REVIEWS_URL = os.environ.get('GOOGLE_REVIEWS_URL', '')   # link do wizytowki (zapasowy, gdy Google go nie poda)
 GOOGLE_REVIEWS_CACHE_SECONDS = 12 * 60 * 60
+
+# Lejek /wycena/: wlasnych wejsc nie liczymy. Pomijamy zalogowanych do panelu admina oraz adresy IP z listy
+# (w .env, po przecinku: LANDING_EXCLUDE_IPS=adres1,adres2; adres domowy moze sie zmieniac).
+LANDING_EXCLUDE_IPS = {ip.strip() for ip in os.environ.get('LANDING_EXCLUDE_IPS', '').split(',') if ip.strip()}
 if 'test' in sys.argv:
     GOOGLE_PLACES_API_KEY = ''
 

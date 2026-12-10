@@ -368,6 +368,9 @@ def price_guide_event(request):
     vid, event = str(data.get('v', '')), data.get('e')
     if not VISIT_ID_RE.match(vid) or event not in LANDING_EVENTS:
         return HttpResponse(status=400)
+    # wlasne wejscia (zalogowany do panelu albo adres z LANDING_EXCLUDE_IPS) nie trafiaja do lejka
+    if (request.user.is_authenticated and request.user.is_staff) or client_ip(request) in settings.LANDING_EXCLUDE_IPS:
+        return HttpResponse(status=204)
 
     if event == 'view':
         today = timezone.localdate()
