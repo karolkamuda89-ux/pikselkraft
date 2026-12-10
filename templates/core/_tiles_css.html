@@ -1,0 +1,141 @@
+{% comment %}
+  Wspolne style kart-plakatow (inspiracja: Project Scroll / Griflan Labs): poradnik /wycena/, lista bloga i wpisy.
+  Wklejane do <style> (include), zeby nie bylo dodatkowego pliku do pobrania. Klasy z przedrostkiem k-, zeby nie
+  gryzly sie ze style.css. Zachowanie (otwieranie, "Dalej", zamykanie): static/js/tiles.js.
+{% endcomment %}
+.k-grid{--k-font:inherit;padding-bottom:10px}
+.t-cream{--bgc:#efe9df;--fg:#17130e;--fgs:#5f584e;--hl:#b85a12;--bb:#17130e;--bf:#efe9df;--line2:rgba(0,0,0,.1)}
+.t-ember{--bgc:#ff9d42;--fg:#1a0f05;--fgs:#4f2d0e;--hl:#1a0f05;--bb:#1a0f05;--bf:#ffd9b0;--line2:rgba(0,0,0,.14)}
+.t-green{--bgc:#1f4d3f;--fg:#ebf8cf;--fgs:#b9d3a8;--hl:#d9f26b;--bb:#d9f26b;--bf:#12291f;--line2:rgba(255,255,255,.14)}
+.t-slate{--bgc:#1c2232;--fg:#eef1f8;--fgs:#a5adc2;--hl:#9dbbff;--bb:#eef1f8;--bf:#1c2232;--line2:rgba(255,255,255,.12)}
+.t-lime{--bgc:#d9f26b;--fg:#14210b;--fgs:#435628;--hl:#14210b;--bb:#14210b;--bf:#d9f26b;--line2:rgba(0,0,0,.12)}
+.t-ink{--bgc:#191b22;--fg:#f4efe8;--fgs:#a39d94;--hl:#ff9d42;--bb:#ff9d42;--bf:#1a0f05;--line2:rgba(255,255,255,.1)}
+.t-photo{--bgc:#0f1115;--fg:#f4efe8;--fgs:#cfc8be;--hl:#ff9d42;--bb:#ff9d42;--bf:#1a0f05;--line2:rgba(255,255,255,.12)}
+.k-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.k-tile{position:relative;flex:var(--w,1) 1 0;min-width:0;overflow:hidden;background:var(--bgc);color:var(--fg);border-radius:10px;text-align:left;
+  transition:flex-grow .55s cubic-bezier(.2,.7,.2,1),flex-basis .55s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.k-tile.is-feature,.k-tile.is-open{flex-basis:100%}
+a.k-tile{text-decoration:none}
+.k-head{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-height:clamp(210px,22vw,300px);padding:20px 22px;cursor:pointer;color:var(--fg);font-family:inherit}
+.k-head:focus-visible,a.k-tile:focus-visible{outline:3px solid var(--hl);outline-offset:-3px;border-radius:10px}
+.k-num{align-self:flex-start;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;font-size:12px;font-weight:800;color:var(--bgc);background:var(--fg);border-radius:3px}
+.k-visual{display:flex;flex-direction:column;justify-content:center;flex:1;padding:14px 0;font-weight:900;letter-spacing:-.055em;line-height:.9;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.v-big{font-size:clamp(56px,7vw,112px)}
+.v-mid{font-size:clamp(36px,4.2vw,64px)}
+.v-row{display:flex;align-items:baseline;gap:.15em;font-size:clamp(48px,6vw,96px)}
+.v-row small{font-size:.45em;opacity:.55}
+.v-row i{font-style:normal;font-size:.5em;opacity:.7}
+.v-cap{font-size:clamp(16px,1.6vw,22px);letter-spacing:-.02em;font-weight:800;margin-top:8px;color:var(--fgs);line-height:1.15}
+.v-chips{display:flex;flex-wrap:wrap;gap:8px}
+.v-chips b{font-size:clamp(20px,2.3vw,32px);letter-spacing:-.03em;padding:5px 15px;border:3px solid currentColor;border-radius:999px}
+.v-chips b:last-child{color:var(--hl)}
+.t-photo .k-visual{position:absolute;inset:0;padding:0;z-index:-1}
+.t-photo .k-visual img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.55}
+.t-photo .k-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,.1),rgba(15,17,21,.92) 75%)}
+.t-photo .k-head{justify-content:flex-end}
+.k-tile .k-title{display:block;margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance;color:var(--fg)}
+.k-teaser{display:block;margin-top:6px;color:var(--fgs);font-size:15px;line-height:1.45;max-width:48ch;font-weight:400;letter-spacing:-.005em}
+.k-meta{display:block;margin-top:8px;color:var(--fgs);font-size:13px;font-weight:600}
+.k-more{display:inline-block;align-self:flex-start;margin-top:10px;font-size:14px;font-weight:800;border-bottom:2px solid currentColor;color:var(--fg)}
+.is-open .k-more,.is-feature .k-more{display:none}
+.is-open .k-visual{flex:none;padding:4px 0 12px}
+.is-open .v-big,.is-open .v-row{font-size:clamp(44px,5vw,72px)}
+.is-open .k-head{min-height:0}
+.is-open.t-photo .k-head{min-height:220px}
+.k-body{position:relative;z-index:1;padding:0 22px 22px;max-width:78ch;color:var(--fg);font-size:17px;line-height:1.65}
+.k-body[hidden]{display:none}
+.k-body a{color:var(--fg);text-decoration-color:var(--hl);text-decoration-thickness:2px;text-underline-offset:3px}
+.k-body ul,.k-body ol{padding-left:20px;margin:0 0 14px}
+.k-body li{margin:0 0 8px}
+.k-body li::marker{color:var(--hl)}
+.k-tile .k-body p{margin:0 0 14px;color:var(--fg)}
+.k-body h3{margin:18px 0 8px;font-size:19px;color:var(--fg)}
+.k-body strong{color:var(--fg)}
+.k-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center}
+.k-btn{display:inline-block;font-family:inherit;font-weight:800;font-size:15px;line-height:1.15;text-decoration:none;color:var(--bf);background:var(--bb);padding:13px 18px;border:0;border-radius:3px;cursor:pointer;transition:transform .15s;box-shadow:none}
+.k-btn:hover{transform:translate(-1px,-2px)}
+.k-btn-ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px currentColor}
+.k-foot-cta{margin-left:auto;font-size:14px;font-weight:800;color:var(--fg)!important;text-decoration-color:var(--hl)!important}
+.k-cta{position:absolute;right:18px;bottom:18px;z-index:2;font-size:13px;font-weight:800;color:var(--fg);text-decoration:none;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line2);background:rgba(255,255,255,.08);transition:box-shadow .2s}
+.k-cta::after{content:" →"}
+.k-cta:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.is-open .k-cta{display:none}
+/* karta z cenami (poradnik): po lewej tytul + moje ceny, po prawej porownanie */
+.feat{display:grid;grid-template-columns:minmax(230px,.8fr) 2.7fr;gap:20px;padding:16px 18px}
+.feat-txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.feat-txt .k-title.k-title{font-size:clamp(21px,2vw,26px)}
+.k-tile .mine{margin:2px 0 4px;font-size:14px;line-height:1.5;color:var(--fgs)}
+.mine b{color:var(--fg)}
+.feat-txt .k-btn{margin-top:auto}
+.g-prices{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px!important}
+.feat .g-prices{grid-template-columns:1fr 1.35fr 1fr;margin:0!important;align-items:stretch}
+.g-prices>li{background:rgba(0,0,0,.05);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;margin:0}
+.g-prices b{display:block;font-size:15px}
+.g-prices span{display:block;color:var(--hl);font-weight:900;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;margin:2px 0 4px;line-height:1.1}
+.g-prices small{color:var(--fgs);font-size:14px;line-height:1.45}
+.g-prices .is-pick{border:2px solid var(--hl);background:#fff8ef;box-shadow:5px 5px 0 rgba(184,90,18,.18)}
+.g-prices .is-pick em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--hl);padding:3px 8px;border-radius:3px;margin-bottom:8px}
+.g-prices .is-muted{background:transparent;border-style:dashed}
+.g-prices .is-muted span{color:var(--fgs);font-size:clamp(17px,1.6vw,20px)}
+.checks{list-style:none;margin:6px 0 0;padding:0}
+.checks li{position:relative;padding-left:22px;margin:0 0 3px;font-size:14px;line-height:1.4;color:var(--fg)}
+.checks li::before{content:"";position:absolute;left:2px;top:5px;width:9px;height:9px;background:var(--hl);box-shadow:3px 3px 0 rgba(184,90,18,.3)}
+.g-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.g-cases a{text-decoration:none;color:var(--fgs);font-size:14px;line-height:1.4}
+.g-cases img{border-radius:6px;margin-bottom:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.g-cases b{display:block;color:var(--fg)}
+/* komputer: najechana karta plynnie sie poszerza (z opoznieniem, zeby przelot kursorem nic nie ruszal) */
+@media (hover:hover) and (min-width:760px){
+  .k-row:hover .k-tile:not(.is-open){transition-delay:.1s}
+  .k-tile:not(.is-open):not(.is-feature):hover{flex-grow:calc(var(--w,1) * 1.9);box-shadow:0 0 0 2px var(--hl) inset}
+  .k-tile:not(.is-open):not(.is-feature):hover .k-visual{transform:translateX(6px) scale(1.04)}
+}
+/* "zgiecie kartki" przy przewijaniu: karta wjezdza pochylona i prostuje sie na srodku ekranu (sam CSS, bez JS) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .k-tile:not(.is-open){animation:k-bend linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes k-bend{
+      0%{transform:perspective(1100px) rotateX(22deg) translateY(70px) scale(.93)}
+      30%,74%{transform:none}
+      100%{transform:perspective(1100px) rotateX(-14deg) translateY(-30px) scale(.96)}
+    }
+  }
+}
+/* niski ekran laptopa: karty nizsze, zeby pierwszy rzad miescil sie bez przewijania */
+@media (max-height:820px) and (min-width:760px){
+  .feat{gap:16px;padding:14px 16px}
+  .feat-txt .k-title.k-title{font-size:21px}
+  .mine{font-size:13px;margin:0 0 2px}
+  .feat-txt .k-btn{padding:11px 14px;font-size:14px}
+  .g-prices>li{padding:10px 12px}
+  .g-prices small,.checks li{font-size:13px}
+  .k-head{min-height:0;padding:16px 18px}
+  .k-tile .k-title{font-size:19px}
+  .k-visual{padding:6px 0 10px}
+  .v-big{font-size:54px}
+  .v-mid{font-size:34px}
+  .v-row{font-size:46px}
+  .v-chips b{font-size:18px;padding:3px 12px;border-width:2px}
+  .v-cap{font-size:15px;margin-top:4px}
+  .k-tile:not(.is-open) .k-teaser{display:none}
+  .k-more{margin-top:6px}
+}
+@media (max-width:759px){
+  .k-row{gap:12px;margin-top:12px}
+  .k-tile{flex-basis:100%}
+  .k-head{min-height:200px;padding:16px}
+  .k-body{padding:0 16px 16px;font-size:16px}
+  .feat{grid-template-columns:1fr;gap:14px;padding:16px}
+  .feat .g-prices,.g-prices,.g-cases{grid-template-columns:1fr}
+  .g-prices{gap:8px}
+  .g-prices>li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;padding:10px 12px}
+  .g-prices span{font-size:18px;margin:0}
+  .g-prices small,.g-prices .checks{flex-basis:100%;font-size:13px}
+  .g-prices .is-pick{order:-1}
+  .k-cta{right:14px;bottom:14px}
+  .k-foot-cta{margin-left:0}
+  .v-big{font-size:76px}
+  .v-row{font-size:64px}
+  .v-mid{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){.k-tile,.k-visual{transition:none}}

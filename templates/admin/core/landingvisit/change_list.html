@@ -1,0 +1,25 @@
+{% extends "admin/change_list.html" %}
+{% comment %} Lejek /wycena/ nad lista wizyt – liczone w core/admin.py (LandingVisitAdmin), z uwzglednieniem filtrow. {% endcomment %}
+{% block result_list %}
+{% if funnel and funnel.total %}
+<div style="margin:0 0 24px;max-width:900px">
+  <h2 style="margin:0 0 8px">Lejek ({{ funnel.total }} wejść, średnio {{ funnel.avg_seconds }} s na stronie)</h2>
+  <table style="width:100%;margin-bottom:18px">
+    <thead><tr><th>Krok</th><th>Osoby</th><th>% wejść</th><th style="width:45%"></th></tr></thead>
+    <tbody>{% for s in funnel.steps %}
+      <tr><td>{{ s.label }}</td><td>{{ s.n }}</td><td>{{ s.pct }}%</td>
+      <td><div style="height:10px;background:#ff9d42;width:{{ s.pct }}%;min-width:2px"></div></td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <h2 style="margin:0 0 8px">Kafelki: kto co otwierał</h2>
+  <table style="width:100%">
+    <thead><tr><th>Kafelek</th><th>% wszystkich</th><th>% tych, którzy wysłali ({{ funnel.sent }})</th><th>% pozostałych</th><th>Otwarty jako pierwszy</th><th>Kliknięcia „Wycena”</th></tr></thead>
+    <tbody>{% for t in funnel.tiles %}
+      <tr><td>{{ t.num }}. {{ t.title }}</td><td>{{ t.all }}%</td><td>{{ t.sent }}%</td><td>{{ t.rest }}%</td><td>{{ t.first }}</td><td>{{ t.cta }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <p style="color:#888">Kafelek 1 (ceny) jest otwarty od startu, więc go tu nie ma; jego przycisk „Policz moją stronę” kliknięto {{ funnel.cta_feature }} razy. Filtry po prawej (źródło, urządzenie, data) zmieniają też te liczby.</p>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

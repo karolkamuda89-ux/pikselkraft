@@ -1,28 +1,59 @@
 {% extends 'base.html' %}
-{% comment %} Lista wpisow na blogu – wpisy dodajesz w panelu /admin/ (Blog) {% endcomment %}
-{% block body_class %}page-text page-seo{% endblock %}
-{% block extra_head %}{{ page_schema }}{% endblock %}
+{% load l10n %}
+{% comment %} Lista wpisow na blogu jako kolorowe karty (styl jak /wycena/: _tiles_css.html). Wpisy dodajesz w panelu /admin/ (Blog);
+  duzy napis na karcie = pole "Napis na karcie". {% endcomment %}
+{% block body_class %}page-text page-seo page-blog{% endblock %}
+{% block extra_head %}{{ page_schema }}<style>{% include 'core/_tiles_css.html' %}
+.page-blog .k-wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.page-blog .blog-intro .lead{margin-bottom:22px}
+a.k-tile .k-head{cursor:pointer}
+.k-guide .k-head{min-height:0}
+@media (min-width:760px){.k-guide .k-head{display:grid;grid-template-columns:1.1fr 1.6fr;align-items:center;gap:20px}.k-guide .k-num{grid-column:1/-1}}
+</style>{% endblock %}
 {% block title %}Blog o stronach internetowych dla firm | {{ site_name }}{% endblock %}
 {% block description %}Poradniki dla firm: ile kosztuje strona internetowa, WordPress czy kod od zera, wizytówka Google i lokalne SEO.{% endblock %}
 {% block content %}
 <section class="section page-text-inner">
-    <div class="container narrow">
-        <span class="eyebrow">Blog</span>
-        <h1>Blog o stronach dla firm</h1>
-        <p class="lead">Krótkie poradniki z tego, o co najczęściej pytają mnie klienci: ceny, technologie, czas realizacji i widoczność w Google.</p>
-        <div class="blog-list">
-            {% for p in posts %}
-            <a class="blog-card" href="{{ p.get_absolute_url }}">
-                <span class="blog-meta">{{ p.published|date:"j E Y" }} · {{ p.minutes }} min czytania</span>
-                <h2>{{ p.title }}</h2>
-                <p>{{ p.lead }}</p>
-                <span class="blog-more">Czytaj →</span>
-            </a>
+    <div class="k-wrap">
+        <div class="blog-intro">
+            <span class="eyebrow">Blog</span>
+            <h1>Blog o stronach dla firm</h1>
+            <p class="lead">Krótkie poradniki z tego, o co najczęściej pytają mnie klienci: ceny, technologie, czas realizacji i widoczność w Google.</p>
+        </div>
+        <div class="k-grid">
+            {# interaktywny poradnik /wycena/ (core/wycena.py) – wyrozniony na gorze #}
+            <div class="k-row">
+                <a class="k-tile t-cream k-guide" href="{% url 'core:price_guide' %}">
+                    <div class="k-head">
+                        <span class="k-num">Poradnik interaktywny</span>
+                        <span class="k-visual" aria-hidden="true"><span class="v-mid">800–15 000 zł</span><span class="v-cap">tyle kosztuje strona, zależnie od wykonawcy</span></span>
+                        <div class="k-txt">
+                            <h2 class="k-title">Ile kosztuje strona internetowa w 2026 roku?</h2>
+                            <span class="k-teaser">Ceny kreatora, freelancera i agencji, ukryte koszty po roku i 6 pytań przed podpisaniem umowy. Klikasz tylko tematy, które Cię interesują.</span>
+                            <span class="k-more">Otwórz poradnik →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% for row in rows %}
+            <div class="k-row">{% for c in row %}
+                <a class="k-tile t-{{ c.theme }}" href="{{ c.post.get_absolute_url }}" style="--w:{{ c.w|unlocalize }}">
+                    <div class="k-head">
+                        <span class="k-num">{{ c.post.minutes }} min</span>
+                        <span class="k-visual" aria-hidden="true">{{ c.post.card_visual_html }}</span>
+                        <div class="k-txt">
+                            <h2 class="k-title">{{ c.post.title }}</h2>
+                            <span class="k-teaser">{{ c.post.lead }}</span>
+                            <span class="k-more">Czytaj →</span>
+                        </div>
+                    </div>
+                </a>{% endfor %}
+            </div>
             {% empty %}
             <p>Wkrótce pojawią się tu pierwsze wpisy.</p>
             {% endfor %}
         </div>
-        {% include 'core/_page_cta.html' %}
+        <div class="narrow">{% include 'core/_page_cta.html' %}</div>
     </div>
 </section>
 {% endblock %}

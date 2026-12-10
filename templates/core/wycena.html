@@ -1,0 +1,153 @@
+{% load static l10n %}{% comment %}
+  /wycena/ – poradnik "Ile kosztuje strona internetowa?" w kafelkach, pod ruch z reklamy (grupa "Cena").
+  Osobny, lekki szablon (bez base.html, GSAP, Lenis i czcionki Inter – tylko systemowe): style w tym pliku, skrypt static/js/wycena.js.
+  Tresc kafelkow: core/wycena.py. Lejek (ktore kafelki, formularz): panel admina -> "Lejek /wycena/".
+  noindex: strona dla reklamy, w Google ma sie pokazywac /cennik/.
+{% endcomment %}<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ile kosztuje strona internetowa w 2026 roku? | {{ site_name }}</title>
+<meta name="description" content="Ceny stron internetowych w 2026: kreator, freelancer, agencja. Od czego zależy cena, ile kosztuje utrzymanie i jak nie przepłacić.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{% url 'core:pricing' %}">
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+<meta name="theme-color" content="#0b0c0f">
+<style>
+:root{--bg:#0b0c0f;--card:#16181e;--card2:#1b1e25;--line:#262932;--ink:#f4efe8;--sub:#a39d94;--ember:#ff9d42;--ember-soft:rgba(255,157,66,.12);--ok:#6fd3a0;--err:#ff7a6b;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:var(--ember)}
+img{max-width:100%;display:block;height:auto}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+/* naglowek */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,12,15,.94);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:17px}
+.brand i{width:11px;height:11px;background:var(--ember);box-shadow:5px 5px 0 rgba(255,157,66,.45)}
+.tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tel b{color:var(--ember)}
+/* wstep */
+.intro{padding:20px 0 14px}
+.intro h1{margin:.2em 0 .15em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--ember);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--ember)}
+h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.03em;margin:.3em 0 .25em;font-weight:800;text-wrap:balance}
+.intro p{color:var(--sub);font-size:clamp(16px,1.7vw,19px);max-width:60ch;margin:0}
+{% include 'core/_tiles_css.html' %}
+/* przyciski poza kartami (formularz, plywajacy przycisk, pasek cookies) */
+.btn{display:inline-block;font:800 15px/1.15 var(--font);text-decoration:none;color:#1a0f05;background:var(--ember);padding:13px 18px;border:0;border-radius:3px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-2px)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+@media (max-height:820px) and (min-width:760px){.intro{padding:14px 0 10px}.intro .eyebrow{display:none}.intro p{max-width:none}}
+@media (max-width:759px){.intro{padding:28px 0 18px}.tel span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* zaufanie + autor + formularz */
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:var(--sub);font-size:14px;margin:18px 0 0}
+.trust b{color:var(--ink)}
+.stars{color:var(--ember);letter-spacing:1px}
+.author{margin:26px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px)}
+.who{display:flex;gap:16px;align-items:flex-start}
+.avatar{flex:none;display:grid;place-items:center;width:58px;height:58px;background:var(--ember);color:#1a0f05;font-weight:800;border-radius:2px;box-shadow:4px 4px 0 rgba(255,157,66,.35)}
+.author h2{margin:0 0 8px;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em}
+.author p{margin:0 0 10px;color:var(--sub)}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:600}
+.f{display:grid;gap:5px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 13px}
+input:focus,textarea:focus{outline:none;border-color:var(--ember)}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--sub);font-weight:400}
+.consent input{width:auto;accent-color:var(--ember);margin-top:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{margin:0;padding:12px 14px;background:rgba(111,211,160,.12);color:var(--ok);border-radius:4px}
+.errs{margin:0;padding:0;list-style:none;color:var(--err);font-size:15px}
+@media (max-width:759px){.author{grid-template-columns:1fr}}
+/* plywajacy przycisk: pokazuje sie po 2 otwartych kafelkach albo po przewinieciu polowy strony */
+.float{position:fixed;right:16px;bottom:16px;z-index:30;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.float.on{opacity:1;transform:none;pointer-events:auto}
+.bottom{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--sub);font-size:13px}
+.bottom .wrap{display:flex;flex-wrap:wrap;gap:8px 18px}
+.bottom a{color:var(--sub)}
+/* pasek zgody na cookies (jak na reszcie strony) */
+.cookie-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:300;margin:0 auto;max-width:720px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);color:var(--sub);font-size:14px;line-height:1.5}
+.cookie-bar[hidden]{display:none}
+.cookie-bar p{flex:1 1 320px;margin:0}
+.cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-sm{font-size:14px;padding:10px 14px}
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="wrap">
+        <a href="{% url 'core:home' %}" class="brand"><i aria-hidden="true"></i>{{ site_name }}</a>
+        <a href="{{ site_phone_href }}" class="tel" data-phone><span>Pytanie? </span><b>{{ site_phone }}</b></a>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="intro">
+        <span class="eyebrow">Poradnik 2026</span>
+        <h1>Ile kosztuje strona internetowa?</h1>
+        <p>Konkretne kwoty, ukryte koszty i pytania przed podpisaniem umowy. Kliknij temat, który Cię interesuje.</p>
+    </section>
+
+    <div class="k-grid" data-grid>
+        {% include 'core/_wycena_tile.html' with t=feature feature=True %}
+        {% for row in rows %}<div class="k-row">{% for t in row %}{% include 'core/_wycena_tile.html' with t=t feature=False %}{% endfor %}</div>
+        {% endfor %}
+    </div>
+
+    <p class="trust">
+        {% if google.count %}<span><span class="stars" aria-hidden="true">★★★★★</span> <b>{{ google.rating|floatformat:1 }}</b> w Google ({{ google.count }} {% if google.count == 1 %}opinia{% elif google.count < 5 %}opinie{% else %}opinii{% endif %})</span>{% endif %}
+        <span>Domena zawsze na Ciebie</span>
+        <span>Płacisz po akceptacji projektu</span>
+    </p>
+
+    <section class="author" id="kontakt" data-author>
+        <div>
+            <div class="who">
+                <span class="avatar" aria-hidden="true">KK</span>
+                <div>
+                    <h2>Chcesz wiedzieć, ile wyjdzie Twoja strona?</h2>
+                    <p>Poradnik przygotował Karol Kamuda ({{ site_name }}). Robię strony dla firm z okolic Andrychowa, Wadowic i Kęt, a zdalnie w całej Polsce.</p>
+                    <p>Napisz w dwóch zdaniach, czym się zajmujesz. Odpowiem dziś albo najpóźniej jutro rano, z konkretną kwotą.</p>
+                </div>
+            </div>
+        </div>
+        <form method="post" action="{% url 'core:price_guide' %}#kontakt" data-form novalidate>
+            {% csrf_token %}
+            {% if messages %}{% for m in messages %}<p class="ok form-success" role="status">{{ m }}</p>{% endfor %}{% endif %}
+            {% if errors %}<ul class="errs" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            <div class="f"><label for="w-name">Imię</label><input id="w-name" name="name" autocomplete="name" value="{{ values.name }}" required></div>
+            <div class="f"><label for="w-contact">Telefon lub e-mail</label><input id="w-contact" name="contact" autocomplete="tel" inputmode="email" value="{{ values.contact }}" required></div>
+            <div class="f"><label for="w-msg">Czym się zajmujesz? <span style="font-weight:400;color:var(--sub)">(opcjonalnie)</span></label><textarea id="w-msg" name="message" rows="3" placeholder="np. warsztat samochodowy w Kętach, potrzebuję strony z cennikiem">{{ values.message }}</textarea></div>
+            <label class="consent"><input type="checkbox" name="consent" required><span>Zgadzam się na przetwarzanie danych w celu odpowiedzi (<a href="{% url 'core:privacy' %}">polityka prywatności</a>).</span></label>
+            <div class="hp" aria-hidden="true"><label for="w-website">Strona WWW</label><input id="w-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="started" value="{{ started }}">
+            <input type="hidden" name="source" data-source>
+            <input type="hidden" name="visit" data-visit>
+            <div><button class="btn" type="submit">Wyślij, odpowiem dziś</button></div>
+        </form>
+    </section>
+</main>
+
+<a href="#kontakt" class="btn float" data-float>Zapytaj o wycenę</a>
+
+<footer class="bottom">
+    <div class="wrap">
+        <span>&copy; {% now "Y" %} {{ site_name }}</span>
+        <a href="{% url 'core:home' %}">Strona główna</a>
+        <a href="{% url 'core:pricing' %}">Pełny cennik</a>
+        <a href="{% url 'core:privacy' %}">Polityka prywatności</a>
+        {% if google_tag %}<button type="button" class="btn-ghost" style="all:unset;cursor:pointer" data-cookie-open>Ustawienia cookies</button>{% endif %}
+    </div>
+</footer>
+
+<script src="{% static 'js/tiles.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+<script src="{% static 'js/wycena.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+{% if google_tag %}{% include 'core/_consent.html' %}{% endif %}
+</body>
+</html>

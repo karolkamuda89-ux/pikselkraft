@@ -229,7 +229,8 @@ class BlogTests(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, 'Ile kosztuje strona internetowa')   # wpisy z migracji 0004
         r = self.client.get('/blog/ile-kosztuje-strona-internetowa/')
-        self.assertContains(r, '<h2>Od czego zależy cena</h2>', html=True)
+        self.assertContains(r, '<h2 class="k-title">Od czego zależy cena</h2>', html=True)   # srodtytul = karta
+        self.assertContains(r, 'data-tile="5"')
         self.assertContains(r, 'BlogPosting')
         # ukryty wpis -> 404
         BlogPost.objects.filter(slug='ile-kosztuje-strona-internetowa').update(is_published=False)
@@ -259,3 +260,58 @@ class GoogleReviewsTests(TestCase):
         self.assertEqual(out['count'], 3)
         self.assertEqual([r['author'] for r in out['reviews']], ['Jan'])   # slaba i pusta pominiete
         self.assertEqual(out['reviews'][0]['initial'], 'J')
+
+
+class PriceGuideTests(TestCase):
+    """/wycena/: poradnik w kafelkach, formularz (telefon albo e-mail w jednym polu) i lejek."""
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+
+    def event(self, **data):
+        import json
+        return self.client.post('/wycena/e/', json.dumps(data), content_type='application/json')
+
+    def test_page_is_noindex_and_has_tiles(self):
+        r = self.client.get('/wycena/')
+        self.assertContains(r, 'noindex')
+        self.assertContains(r, 'Ile naprawdę kosztuje strona internetowa?')
+        self.assertContains(r, 'data-tile="8"')
+
+    def test_funnel_events_and_submit(self):
+        from .models import LandingVisit
+        vid = '0f8c2a6e-1111-4222-8333-944455556666'
+        self.assertEqual(self.event(v=vid, e='view', src='utm_source=google&utm_medium=cpc&gclid=1', d='m').status_code, 204)
+        self.event(v=vid, e='open', t=5)
+        self.event(v=vid, e='open', t=99)          # nieznany kafelek – pomijany
+        self.event(v=vid, e='cta', t=5)
+        self.event(v=vid, e='leave', s=42)
+        self.assertEqual(self.event(v='zly id!', e='view').status_code, 400)
+        self.assertEqual(self.event(v=vid, e='hack').status_code, 400)
+        r = self.client.post('/wycena/', {'name': 'Ola', 'contact': '600 100 200', 'message': '', 'consent': 'on',
+                                           'started': make_started_token(time.time() - 10), 'visit': vid})
+        self.assertRedirects(r, '/wycena/#kontakt', fetch_redirect_response=False)
+        visit = LandingVisit.objects.get()
+        self.assertEqual((visit.source_kind, visit.device, visit.opened, visit.seconds, visit.submitted),
+                         ('reklama', 'telefon', '5', 42, True))
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.phone, '600 100 200')
+        self.assertIn('/wycena/', msg.message)
+        self.assertEqual(visit.cta, '5')
+
+    def test_email_in_contact_field_and_missing_contact(self):
+        token = make_started_token(time.time() - 10)
+        self.client.post('/wycena/', {'name': 'Ola', 'contact': 'ola@firma.pl', 'consent': 'on', 'started': token})
+        self.assertEqual(ContactMessage.objects.get().email, 'ola@firma.pl')
+        r = self.client.post('/wycena/', {'name': 'Ola', 'contact': '', 'consent': 'on', 'started': token})
+        self.assertContains(r, 'Podaj telefon albo e-mail')
+
+    def test_admin_funnel_summary(self):
+        from django.contrib.auth.models import User
+        from .models import LandingVisit
+        LandingVisit.objects.create(visit_id='a' * 36, source_kind='reklama', opened='2,5', submitted=True)
+        LandingVisit.objects.create(visit_id='b' * 36, source_kind='google', opened='3')
+        self.client.force_login(User.objects.create_superuser('admin', 'a@a.pl', 'x'))
+        r = self.client.get('/admin/core/landingvisit/')
+        self.assertContains(r, 'Lejek (2 wejść')
+        self.assertContains(r, 'Na czym firmy najczęściej tracą pieniądze')

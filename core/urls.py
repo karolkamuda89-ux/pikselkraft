@@ -16,6 +16,8 @@ urlpatterns = [
     path('wzor-umowy/', views.contract, name='contract'),
     # SEO: strony ogolnopolskie i lokalne (tresci w core/seo_content.py, plan w docs/seo-plan.md)
     path('cennik/', views.pricing_page, name='pricing'),
+    path('wycena/', views.price_guide, name='price_guide'),   # pod reklame (noindex), lejek w panelu
+    path('wycena/e/', views.price_guide_event, name='price_guide_event'),
     path('realizacje/', views.cases_page, name='cases'),
     path('pytania/', views.faq_page, name='faq'),
     path('obszar-dzialania/', views.area_page, name='area'),

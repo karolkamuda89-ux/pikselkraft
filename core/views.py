@@ -5,6 +5,7 @@ przez context processor `core.context_processors.site_info`.
 """
 import json
 import logging
+import re
 import time
 
 from django.conf import settings
@@ -13,6 +14,7 @@ from django.core.cache import cache
 from django.core.mail import EmailMessage
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.templatetags.static import static
 
@@ -200,8 +202,16 @@ def wordpress_page(request):
 def blog_list(request):
     """Lista wpisow na blogu."""
     from .models import BlogPost
-    posts = BlogPost.objects.filter(is_published=True)
-    return _page(request, 'core/blog_list.html', [('Blog', '/blog/')], {'posts': posts})
+    from .blog import ROW_WEIGHTS, THEMES
+    posts = list(BlogPost.objects.filter(is_published=True))
+    # karty wpisow w rzedach o roznych szerokosciach i kolorach (jak poradnik /wycena/)
+    rows, rest, k = [], posts, 0
+    while rest:
+        weights = ROW_WEIGHTS[k % len(ROW_WEIGHTS)]
+        row, rest = rest[:len(weights)], rest[len(weights):]
+        rows.append([{'post': p, 'w': w, 'theme': THEMES[(k * 3 + i) % len(THEMES)]} for i, (p, w) in enumerate(zip(row, weights))])
+        k += 1
+    return _page(request, 'core/blog_list.html', [('Blog', '/blog/')], {'posts': posts, 'rows': rows})
 
 
 def blog_post(request, slug):
@@ -220,9 +230,12 @@ def blog_post(request, slug):
         'publisher': {'@id': f'{url}/#firma'},
         'inLanguage': 'pl-PL',
     }
+    from .blog import card_rows
     others = BlogPost.objects.filter(is_published=True).exclude(pk=post.pk)[:3]
+    intro, cards = post.cards
     return _page(request, 'core/blog_post.html', [('Blog', '/blog/'), (post.title, post.get_absolute_url())],
-                 {'post': post, 'others': others}, [article])
+                 {'post': post, 'others': others, 'intro': intro, 'first': cards[0] if cards else None,
+                  'rows': card_rows(cards)}, [article])
 
 
 def shop_page(request):
@@ -285,3 +298,108 @@ def robots_txt(request):
 def favicon(request):
     """/favicon.ico -> ikonka w static/ (adres liczony przy zadaniu – na serwerze nazwa ma numer wersji)."""
     return redirect(static('img/favicon.svg'), permanent=True)
+
+
+# ---------- /wycena/: poradnik w kafelkach pod ruch z reklamy + lejek (core/wycena.py, model LandingVisit) ----------
+
+VISIT_ID_RE = re.compile(r'^[0-9a-f-]{20,40}$')
+LANDING_EVENTS = {'view', 'open', 'cta', 'author', 'fstart', 'phone', 'leave'}
+LANDING_DAILY_CAP = 3000   # zabezpieczenie przed zalewem zdarzen (boty): ponad to nowych wizyt nie zapisujemy
+
+
+def _source_kind(text):
+    for prefix, kind in (('Reklama', 'reklama'), ('Kampania', 'reklama'), ('Google', 'google'), ('Bing', 'google'),
+                         ('Facebook', 'facebook'), ('Czat AI', 'ai'), ('Link', 'link'), ('Wejście', 'bezpośrednio')):
+        if text.startswith(prefix):
+            return kind
+    return 'inne'
+
+
+def price_guide(request):
+    """/wycena/ – "Ile kosztuje strona internetowa?" w kafelkach. Formularz na dole: imie + telefon albo e-mail."""
+    from . import wycena
+    from .forms import make_started_token
+    from .models import LandingVisit
+    errors, values = [], {}
+    if request.method == 'POST':
+        contact = request.POST.get('contact', '').strip()
+        data = request.POST.copy()
+        data['email'], data['phone'] = (contact, '') if '@' in contact else ('', contact)
+        data['message'] = data.get('message', '').strip() or '(pytanie o wycenę z poradnika /wycena/)'
+        form = ContactForm(data)
+        if form.is_valid() and rate_limited(request):
+            errors = [f'Z tego urządzenia wysłano już kilka wiadomości. Spróbuj za kilka minut albo zadzwoń: {settings.SITE_PHONE}.']
+        elif form.is_valid():
+            if not form.is_spam():
+                msg = form.save()
+                msg.email_sent = notify_by_email(msg)
+                msg.save(update_fields=['email_sent'])
+                visit = request.POST.get('visit', '')
+                if VISIT_ID_RE.match(visit):
+                    LandingVisit.objects.filter(visit_id=visit).update(submitted=True, author_seen=True, form_started=True)
+            messages.success(request, 'Dzięki! Wiadomość dotarła. Odezwę się dziś albo najpóźniej jutro rano.')
+            return redirect('/wycena/#kontakt')
+        else:
+            errors = [e for errs in form.errors.values() for e in errs]
+            if not contact:
+                errors = ['Podaj telefon albo e-mail, żebym mógł odpowiedzieć.'] + [e for e in errors if 'e-mail albo telefon' not in e]
+        values = {k: request.POST.get(k, '') for k in ('name', 'contact', 'message')}
+        if values['message'].startswith('(pytanie o wycenę'):
+            values['message'] = ''
+    return render(request, 'core/wycena.html', {
+        'tiles': wycena.TILES, 'feature': wycena.FEATURE, 'rows': wycena.TILE_ROWS, 'errors': errors, 'values': values, 'started': make_started_token(),
+        'google': get_google_reviews(),
+    })
+
+
+@csrf_exempt
+@require_POST
+def price_guide_event(request):
+    """Zdarzenie z /wycena/ (navigator.sendBeacon z static/js/wycena.js). Bez ciasteczek, wiec bez tokenu CSRF:
+    przyjmujemy tylko znane zdarzenia i liczby, nic, co mogloby cos zmienic poza licznikiem."""
+    from django.utils import timezone
+    from .models import LandingVisit
+    from .source import describe
+    from .wycena import TILE_NUMS
+    try:
+        data = json.loads(request.body[:2000] or b'{}')
+    except ValueError:
+        return HttpResponse(status=400)
+    vid, event = str(data.get('v', '')), data.get('e')
+    if not VISIT_ID_RE.match(vid) or event not in LANDING_EVENTS:
+        return HttpResponse(status=400)
+
+    if event == 'view':
+        today = timezone.localdate()
+        if LandingVisit.objects.filter(created_at__date=today).count() < LANDING_DAILY_CAP:
+            text = describe(str(data.get('src', '')))
+            LandingVisit.objects.get_or_create(visit_id=vid, defaults={
+                'source': text, 'source_kind': _source_kind(text),
+                'device': 'telefon' if data.get('d') == 'm' else 'komputer'})
+        return HttpResponse(status=204)
+
+    visit = LandingVisit.objects.filter(visit_id=vid).first()
+    if not visit:
+        return HttpResponse(status=204)
+    if event in ('open', 'cta'):
+        try:
+            num = int(data.get('t'))
+        except (TypeError, ValueError):
+            num = None
+        field = 'opened' if event == 'open' else 'cta'
+        current = getattr(visit, field)
+        if num in TILE_NUMS and len(current) < 36:
+            setattr(visit, field, f'{current},{num}' if current else str(num))
+    elif event == 'author':
+        visit.author_seen = True
+    elif event == 'fstart':
+        visit.form_started = visit.author_seen = True
+    elif event == 'phone':
+        visit.phone_clicked = True
+    elif event == 'leave':
+        try:
+            visit.seconds = max(visit.seconds, min(int(data.get('s', 0)), 3600))
+        except (TypeError, ValueError):
+            pass
+    visit.save()
+    return HttpResponse(status=204)

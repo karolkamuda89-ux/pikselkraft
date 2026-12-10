@@ -426,7 +426,7 @@ PRICE_GUIDE = {
 _bielsko = next(c for c in CITIES if c['slug'] == 'bielsko-biala')
 _bielsko['sections'] = list(_bielsko['sections']) + [
     ('Bielsko i okolice', 'Pracuję z firmami z Bielska-Białej, Czechowic-Dziedzic, Szczyrku, Wilkowic, Jaworza, Buczkowic i Kóz. '
-                          'Z Andrychowa do Bielska jadę około pół godziny, więc spotkamy się na miejscu.'),
+                          'Bielsko jest około pół godziny od Andrychowa, więc możemy spotkać się na miejscu albo zacząć od rozmowy przez telefon.'),
     ('Sklep albo strona na WordPressie', 'Sklep internetowy robię na WooCommerce albo szyty na miarę. '
                                          'Jeśli znasz WordPressa, zrobię na nim też zwykłą stronę firmową.'),
 ]

@@ -1,0 +1,24 @@
+{% load l10n %}{% comment %}
+  Karta-rozdzial (poradnik /wycena/ i wpisy bloga). t: num, title, teaser, body (HTML), theme, visual (HTML), w, next, next_title.
+  open = karta otwarta od startu. cta_href / cta_label = maly link do formularza. Style: _tiles_css.html, zachowanie: static/js/tiles.js
+{% endcomment %}
+<article class="k-tile t-{{ t.theme }}{% if open %} is-open{% endif %}" data-tile="{{ t.num }}" style="--w:{{ t.w|default:1|unlocalize }}">
+    <div class="k-head" role="button" tabindex="0" aria-expanded="{% if open %}true{% else %}false{% endif %}" aria-controls="tile-{{ t.num }}">
+        <span class="k-num" aria-hidden="true">{{ t.num|stringformat:"02d" }}</span>
+        {% if t.visual %}<span class="k-visual" aria-hidden="true">{{ t.visual|safe }}</span>{% endif %}
+        <div class="k-txt">
+            <h2 class="k-title">{{ t.title }}</h2>
+            {% if t.teaser %}<span class="k-teaser">{{ t.teaser }}</span>{% endif %}
+            <span class="k-more" aria-hidden="true">Czytaj →</span>
+        </div>
+    </div>
+    {% if cta_href %}<a href="{{ cta_href }}" class="k-cta" data-cta="{{ t.num }}">{{ cta_label }}</a>{% endif %}
+    <div class="k-body" id="tile-{{ t.num }}"{% if not open %} hidden{% endif %}>
+        {{ t.body|safe }}
+        <div class="k-foot">
+            {% if t.next %}<button type="button" class="k-btn" data-next="{{ t.next }}">Dalej: {{ t.next_title }}</button>{% endif %}
+            <button type="button" class="k-btn k-btn-ghost" data-close>Zamknij</button>
+            {% if cta_href %}<a href="{{ cta_href }}" class="k-foot-cta" data-cta="{{ t.num }}">Zapytaj o wycenę →</a>{% endif %}
+        </div>
+    </div>
+</article>

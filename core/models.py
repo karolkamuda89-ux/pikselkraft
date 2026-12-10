@@ -41,7 +41,11 @@ class BlogPost(models.Model):
     description = models.CharField('Opis dla Google', max_length=160,
                                    help_text='Do 160 znaków. Pokazuje się pod tytułem w wynikach wyszukiwania.')
     lead = models.TextField('Wstęp', help_text='1–3 zdania na początek wpisu i na liście wpisów.')
-    body = models.TextField('Treść', help_text='## śródtytuł, - punkt listy, **pogrubienie**, [tekst](/adres/), pusta linia = nowy akapit.')
+    body = models.TextField('Treść', help_text='Każdy „## śródtytuł” to osobna karta. „## Tytuł | 4 / błędy” = duży napis na karcie, '
+                                               'pierwsza linia „> zdanie” = zapowiedź karty. Dalej: - punkt listy, **pogrubienie**, '
+                                               '[tekst](/adres/), pusta linia = nowy akapit.')
+    card_visual = models.CharField('Napis na karcie (lista bloga)', max_length=30, blank=True,
+                                   help_text='Duży napis na karcie wpisu na liście, np. „800 zł” albo „WP / kod”. Puste = czas czytania.')
     published = models.DateField('Data publikacji')
     is_published = models.BooleanField('Opublikowany', default=True, help_text='Odznacz, żeby ukryć wpis na stronie.')
     updated_at = models.DateTimeField('Ostatnia zmiana', auto_now=True)
@@ -64,6 +68,52 @@ class BlogPost(models.Model):
         return render(self.body)
 
     @property
+    def cards(self):
+        """(wstep_html, karty) – wpis podzielony na karty-rozdzialy (core/blog.py: sections)."""
+        from .blog import sections
+        return sections(self.body)
+
+    @property
+    def card_visual_html(self):
+        from django.utils.safestring import mark_safe
+        from .blog import _visual   # napis jest ekranowany w _visual
+        return mark_safe(_visual(self.card_visual) or _visual(f'{self.minutes} min / czytania'))
+
+    @property
     def minutes(self):
         """Szacowany czas czytania (ok. 200 slow na minute)."""
         return max(1, round(len(f'{self.lead} {self.body}'.split()) / 200))
+
+
+class LandingVisit(models.Model):
+    """Jedna wizyta na stronie /wycena/ – do sprawdzenia, gdzie klient sie gubi (lejek w panelu admina).
+
+    Bez cookies i bez danych osobowych: identyfikator wizyty losuje przegladarka przy kazdym wczytaniu strony
+    i nie jest nigdzie zapisywany; nie zapisujemy adresu IP. Wiadomosc z formularza nie jest z wizyta powiazana,
+    zaznaczamy tylko, ze formularz zostal wyslany."""
+
+    visit_id = models.CharField(max_length=40, unique=True, editable=False)
+    page = models.CharField('Strona', max_length=30, default='wycena')
+    created_at = models.DateTimeField('Wejście', auto_now_add=True)
+    source = models.CharField('Skąd przyszedł', max_length=300, blank=True)
+    source_kind = models.CharField('Źródło', max_length=20, blank=True)
+    device = models.CharField('Urządzenie', max_length=10, blank=True)
+    opened = models.CharField('Otwarte kafelki (po kolei)', max_length=80, blank=True)
+    cta = models.CharField('Kliknięte „Wycena” (z kafelka)', max_length=40, blank=True)
+    author_seen = models.BooleanField('Doszedł do formularza', default=False)
+    form_started = models.BooleanField('Zaczął wypełniać', default=False)
+    phone_clicked = models.BooleanField('Kliknął telefon', default=False)
+    submitted = models.BooleanField('Wysłał formularz', default=False)
+    seconds = models.PositiveIntegerField('Czas na stronie (s)', default=0)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'wizyta na /wycena/'
+        verbose_name_plural = 'Lejek /wycena/'
+
+    def __str__(self):
+        return f'{self.created_at:%d.%m %H:%M} · {self.source_kind or "?"} · {self.opened or "—"}'
+
+    @property
+    def opened_list(self):
+        return [int(n) for n in self.opened.split(',') if n.isdigit()]

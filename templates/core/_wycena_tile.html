@@ -1,0 +1,16 @@
+{% load l10n %}{# Jedna karta poradnika /wycena/ (core/wycena.py). feature = karta 1 z cenami: zawsze otwarta, wlasny uklad. Style: _tiles_css.html #}
+{% if feature %}
+<article class="k-tile t-{{ t.theme }} is-feature" data-tile="{{ t.num }}">
+    <div class="feat">
+        <div class="feat-txt">
+            <span class="k-num" aria-hidden="true">{{ t.num|stringformat:"02d" }}</span>
+            <h2 class="k-title">{{ t.title }}</h2>
+            <p class="mine">Moje ceny: wizytówka <b>od 800 zł</b>, strona firmowa <b>od 1100 zł</b>, pełny panel <b>od 1700 zł</b>. Pierwszą część płacisz po akceptacji projektu.</p>
+            <a href="#kontakt" class="k-btn" data-cta="{{ t.num }}">Policz moją stronę</a>
+        </div>
+        {{ t.body|safe }}
+    </div>
+</article>
+{% else %}
+{% include 'core/_tile.html' with t=t cta_href='#kontakt' cta_label='Wycena dla Ciebie' %}
+{% endif %}
