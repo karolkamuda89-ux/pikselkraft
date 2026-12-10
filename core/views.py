@@ -32,7 +32,8 @@ def notify_by_email(msg):
         f'Telefon: {msg.phone or "—"}\n'
         f'Firma: {msg.company or "—"}\n'
         f'Pakiet i wycena: {msg.estimate or "—"}\n'
-        f'Usługi dodatkowe i opieka: {msg.services or "—"}\n\n'
+        f'Usługi dodatkowe i opieka: {msg.services or "—"}\n'
+        f'Skąd przyszedł: {msg.source or "—"}\n\n'
         f'{msg.message}\n'
     )
     try:

@@ -13,6 +13,7 @@ from django.core import signing
 
 from . import pricing
 from .models import ContactMessage
+from .source import describe as describe_source
 
 TOKEN_SALT = 'formularz-kontaktowy'
 MIN_SECONDS = 3            # czlowiek nie wypelni formularza szybciej
@@ -39,6 +40,8 @@ class ContactForm(forms.ModelForm):
         choices=[(b['id'], f'{b["label"]} · ' + (f'od {b["price"]} zł' if b['price'] else 'wycena indywidualna'))
                  for b in pricing.BASE_OPTIONS] + [('', 'Jeszcze nie wiem')])
     calc_addons = forms.CharField(required=False, widget=forms.HiddenInput)
+    # skad przyszedl klient – wypelnia main.js (sekcja 5), opis sklada core/source.py
+    source = forms.CharField(required=False, widget=forms.HiddenInput)
     extras = forms.MultipleChoiceField(
         required=False, label='Usługi dodatkowe', widget=forms.CheckboxSelectMultiple,
         choices=[(e['id'], e['label']) for e in pricing.EXTRAS])
@@ -129,6 +132,7 @@ class ContactForm(forms.ModelForm):
         if care:
             parts.append('Po starcie: ' + care)
         msg.services = '; '.join(parts)
+        msg.source = describe_source(self.cleaned_data.get('source', ''))
         msg.message = (msg.message or '').strip() or '(bez wiadomości – wybór z formularza)'
         if not (msg.name or '').strip():
             msg.name = f'Z kalkulatora: {msg.email or msg.phone}'

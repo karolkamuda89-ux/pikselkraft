@@ -16,6 +16,9 @@ class ContactMessage(models.Model):
     services = models.CharField(
         'Usługi dodatkowe i opieka', max_length=400, blank=True,
         help_text='Usługi dodatkowe i plan po starcie (Hosting / Opieka) zaznaczone w formularzu.')
+    source = models.CharField(
+        'Skąd przyszedł', max_length=300, blank=True,
+        help_text='Reklama Google (z frazą), wyszukiwarka, Facebook, link z innej strony albo wejście bezpośrednie.')
     created_at = models.DateTimeField('Wysłano', auto_now_add=True)
     is_read = models.BooleanField('Przeczytana', default=False)
     email_sent = models.BooleanField('Powiadomienie e-mail wysłane', default=False, editable=False)

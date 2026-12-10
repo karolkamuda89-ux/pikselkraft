@@ -201,6 +201,35 @@
     });
   }
 
+  // ---------- 5. skad przyszedl klient (ukryte pole "source" w formularzach -> panel admina, core/source.py) ----------
+  // Bez cookies: zrodlo z biezacej wizyty (domena strony, z ktorej ktos przyszedl, i parametry kampanii, np. z reklamy).
+  // Miedzy podstronami pamietane w sessionStorage (do zamkniecia karty) tylko po zgodzie na cookies.
+  // Musi byc przed 5a: tam z adresu znika ?wybor=…
+  (() => {
+    const inputs = document.querySelectorAll('[data-source]');   // formularze sa na stronie glownej; zrodlo zapamietujemy na kazdej podstronie
+    const KEY = 'pk-source';
+    const q = new URLSearchParams(location.search);
+    const now = new URLSearchParams();
+    let refHost = '';
+    try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch { /* niepoprawny adres */ }
+    if (refHost && refHost !== location.hostname) now.set('ref', refHost);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(k => { if (q.get(k)) now.set(k, q.get(k).slice(0, 100)); });
+    ['gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(k => { if (q.has(k)) now.set(k, '1'); });
+    let consent = null, saved = null;
+    try { consent = localStorage.getItem('pk-consent'); saved = sessionStorage.getItem(KEY); } catch { /* tryb prywatny */ }
+    let value;
+    if ([...now.keys()].length) {
+      now.set('landing', location.pathname);
+      value = now.toString();
+      if (consent === 'granted') { try { sessionStorage.setItem(KEY, value); } catch { /* brak miejsca */ } }
+    } else if (consent === 'granted' && saved) {
+      value = saved;
+    } else {
+      value = refHost === location.hostname ? 'internal=1' : 'landing=' + encodeURIComponent(location.pathname);
+    }
+    inputs.forEach(i => { i.value = value; });
+  })();
+
   // ---------- 5a. klik w pakiet / usluge / opieke -> dopisek w wiadomosci formularza kontaktowego ----------
   // data-pick + data-pick-label (np. "Strona firmowa", "Audyt SEO i wizytówka Google", "pakiet Opieka").
   // Z podstron link prowadzi na /?wybor=…#kontakt – wtedy dopisek dodajemy po wczytaniu strony glownej.

@@ -52,6 +52,21 @@ class ContactFormTests(TestCase):
         self.assertEqual(msg.services, 'Usługi: Przebudowa istniejącej strony, Audyt SEO i wizytówka Google; Po starcie: Opieka')
         self.assertIn('Po starcie: Opieka', mail.outbox[0].body)
 
+    def test_source_is_described_and_in_email(self):
+        self.post(source='utm_source=google&utm_medium=cpc&utm_term=ile kosztuje strona&gclid=1&landing=/cennik/')
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.source, 'Reklama Google, fraza: ile kosztuje strona · pierwsza strona: /cennik/')
+        self.assertIn('Skąd przyszedł: Reklama Google', mail.outbox[0].body)
+
+    def test_source_descriptions(self):
+        from .source import describe
+        self.assertTrue(describe('ref=www.google.com&landing=/').startswith('Google'))
+        self.assertTrue(describe('ref=l.facebook.com').startswith('Facebook'))
+        self.assertTrue(describe('ref=chatgpt.com').startswith('Czat AI'))
+        self.assertEqual(describe('ref=sajgonandrychow.pl'), 'Link z innej strony: sajgonandrychow.pl')
+        self.assertTrue(describe('landing=/').startswith('Wejście bezpośrednie'))
+        self.assertTrue(describe('').startswith('nieznane'))
+
     def test_message_optional_when_something_picked(self):
         self.post(message='', calc_addons='')
         self.assertEqual(ContactMessage.objects.get().estimate, 'Strona firmowa – od 1100 zł')
