@@ -114,8 +114,8 @@
         </div>
     </footer>
 
-    {# GSAP 3.12.5 + ScrollTrigger (animacje) i Lenis 1.1.13 (plynne przewijanie) z wlasnego serwera (static/js/vendor):
-       bez dodatkowych polaczen z obcymi CDN na starcie i bez wysylania adresow IP odwiedzajacych do firm trzecich #}
+    {% comment %} GSAP 3.12.5 + ScrollTrigger (animacje) i Lenis 1.1.13 (plynne przewijanie) z wlasnego serwera (static/js/vendor):
+       bez dodatkowych polaczen z obcymi CDN na starcie i bez wysylania adresow IP odwiedzajacych do firm trzecich {% endcomment %}
     <script src="{% static 'js/vendor/gsap.min.js' %}" defer></script>
     <script src="{% static 'js/vendor/ScrollTrigger.min.js' %}" defer></script>
     <script src="{% static 'js/vendor/lenis.min.js' %}" defer></script>

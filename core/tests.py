@@ -325,3 +325,10 @@ class PriceGuideTests(TestCase):
         self.client.force_login(User.objects.create_superuser('admin2', 'b@b.pl', 'x'))
         self.event(v='d' * 36, e='view')
         self.assertEqual(LandingVisit.objects.count(), 0)
+
+
+class TemplateCommentsTests(TestCase):
+    def test_no_django_comments_leak_to_pages(self):
+        # wieloliniowe {# ... #} Django wypisuje jako tekst – w szablonach uzywamy {% comment %}
+        for url in ['/', '/blog/', '/wycena/', '/cennik/', '/blog/ile-kosztuje-strona-internetowa/']:
+            self.assertNotContains(self.client.get(url), '{#')
