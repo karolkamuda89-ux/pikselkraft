@@ -18,7 +18,15 @@
 a.k-tile{text-decoration:none}
 .k-head{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-height:clamp(210px,22vw,300px);padding:20px 22px;cursor:pointer;color:var(--fg);font-family:inherit}
 .k-head:focus-visible,a.k-tile:focus-visible{outline:3px solid var(--hl);outline-offset:-3px;border-radius:10px}
-.k-num{align-self:flex-start;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;font-size:12px;font-weight:800;color:var(--bgc);background:var(--fg);border-radius:3px}
+/* plakietka w rogu: nazwa tematu, kolor zalezny od motywu karty (kazda karta w rzedzie ma inny) */
+.k-num{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;height:26px;padding:0 10px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--badge-fg,var(--bgc));background:var(--badge-bg,var(--fg));border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.t-cream{--badge-bg:#ff9d42;--badge-fg:#1a0f05}
+.t-ember{--badge-bg:#1f4d3f;--badge-fg:#d9f26b}
+.t-green{--badge-bg:#d9f26b;--badge-fg:#14210b}
+.t-slate{--badge-bg:#9dbbff;--badge-fg:#10162a}
+.t-lime{--badge-bg:#1c2232;--badge-fg:#d9f26b}
+.t-ink{--badge-bg:#ff9d42;--badge-fg:#1a0f05}
+.t-photo{--badge-bg:#d9f26b;--badge-fg:#14210b}
 .k-visual{display:flex;flex-direction:column;justify-content:center;flex:1;padding:14px 0;font-family:var(--font-head,inherit);font-weight:800;letter-spacing:-.05em;line-height:.92;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
 .v-big{font-size:clamp(56px,7vw,112px)}
 .v-mid{font-size:clamp(36px,4.2vw,64px)}

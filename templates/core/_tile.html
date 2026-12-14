@@ -4,7 +4,7 @@
 {% endcomment %}
 <article class="k-tile t-{{ t.theme }}{% if open %} is-open{% endif %}" data-tile="{{ t.num }}" style="--w:{{ t.w|default:1|unlocalize }}">
     <div class="k-head" role="button" tabindex="0" aria-expanded="{% if open %}true{% else %}false{% endif %}" aria-controls="tile-{{ t.num }}">
-        <span class="k-num" aria-hidden="true">{{ t.num|stringformat:"02d" }}</span>
+        {% if t.label %}<span class="k-num">{{ t.label }}</span>{% else %}<span class="k-num" aria-hidden="true">{{ t.num|stringformat:"02d" }}</span>{% endif %}
         {% if t.visual %}<span class="k-visual" aria-hidden="true">{{ t.visual|safe }}</span>{% endif %}
         <div class="k-txt">
             <h2 class="k-title">{{ t.title }}</h2>

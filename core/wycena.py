@@ -110,16 +110,17 @@ TILES = [
 
 # Wyglad kart (inspiracja: Project Scroll / Griflan Labs na awwwards): kolorowe karty-plakaty w rzedach o roznych
 # szerokosciach, duza typografia zamiast zdjec, "zgiecie kartki" przy przewijaniu (CSS w templates/core/wycena.html).
-# theme = klasa koloru karty, visual = duzy napis/obraz na karcie (dekoracja, aria-hidden), w = szerokosc w rzedzie.
+# label = plakietka w rogu (nazwa tematu), theme = klasa koloru karty, visual = duzy napis/obraz (dekoracja, aria-hidden),
+# w = szerokosc w rzedzie.
 LOOK = {
-    1: {'theme': 'cream', 'visual': ''},
-    2: {'theme': 'ember', 'w': 1.5, 'visual': '<span class="v-row"><small>800</small><i>→</i>8000</span><span class="v-cap">zł</span>'},
-    3: {'theme': 'green', 'w': 1, 'visual': '<span class="v-big">365</span><span class="v-cap">dni opłat</span>'},
-    4: {'theme': 'slate', 'w': 1, 'visual': '<span class="v-chips"><b>Wix</b><b>WordPress</b><b>&lt;/&gt;</b></span>'},
-    5: {'theme': 'lime', 'w': 1, 'visual': '<span class="v-big">4</span><span class="v-cap">błędy</span>'},
-    6: {'theme': 'cream', 'w': 1.6, 'visual': '<span class="v-big">6?</span><span class="v-cap">pytań przed umową</span>'},
-    7: {'theme': 'ink', 'w': 1.5, 'visual': '<span class="v-big">3–28</span><span class="v-cap">dni</span>'},
-    8: {'theme': 'photo', 'w': 1, 'visual': '<img src="/static/img/realizacje/hero/sajgon-d.webp" alt="" loading="lazy" width="640" height="400">'},
+    1: {'label': 'Ceny', 'theme': 'cream', 'visual': ''},
+    2: {'label': 'Skąd różnice', 'theme': 'ember', 'w': 1.5, 'visual': '<span class="v-row"><small>800</small><i>→</i>8000</span><span class="v-cap">zł</span>'},
+    3: {'label': 'Koszty po starcie', 'theme': 'green', 'w': 1, 'visual': '<span class="v-big">365</span><span class="v-cap">dni opłat</span>'},
+    4: {'label': 'Technologia', 'theme': 'slate', 'w': 1, 'visual': '<span class="v-chips"><b>Wix</b><b>WordPress</b><b>&lt;/&gt;</b></span>'},
+    5: {'label': 'Błędy', 'theme': 'lime', 'w': 1, 'visual': '<span class="v-big">4</span><span class="v-cap">błędy</span>'},
+    6: {'label': 'Umowa', 'theme': 'cream', 'w': 1.6, 'visual': '<span class="v-big">6?</span><span class="v-cap">pytań przed umową</span>'},
+    7: {'label': 'Czas', 'theme': 'ink', 'w': 1.5, 'visual': '<span class="v-big">3–28</span><span class="v-cap">dni</span>'},
+    8: {'label': 'Realizacje', 'theme': 'photo', 'w': 1, 'visual': '<img src="/static/img/realizacje/hero/sajgon-d.webp" alt="" loading="lazy" width="640" height="400">'},
 }
 ROWS = [[2, 3, 4], [5, 6], [7, 8]]   # kafelek 1 (ceny) stoi nad rzedami na cala szerokosc
 for _t in TILES:

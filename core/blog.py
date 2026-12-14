@@ -73,6 +73,7 @@ def render(body):
 # Kazdy srodtytul "## " to osobna karta. Dodatkowo (opcjonalnie):
 #   ## Tytul karty | 800 → 8000      -> duzy napis na karcie ("|" oddziela tytul od napisu)
 #   ## Tytul karty | 4 / błędy       -> duzy napis "4" i podpis "błędy"
+#   ## Tytul karty | 4 / błędy | Błędy  -> trzecia czesc: plakietka w rogu karty (bez niej: numer karty)
 #   > Jedno zdanie zapowiedzi          -> pierwsza linia sekcji: zapowiedz na zamknietej karcie
 # Bez napisu karta pokazuje swoj numer, bez zapowiedzi – pierwsze zdanie tekstu.
 THEMES = ['ember', 'green', 'slate', 'lime', 'cream', 'ink']
@@ -101,8 +102,8 @@ def sections(body):
     for raw in (body or '').replace('\r\n', '\n').split('\n'):
         line = raw.strip()
         if line.startswith('## '):
-            title, _, visual = line[3:].partition(' | ')
-            current = {'title': _plain(title), 'visual_text': visual.strip(), 'teaser': '', 'lines': []}
+            parts = [x.strip() for x in line[3:].split(' | ')] + ['', '']
+            current = {'title': _plain(parts[0]), 'visual_text': parts[1], 'label': _plain(parts[2]), 'teaser': '', 'lines': []}
             cards.append(current)
         elif current is None:
             intro.append(raw)
