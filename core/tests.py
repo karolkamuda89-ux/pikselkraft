@@ -236,6 +236,16 @@ class BlogTests(TestCase):
         BlogPost.objects.filter(slug='ile-kosztuje-strona-internetowa').update(is_published=False)
         self.assertEqual(self.client.get('/blog/ile-kosztuje-strona-internetowa/').status_code, 404)
 
+    def test_wpis_z_przyszla_data_czeka(self):
+        import datetime
+        from django.utils import timezone
+        from .models import BlogPost
+        BlogPost.objects.create(title='Przyszly', slug='przyszly', description='d', lead='l', body='## A tekst',
+                                published=timezone.localdate() + datetime.timedelta(days=3))
+        self.assertEqual(self.client.get('/blog/przyszly/').status_code, 404)
+        self.assertNotContains(self.client.get('/blog/'), 'Przyszly')
+        self.assertNotContains(self.client.get('/sitemap.xml'), '/blog/przyszly/')
+
     def test_tresc_jest_ekranowana(self):
         from .blog import render
         html = render('<script>alert(1)</script>\n\n[link](javascript:alert(1)) i [ok](/cennik/)')

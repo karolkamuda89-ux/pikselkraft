@@ -203,7 +203,7 @@ def blog_list(request):
     """Lista wpisow na blogu."""
     from .models import BlogPost
     from .blog import ROW_WEIGHTS, THEMES
-    posts = list(BlogPost.objects.filter(is_published=True))
+    posts = list(BlogPost.visible())
     # karty wpisow w rzedach o roznych szerokosciach i kolorach (jak poradnik /wycena/)
     rows, rest, k = [], posts, 0
     while rest:
@@ -219,7 +219,7 @@ def blog_post(request, slug):
     from django.shortcuts import get_object_or_404
     from . import seo
     from .models import BlogPost
-    post = get_object_or_404(BlogPost, slug=slug, is_published=True)
+    post = get_object_or_404(BlogPost.visible(), slug=slug)
     url = seo.base_url(request)
     article = {
         '@context': 'https://schema.org', '@type': 'BlogPosting',
@@ -231,7 +231,7 @@ def blog_post(request, slug):
         'inLanguage': 'pl-PL',
     }
     from .blog import card_rows
-    others = BlogPost.objects.filter(is_published=True).exclude(pk=post.pk)[:3]
+    others = BlogPost.visible().exclude(pk=post.pk)[:3]
     intro, cards = post.cards
     return _page(request, 'core/blog_post.html', [('Blog', '/blog/'), (post.title, post.get_absolute_url())],
                  {'post': post, 'others': others, 'intro': intro, 'first': cards[0] if cards else None,

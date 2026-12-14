@@ -58,6 +58,13 @@ class BlogPost(models.Model):
     def __str__(self):
         return self.title
 
+    @classmethod
+    def visible(cls):
+        """Wpisy widoczne na stronie: opublikowane i z data publikacji nie pozniejsza niz dzis.
+        Wpis z data w przyszlosci pojawia sie sam tego dnia (lista, wpis, mapa strony)."""
+        from django.utils import timezone
+        return cls.objects.filter(is_published=True, published__lte=timezone.localdate())
+
     def get_absolute_url(self):
         from django.urls import reverse
         return reverse('core:blog_post', args=[self.slug])

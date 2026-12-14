@@ -30,7 +30,7 @@ class BlogSitemap(Sitemap):
 
     def items(self):
         from .models import BlogPost
-        return BlogPost.objects.filter(is_published=True)
+        return BlogPost.visible()
 
     def lastmod(self, post):
         return post.updated_at
