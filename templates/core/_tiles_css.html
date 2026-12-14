@@ -43,6 +43,8 @@ a.k-tile{text-decoration:none}
 .t-photo .k-head{justify-content:flex-end}
 .k-tile .k-title{display:block;margin:0;font-family:var(--font-head,inherit);font-size:clamp(20px,1.9vw,25px);line-height:1.18;letter-spacing:-.02em;font-weight:800;text-wrap:balance;color:var(--fg)}
 .k-teaser{display:block;margin-top:6px;color:var(--fgs);font-size:15px;line-height:1.45;max-width:48ch;font-weight:400;letter-spacing:-.005em}
+/* lista bloga: duzy naglowek w formie pytania z Google zamiast napisu-grafiki */
+.k-tile .k-phrase{flex:1;display:flex;align-items:center;margin:14px 0 10px;font-family:var(--font-head,inherit);font-size:clamp(28px,2.9vw,42px);font-weight:800;line-height:1.04;letter-spacing:-.035em;color:var(--fg);text-wrap:balance}
 .k-meta{display:block;margin-top:8px;color:var(--fgs);font-size:13px;font-weight:600}
 .k-more{display:inline-block;align-self:flex-start;margin-top:10px;font-size:14px;font-weight:800;border-bottom:2px solid currentColor;color:var(--fg)}
 .is-open .k-more,.is-feature .k-more{display:none}
@@ -70,16 +72,23 @@ a.k-tile{text-decoration:none}
 .is-open .k-cta{display:none}
 /* waska karta: pigulka "Wycena" pod "Czytaj", zamiast na nim */
 .k-tile{container-type:inline-size}
-@container (max-width:360px){.k-cta{position:relative;right:auto;bottom:auto;display:inline-block;margin:-8px 0 18px 22px}}
-/* karta z cenami (poradnik): po lewej tytul + moje ceny, po prawej porownanie */
-.feat{display:grid;grid-template-columns:minmax(230px,.8fr) 2.7fr;gap:20px;padding:16px 18px}
-.feat-txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.feat-txt .k-title.k-title{font-size:clamp(21px,2vw,26px)}
-.k-tile .mine{margin:2px 0 4px;font-size:14px;line-height:1.5;color:var(--fgs)}
-.mine b{color:var(--fg)}
-.feat-txt .k-btn{margin-top:auto}
+@container (max-width:320px){.k-cta{position:relative;right:auto;bottom:auto;display:inline-block;margin:-8px 0 18px 22px}}
+/* karta z cenami (poradnik): na gorze haczyk, ponizej opowiesc od lewej do prawej:
+   kreator -> agencja -> freelancer (wyrozniony) -> "wlasnie tak pracuje" (moje ceny + przycisk) jako wniosek */
+.feat{padding:16px 18px 18px}
+.feat-hook{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.feat-hook .k-num{align-self:center}
+.feat-hook .k-title.k-title{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.03em}
+.feat-sub{margin:0;color:var(--fgs);font-size:15px}
+.feat .g-prices{grid-template-columns:.95fr .95fr 1.3fr 1.1fr;margin:0!important;align-items:stretch}
+.g-prices .is-me{display:flex;flex-direction:column;gap:2px;background:#17130e;border:0;color:#efe9df}
+.g-prices .is-me b{color:#efe9df}
+.g-prices .is-me em{align-self:flex-start;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1a0f05;background:#ff9d42;padding:3px 8px;border-radius:3px;margin-bottom:8px}
+.g-prices .is-me span{color:#ff9d42}
+.g-prices .is-me small{color:#cfc6b8}
+.g-prices .is-me .k-btn{margin-top:auto;align-self:flex-start;background:#ff9d42;color:#1a0f05;padding:11px 14px;font-size:14px}
+.g-prices .is-me .k-btn:hover{transform:translate(-1px,-2px)}
 .g-prices{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px!important}
-.feat .g-prices{grid-template-columns:1fr 1.35fr 1fr;margin:0!important;align-items:stretch}
 .g-prices>li{background:rgba(0,0,0,.05);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;margin:0}
 .g-prices b{display:block;font-size:15px}
 .g-prices span{display:block;color:var(--hl);font-weight:900;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;margin:2px 0 4px;line-height:1.1}
@@ -116,10 +125,15 @@ a.k-tile{text-decoration:none}
 }
 /* niski ekran laptopa: karty nizsze, zeby pierwszy rzad miescil sie bez przewijania */
 @media (max-height:820px) and (min-width:760px){
-  .feat{gap:16px;padding:14px 16px}
-  .feat-txt .k-title.k-title{font-size:21px}
-  .mine{font-size:13px;margin:0 0 2px}
-  .feat-txt .k-btn{padding:11px 14px;font-size:14px}
+  .feat{padding:10px 16px 12px}
+  .feat-hook{margin-bottom:6px}
+  .feat-hook .k-title.k-title{font-size:23px}
+  .feat-sub{font-size:14px}
+  .feat .g-prices>li{padding:9px 12px}
+  .g-prices .is-pick em,.g-prices .is-me em{margin-bottom:4px}
+  .g-prices span{font-size:22px}
+  .g-prices .is-muted span{font-size:17px}
+  .g-prices .is-me .k-btn{padding:9px 12px;font-size:13.5px;margin-top:6px}
   .g-prices>li{padding:10px 12px}
   .g-prices small,.checks li{font-size:13px}
   .k-head{min-height:0;padding:16px 18px}
@@ -138,13 +152,18 @@ a.k-tile{text-decoration:none}
   .k-tile{flex-basis:100%}
   .k-head{min-height:200px;padding:16px}
   .k-body{padding:0 16px 16px;font-size:16px}
-  .feat{grid-template-columns:1fr;gap:14px;padding:16px}
+  .feat{padding:16px}
+  .feat-hook{display:block}
+  .feat-sub{margin-top:6px}
   .feat .g-prices,.g-prices,.g-cases{grid-template-columns:1fr}
   .g-prices{gap:8px}
   .g-prices>li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;padding:10px 12px}
   .g-prices span{font-size:18px;margin:0}
   .g-prices small,.g-prices .checks{flex-basis:100%;font-size:13px}
-  .g-prices .is-pick{order:-1}
+  .g-prices .is-me{flex-wrap:nowrap;align-items:stretch;gap:2px}
+  .g-prices .is-me small{flex-basis:auto}
+  .g-prices .is-me em{align-self:flex-start}
+  .g-prices .is-me .k-btn{flex-basis:auto;align-self:stretch;text-align:center;margin-top:8px}
   .k-cta{right:14px;bottom:14px}
   .k-foot-cta{margin-left:0}
   .v-big{font-size:76px}

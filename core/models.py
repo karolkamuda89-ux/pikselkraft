@@ -44,8 +44,8 @@ class BlogPost(models.Model):
     body = models.TextField('Treść', help_text='Każdy „## śródtytuł” to osobna karta. „## Tytuł | 4 / błędy” = duży napis na karcie, '
                                                'pierwsza linia „> zdanie” = zapowiedź karty. Dalej: - punkt listy, **pogrubienie**, '
                                                '[tekst](/adres/), pusta linia = nowy akapit.')
-    card_visual = models.CharField('Napis na karcie (lista bloga)', max_length=30, blank=True,
-                                   help_text='Duży napis na karcie wpisu na liście, np. „800 zł” albo „WP / kod”. Puste = czas czytania.')
+    card_visual = models.CharField('Nagłówek na karcie (lista bloga)', max_length=80, blank=True,
+                                   help_text='Krótko, tak jak ludzie wpisują w Google, np. „Ile trwa zrobienie strony?”. Puste = tytuł wpisu.')
     published = models.DateField('Data publikacji')
     is_published = models.BooleanField('Opublikowany', default=True, help_text='Odznacz, żeby ukryć wpis na stronie.')
     updated_at = models.DateTimeField('Ostatnia zmiana', auto_now=True)
@@ -72,12 +72,6 @@ class BlogPost(models.Model):
         """(wstep_html, karty) – wpis podzielony na karty-rozdzialy (core/blog.py: sections)."""
         from .blog import sections
         return sections(self.body)
-
-    @property
-    def card_visual_html(self):
-        from django.utils.safestring import mark_safe
-        from .blog import _visual   # napis jest ekranowany w _visual
-        return mark_safe(_visual(self.card_visual) or _visual(f'{self.minutes} min / czytania'))
 
     @property
     def minutes(self):

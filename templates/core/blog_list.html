@@ -40,9 +40,9 @@ a.k-tile .k-head{cursor:pointer}
                 <a class="k-tile t-{{ c.theme }}" href="{{ c.post.get_absolute_url }}" style="--w:{{ c.w|unlocalize }}">
                     <div class="k-head">
                         <span class="k-num">{{ c.post.minutes }} min</span>
-                        <span class="k-visual" aria-hidden="true">{{ c.post.card_visual_html }}</span>
+                        {# naglowek w formie pytania z Google (pole "Naglowek na karcie"), pelny tytul wpisu w title #}
+                        <h2 class="k-phrase" title="{{ c.post.title }}">{{ c.post.card_visual|default:c.post.title }}</h2>
                         <div class="k-txt">
-                            <h2 class="k-title">{{ c.post.title }}</h2>
                             <span class="k-teaser">{{ c.post.lead }}</span>
                             <span class="k-more">Czytaj →</span>
                         </div>

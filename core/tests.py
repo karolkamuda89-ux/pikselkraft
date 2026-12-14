@@ -275,7 +275,8 @@ class PriceGuideTests(TestCase):
     def test_page_is_noindex_and_has_tiles(self):
         r = self.client.get('/wycena/')
         self.assertContains(r, 'noindex')
-        self.assertContains(r, 'Ile naprawdę kosztuje strona internetowa?')
+        self.assertContains(r, 'Ta sama strona może kosztować 800 albo 15 000 zł.')
+        self.assertContains(r, 'Właśnie tak pracuję')
         self.assertContains(r, 'data-tile="8"')
 
     def test_funnel_events_and_submit(self):

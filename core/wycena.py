@@ -9,15 +9,18 @@ Statystyki odwiedzin (ktore kafelki, w jakiej kolejnosci, formularz) – model L
 
 TILES = [
     {'num': 1, 'w': 3, 'next': None,
-     'title': 'Ile naprawdę kosztuje strona internetowa?',
-     'teaser': 'Od kilkuset złotych do kilkunastu tysięcy. Zależy, kto ją robi i co ma umieć.',
-     # karta 1 ma osobny uklad (templates/core/_wycena_tile.html, feature): po lewej tytul i moje ceny, po prawej porownanie
+     'title': 'Ta sama strona może kosztować 800 albo 15 000 zł.',
+     'teaser': 'Różnica zależy głównie od tego, kto ją robi. Porównaj trzy drogi:',
+     # karta 1 ma osobny uklad (templates/core/_wycena_tile.html, feature): haczyk na gorze, ponizej porownanie czytane
+     # od lewej do prawej, a na koncu "Wlasnie tak pracuje" z moimi cenami jako wniosek z porownania
      'body': '''
 <ul class="g-prices">
   <li class="is-muted"><b>Kreator (np. Wix)</b><span>kilkaset zł co roku</span><small>Abonament, dopóki strona działa. Gotowy szablon bez planu, jak klient ma dojść do telefonu, a składasz go sam.</small></li>
+  <li class="is-muted"><b>Agencja</b><span>3000–15 000 zł</span><small>Zespół i opiekun projektu. Ma sens przy dużych projektach, a za małą stronę zapłacisz więcej.</small></li>
   <li class="is-pick"><em>Najczęściej najlepszy wybór</em><b>Freelancer</b><span>800–4000 zł, płacisz raz</span>
     <ul class="checks"><li>strona pod Twoją firmę, a nie szablon</li><li>rozmawiasz z osobą, która ją robi</li><li>w cenie nie ma kosztów biura i opiekunów</li></ul></li>
-  <li class="is-muted"><b>Agencja</b><span>3000–15 000 zł</span><small>Zespół i opiekun projektu. Ma sens przy dużych projektach, a za małą stronę zapłacisz więcej.</small></li>
+  <li class="is-me"><em>Pikselkraft</em><b>Właśnie tak pracuję</b><span>od 800 zł</span><small>Wizytówka od 800 zł, firmowa od 1100 zł, pełny panel od 1700 zł. Płacisz po akceptacji projektu.</small>
+    <a href="#kontakt" class="k-btn" data-cta="1">Policz moją stronę</a></li>
 </ul>'''},
 
     {'num': 2, 'w': 1.25, 'next': 3,
