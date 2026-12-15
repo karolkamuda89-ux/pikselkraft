@@ -350,9 +350,10 @@ class PromoTests(TestCase):
         import datetime
         from unittest import mock
         from . import promo
-        r = self.client.get('/cennik/')
-        self.assertContains(r, 'id="promocja"')
-        self.assertContains(r, 'od 680 zł')
+        with mock.patch.dict(promo.PROMO, {'until': datetime.date(2100, 1, 1)}):
+            r = self.client.get('/cennik/')
+            self.assertContains(r, 'id="promocja"')
+            self.assertContains(r, 'od 680 zł')
         with mock.patch.dict(promo.PROMO, {'until': datetime.date(2000, 1, 1)}):
             r = self.client.get('/cennik/')
             self.assertNotContains(r, 'id="promocja"')

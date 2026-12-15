@@ -5,7 +5,7 @@ import datetime
 from django.utils import timezone
 
 PROMO = {
-    'until': datetime.date(2027, 1, 31),
+    'until': datetime.date(2026, 12, 14),   # wylaczona 15.12.2026; nowa promocja = data w przyszlosci + tresc ponizej
     'until_label': '31 stycznia',
     'slots': 5,
     'deals': [
