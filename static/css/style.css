@@ -90,6 +90,20 @@ h3 { font-size: 20px; font-weight: 800; }
    (zaciecia) – prawie nieprzezroczyste tlo wyglada niemal tak samo */
 .site-header.scrolled { background: rgba(11, 12, 15, .95); border-bottom: 1px solid var(--line); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+/* pasek promocji nad menu (core/promo.py): naglowek rosnie o wysokosc paska, reszta strony liczy sie od --header-h */
+:root:has(body.has-promo) { --promo-h: 34px; --header-h: 102px; }
+.has-promo .header-inner { height: calc(100% - var(--promo-h)); }
+.promo-bar {
+    display: flex; align-items: center; justify-content: center; gap: 8px; height: var(--promo-h); padding: 0 16px;
+    background: var(--ember); color: #1a0f05; font-size: 14px; line-height: 1.2; text-decoration: none; white-space: nowrap; overflow: hidden;
+}
+.promo-bar b { font-weight: 800; }
+.promo-bar u { font-weight: 700; text-underline-offset: 3px; }
+.promo-bar:hover u { text-decoration-thickness: 2px; }
+.promo-bar .pb-short { display: none; }
+@media (max-width: 900px) { .promo-bar .pb-long { display: none; } .promo-bar .pb-short { display: inline; } }
+@media (max-width: 380px) { .promo-bar { font-size: 13px; gap: 6px; } .promo-bar b { display: none; } }
 .brand {
     display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
     font-family: var(--font-head); font-weight: 800; font-size: 18px;
@@ -1597,3 +1611,19 @@ article .blog-meta { margin: 4px 0 18px; }
 .reviews-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
 .reviews-links a { color: var(--ember); font-weight: 600; }
 .reviews-source { color: var(--sub); font-size: 13px; }
+
+/* ramka promocji na /cennik/#promocja (core/promo.py) */
+.promo-box { display: grid; gap: 18px; margin: 0 0 36px; padding: clamp(20px, 3vw, 30px); background: #efe9df; color: #17130e; border-radius: 10px; box-shadow: 8px 8px 0 rgba(255, 157, 66, .35); }
+.promo-box-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #b85a12; padding: 5px 10px; border-radius: 3px; }
+.promo-box h2 { margin: 10px 0 6px; color: #17130e; font-size: clamp(24px, 3vw, 32px); }
+.page-seo .promo-box p { margin: 0; color: #5f584e; }
+.promo-deals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.promo-deals li { display: grid; gap: 2px; padding: 14px 16px; background: #fff8ef; border: 2px solid #b85a12; border-radius: 8px; }
+.promo-deals b { font-size: 34px; font-weight: 900; color: #b85a12; letter-spacing: -.03em; line-height: 1; }
+.promo-deals span { font-weight: 700; }
+.promo-price { color: #17130e; }
+.promo-price s { margin-left: 6px; color: #8a847b; font-weight: 500; }
+.promo-gift h3 { margin: 0 0 6px; color: #17130e; font-size: 18px; }
+.promo-gift ul { margin: 0; padding-left: 20px; color: #3a342c; }
+.promo-gift li { margin: 0 0 4px; }
+.promo-box .btn { justify-self: start; }

@@ -14,6 +14,7 @@ def asset_version():
 
 
 def site_info(request):
+    from .promo import get_promo
     phone = settings.SITE_PHONE
     digits = phone.replace(' ', '')
     if not digits.startswith('+'):
@@ -28,6 +29,7 @@ def site_info(request):
         'site_email': settings.SITE_EMAIL,
         'site_facebook': settings.SITE_FACEBOOK,
         'asset_v': asset_version(),
+        'promo': get_promo(),   # swiateczna promocja (core/promo.py), None po jej koncu
         # tag Google Ads (None = brak tagu i paska cookies) – templates/core/_consent.html
         'google_tag': {'id': settings.GOOGLE_TAG_ID, 'form': settings.ADS_SEND_TO_FORM,
                        'phone': settings.ADS_SEND_TO_PHONE} if settings.GOOGLE_TAG_ID else None,

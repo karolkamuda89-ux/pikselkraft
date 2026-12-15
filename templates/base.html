@@ -40,9 +40,15 @@
     {{ schema_org }}
     {% block extra_head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block body_class %}{% endblock %}{% if promo %} has-promo{% endif %}">
     {% url 'core:home' as home_url %}
     <header class="site-header">
+        {% if promo %}{# pasek promocji (core/promo.py) – znika sam po jej koncu #}
+        <a class="promo-bar" href="{% url 'core:pricing' %}#promocja"><b>Świąteczna promocja:</b>
+            <span class="pb-long">{% for d in promo.deals %}-{{ d.discount }}% {{ d.bar }}{% if not forloop.last %}, {% endif %}{% endfor %}, a do tego {{ promo.gift_bar }} gratis. Dla {{ promo.slots }} pierwszych zamówień do {{ promo.until_label }}.</span>
+            <span class="pb-short">{% for d in promo.deals %}-{{ d.discount }}%{% if not forloop.last %} / {% endif %}{% endfor %} na strony + SEO gratis</span>
+            <u>Szczegóły</u></a>
+        {% endif %}
         <div class="container header-inner">
             <a href="{{ home_url }}" class="brand" aria-label="{{ site_name }} – strona główna"><i aria-hidden="true"></i>{{ site_name }}</a>
 

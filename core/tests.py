@@ -343,3 +343,17 @@ class TemplateCommentsTests(TestCase):
         # wieloliniowe {# ... #} Django wypisuje jako tekst – w szablonach uzywamy {% comment %}
         for url in ['/', '/blog/', '/wycena/', '/cennik/', '/blog/ile-kosztuje-strona-internetowa/']:
             self.assertNotContains(self.client.get(url), '{#')
+
+
+class PromoTests(TestCase):
+    def test_promo_visible_then_disappears(self):
+        import datetime
+        from unittest import mock
+        from . import promo
+        r = self.client.get('/cennik/')
+        self.assertContains(r, 'id="promocja"')
+        self.assertContains(r, 'od 680 zł')
+        with mock.patch.dict(promo.PROMO, {'until': datetime.date(2000, 1, 1)}):
+            r = self.client.get('/cennik/')
+            self.assertNotContains(r, 'id="promocja"')
+            self.assertNotContains(r, 'promo-bar')
