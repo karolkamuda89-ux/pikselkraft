@@ -1,0 +1,87 @@
+{% comment %}
+  "O mnie" jako rozmowa w stylu Messengera (zamiast sekcji "Jak pracuje" i "O mnie").
+  Cala tresc jest w HTML od razu (Google ja czyta, bez JS widac wszystko), static/js/chat.js tylko ja odslania:
+  wstep po przewinieciu do sekcji, potem odpowiedz na pytanie wybrane przyciskiem.
+  Po lewej odwiedzajacy (.msg-them), po prawej Karol (.msg-me).
+{% endcomment %}
+<section class="section chat-section" id="o-mnie" aria-labelledby="chat-title">
+    <div class="container chat-wrap">
+        {# naglowek tylko dla czytnikow ekranu i Google – czat sam mowi, o co chodzi #}
+        <h2 id="chat-title" class="visually-hidden">O mnie: {{ site_owner }}, Pikselkraft</h2>
+
+        <div class="chat" data-chat>
+            {# neonowa rakieta w tle (wlasny rysunek w stylu motywow Messengera) #}
+            <svg class="chat-neon" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+                {# neonowy szyld rakiety (inspiracja: neon na ceglanej scianie): rurki z przerwami, okienka, plomien #}
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    {# kadlub, nos w prawo #}
+                    <path class="n-b" stroke-width="9" d="M150 130h190c62 0 104 22 126 50-22 28-64 50-126 50H150c-8 0-14-6-14-14v-72c0-8 6-14 14-14z"/>
+                    {# gorna i dolna pletwa #}
+                    <path class="n-b" stroke-width="9" d="M180 130l-34-52c-3-5 0-10 6-10h44l58 62M180 230l-34 52c-3 5 0 10 6 10h44l58-62"/>
+                    {# dysza #}
+                    <path class="n-b" stroke-width="9" d="M136 156h-26v48h26"/>
+                    {# okienka #}
+                    <circle class="n-p" stroke-width="8" cx="252" cy="180" r="17"/>
+                    <circle class="n-p" stroke-width="8" cx="316" cy="180" r="17"/>
+                    <circle class="n-p" stroke-width="8" cx="380" cy="180" r="17"/>
+                    {# plomien / chmurka spalin #}
+                    <path class="n-r" stroke-width="8" d="M110 168H66c-14 0-20-16-8-24 4-20 30-22 38-8 10-8 26 0 22 12M110 192H66c-14 0-20 16-8 24 4 20 30 22 38 8 10 8 26 0 22-12"/>
+                </g>
+                {# ciemne "elektrody": przerwy w rurce kadluba jak w prawdziwym neonie #}
+                <g stroke="#070605" stroke-width="12" stroke-linecap="butt">
+                    <path d="M220 124v14M284 124v14M348 124v14M220 222v14M284 222v14M348 222v14"/>
+                </g>
+                {# jasny srodek rurek #}
+                <g class="n-core" fill="none" stroke="#fff4e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+                    <path d="M150 130h190c62 0 104 22 126 50-22 28-64 50-126 50H150c-8 0-14-6-14-14v-72c0-8 6-14 14-14zM180 130l-34-52c-3-5 0-10 6-10h44l58 62M180 230l-34 52c-3 5 0 10 6 10h44l58-62"/>
+                    <circle cx="252" cy="180" r="17"/><circle cx="316" cy="180" r="17"/><circle cx="380" cy="180" r="17"/>
+                </g>
+            </svg>
+            <div class="chat-top">
+                <span class="chat-avatar" aria-hidden="true">KK</span>
+                <div><b>{{ site_owner }}</b><span class="chat-status">Pikselkraft · odpisuję w ciągu dnia</span></div>
+            </div>
+
+            <div class="chat-thread" data-chat-thread data-lenis-prevent aria-live="polite">
+                <p class="chat-time" aria-hidden="true">dzisiaj</p>
+                {# wstep: odslania sie po przewinieciu do czatu #}
+                <div class="chat-group" data-group="start">
+                    <p class="msg msg-them msg-lead" data-typewrite>Kim Ty w ogóle jesteś?</p>
+                    <p class="msg msg-me">Karol, student 2. roku informatyki ze specjalizacją analityczną. Mieszkam koło Andrychowa.</p>
+                    <p class="msg msg-me">Mam zajawkę na robienie stron i sprawdzanie, jak działają: gdzie ludzie klikają, gdzie rezygnują, jak utrzymać ich uwagę i co da się poprawić.</p>
+                    <p class="msg msg-me">A przede wszystkim: jak sprawić, żeby klient, który trafi na Twoją stronę, wybrał właśnie Ciebie.</p>
+                    <p class="msg msg-me">Z firmami z okolicy spotykam się na miejscu, a z resztą Polski pracuję zdalnie.</p>
+                    <p class="msg msg-me">Skoro tu jesteś, pewnie szukasz kogoś, kto zrobi Ci stronę.</p>
+                </div>
+
+                <div class="chat-group" data-group="proces">
+                    <p class="msg msg-them">Jak wygląda współpraca?</p>
+                    <p class="msg msg-me">Najpierw krótka rozmowa: opowiadasz o firmie i klientach, ustalamy zakres i cenę.</p>
+                    <p class="msg msg-me">Potem pokazuję pierwszą wersję projektu. Pierwszą część płacisz dopiero, gdy Ci się podoba.</p>
+                    <p class="msg msg-me">Na koniec koduję, dopracowujemy teksty, a ja podpinam domenę, pocztę i wizytówkę Google. Przez 30 dni poprawiam za darmo.</p>
+                </div>
+
+                <div class="chat-group" data-group="realizacje">
+                    <p class="msg msg-them">Co już zrobiłeś?</p>
+                    <p class="msg msg-me">Strony dla restauracji Sajgon w Andrychowie (z zamówieniami online i panelem w kuchni), warsztatu Auto Szyby Pleszew, biura nieruchomości sole.pl i Chaty Górskiej.</p>
+                    <p class="msg msg-me">Mam też zdane oba egzaminy zawodowe technika informatyka. Wszystkie strony działają, możesz je sprawdzić: <a href="{% url 'core:cases' %}">zobacz realizacje</a>.</p>
+                </div>
+
+                <div class="chat-group" data-group="cena">
+                    <p class="msg msg-them">Ile to kosztuje?</p>
+                    <p class="msg msg-me">Wizytówka od 800 zł, strona firmowa od 1100 zł, strona z pełnym panelem od 1700 zł.</p>
+                    <p class="msg msg-me">Dokładną kwotę podam po krótkiej rozmowie. Odpisuję najpóźniej następnego dnia roboczego. <a href="{% url 'core:pricing' %}">Zobacz cennik</a></p>
+                </div>
+
+                <p class="msg msg-me msg-typing" data-chat-typing hidden aria-hidden="true"><i></i><i></i><i></i></p>
+            </div>
+
+            <div class="chat-options" data-chat-options>
+                <button type="button" class="chat-opt" data-ask="proces">Jak wygląda współpraca?</button>
+                <button type="button" class="chat-opt" data-ask="realizacje">Co już zrobiłeś?</button>
+                <button type="button" class="chat-opt" data-ask="cena">Ile to kosztuje?</button>
+                <a class="chat-opt chat-opt-cta" href="{% url 'core:home' %}#kontakt">Napisz do mnie →</a>
+            </div>
+        </div>
+    </div>
+</section>

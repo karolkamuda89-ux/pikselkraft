@@ -52,45 +52,8 @@
     {{ projects|json_script:"projects-data" }}
 {{ pricing|json_script:"pricing-data" }}
 
-{# ================= PROCES ================= #}
-<section class="section section-alt" id="proces">
-    <div class="container">
-        <span class="eyebrow">Jak pracuję</span>
-        <h2 class="reveal">Od rozmowy do gotowej strony</h2>
-        <ol class="steps">
-            <li class="reveal"><span class="step-num">01</span><h3>Rozmowa</h3><p>Opowiadasz o firmie i klientach. Ustalamy zakres i&nbsp;cenę.</p></li>
-            <li class="reveal"><span class="step-num">02</span><h3>Projekt</h3><p>Pokazuję pierwszą wersję. Płacisz pierwszą część dopiero, gdy Ci się podoba.</p></li>
-            <li class="reveal"><span class="step-num">03</span><h3>Kodowanie</h3><p>Buduję stronę, dopracowujemy szczegóły i&nbsp;teksty.</p></li>
-            <li class="reveal"><span class="step-num">04</span><h3>Wdrożenie</h3><p>Podpinam domenę, pocztę i&nbsp;wizytówkę Google. Przez 30 dni poprawiam za darmo.</p></li>
-        </ol>
-    </div>
-</section>
-
-<div class="px-divider" aria-hidden="true"></div>
-
-{# ================= O MNIE ================= #}
-<section class="section" id="o-mnie">
-    <div class="container about">
-        <div class="about-avatar reveal" aria-hidden="true"><span>KK</span></div>
-        <div>
-            <span class="eyebrow">O mnie</span>
-            <h2 class="reveal">Cześć, jestem {{ site_owner }}</h2>
-            <p class="reveal">Robię strony dla  firm: warsztatów, gabinetów, biur nieruchomości i&nbsp;obiektów noclegowych. Sam projektuję, koduję i&nbsp;wdrażam, więc rozmawiasz z&nbsp;jedną osobą od początku do końca.</p>
-            <p class="reveal">Mieszkam w Inwałdzie koło Andrychowa. Z firmami z <a href="{% url 'core:city' 'andrychow' %}">Andrychowa</a>, <a href="{% url 'core:city' 'wadowice' %}">Wadowic</a>, <a href="{% url 'core:city' 'kety' %}">Kęt</a>, <a href="{% url 'core:city' 'kozy' %}">Kóz</a>, <a href="{% url 'core:city' 'bielsko-biala' %}">Bielska-Białej</a> i <a href="{% url 'core:city' 'krakow' %}">Krakowa</a> spotykam się na miejscu, z resztą Polski pracuję zdalnie.</p>
-            <p class="reveal">Studiuję informatykę i&nbsp;mam zdane oba egzaminy zawodowe technika informatyka. Na koncie mam już strony dla restauracji, warsztatu, biura nieruchomości i&nbsp;domu w&nbsp;górach. Zobacz <a href="{% url 'core:cases' %}">moje realizacje</a>.</p>
-            <p class="reveal">Jestem kontaktowy i&nbsp;terminowy: odpisuję najpóźniej następnego dnia roboczego, a&nbsp;termin oddania strony zapisujemy w&nbsp;umowie.</p>
-            <p class="reveal">Strona ma dobrze wyglądać, ale ważniejsze jest dla mnie, żeby szybko działała na telefonie i&nbsp;prowadziła klientów do kontaktu z&nbsp;Tobą.</p>
-            {# krotkie fakty na pierwszy rzut oka #}
-            <ul class="about-facts reveal">
-                <li>Student informatyki</li>
-                <li>Oba egzaminy zawodowe zdane</li>
-                <li><a href="{% url 'core:cases' %}">Realizacje dla firm z różnych branż</a></li>
-                <li>Odpowiedź w&nbsp;1 dzień roboczy</li>
-                <li>Termin w&nbsp;umowie</li>
-            </ul>
-        </div>
-    </div>
-</section>
+{# ================= O MNIE jako czat (proces wspolpracy jest w odpowiedzi na pytanie) ================= #}
+{% include 'core/_chat.html' %}
 
 {# sekcja pokazuje sie, gdy wizytowka ma opinie; tresci opinii dochodza, gdy Google je udostepni w API #}
 {% if google.count and google.rating >= 4 %}
@@ -172,4 +135,5 @@
 
 {% block scripts %}
 <script src="{% static 'js/story.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+<script src="{% static 'js/chat.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
 {% endblock %}
