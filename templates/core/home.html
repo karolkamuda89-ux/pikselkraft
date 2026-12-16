@@ -5,7 +5,7 @@
   -> proces -> o mnie -> kontakt.
   Teksty to propozycje do poprawienia. Efekty:
     - historia: pelnoekranowe sceny z obiektami (core/scenes.json, static/js/story.js; ustawianie: /?edycja=1),
-    - kalkulator, podglad projektow, pikselowe przejscia: static/js/main.js.
+    - kalkulator, podglad projektow: static/js/main.js.
 {% endcomment %}
 
 {% block title %}Pikselkraft – strony internetowe Andrychów, Wadowice, Kęty{% endblock %}
@@ -24,7 +24,6 @@
 {# ================= HISTORIA (sceny) ================= #}
 {% include 'core/_story.html' %}
 
-<div class="px-divider" aria-hidden="true"></div>
 
 
 {% comment %} Oferta, realizacje i wycena sa w historii (planety, flagi, oferta z wycena – core/_story.html).
@@ -58,15 +57,26 @@
 {# sekcja pokazuje sie, gdy wizytowka ma opinie; tresci opinii dochodza, gdy Google je udostepni w API #}
 {% if google.count and google.rating >= 4 %}
 {# ================= OPINIE z wizytowki Google (core/google_reviews.py, odswiezane same co 12 h) ================= #}
-<section class="section section-alt" id="opinie">
+<section class="section reviews-section" id="opinie">
     <div class="container">
-        <span class="eyebrow">Opinie</span>
-        <h2 class="reveal">Co mówią klienci</h2>
-        <p class="reviews-summary reveal"><span class="reviews-stars" aria-hidden="true">{% for i in "12345" %}<span{% if forloop.counter > google.stars_full %} class="off"{% endif %}>★</span>{% endfor %}</span>
-            <b>{{ google.rating|floatformat:1 }}</b> na podstawie {{ google.count }} opinii w&nbsp;Google</p>
+        <div class="reviews-card">
+            <div class="reviews-score">
+                <b>{{ google.rating|floatformat:1 }}</b>
+                <span class="reviews-stars" aria-label="Ocena {{ google.rating|floatformat:1 }} na 5">{% for i in "12345" %}<span{% if forloop.counter > google.stars_full %} class="off"{% endif %}>★</span>{% endfor %}</span>
+                <small>{{ google.count }} {% if google.count == 1 %}opinia{% elif google.count < 5 %}opinie{% else %}opinii{% endif %} w Google</small>
+            </div>
+            <div class="reviews-text">
+                <h2>Klienci oceniają współpracę na {{ google.rating|floatformat:0 }}/5</h2>
+                <p>Każdą opinię przeczytasz w Google, pod moją wizytówką. Jeśli robiliśmy razem stronę, będzie mi miło, gdy dodasz swoją.</p>
+            </div>
+            <div class="reviews-actions">
+                {% if google.url %}<a class="btn" href="{{ google.url }}" target="_blank" rel="noopener">Zobacz opinie w Google</a>{% endif %}
+                {% if google.write_url %}<a class="btn btn-ghost" href="{{ google.write_url }}" target="_blank" rel="noopener">Wystaw opinię</a>{% endif %}
+            </div>
+        </div>
         {% if google.reviews %}<div class="reviews-grid">
             {% for r in google.reviews %}
-            <figure class="review-card reveal">
+            <figure class="review-card">
                 <div class="review-head"><span class="review-avatar" aria-hidden="true">{{ r.initial }}</span>
                     <div><b>{% if r.author_url %}<a href="{{ r.author_url }}" target="_blank" rel="noopener nofollow">{{ r.author }}</a>{% else %}{{ r.author }}{% endif %}</b>
                     <span class="review-when">{{ r.when }}</span></div>
@@ -74,17 +84,12 @@
                 <blockquote>{{ r.text|linebreaksbr }}</blockquote>
             </figure>
             {% endfor %}
-        </div>{% endif %}
-        <p class="reviews-links">
-            {% if google.url %}<a href="{{ google.url }}" target="_blank" rel="noopener">Zobacz wszystkie opinie w Google →</a>{% endif %}
-            {% if google.write_url %}<a href="{{ google.write_url }}" target="_blank" rel="noopener">Wystaw opinię</a>{% endif %}
-            <span class="reviews-source">Opinie pobierane automatycznie z&nbsp;Google</span>
-        </p>
+        </div>
+        <p class="reviews-source">Opinie pobierane automatycznie z Google.</p>{% endif %}
     </div>
 </section>
 {% endif %}
 
-<div class="px-divider" aria-hidden="true"></div>
 
 {# ================= KONTAKT ================= #}
 <section class="section section-alt" id="kontakt">

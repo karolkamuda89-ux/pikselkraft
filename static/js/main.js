@@ -2,7 +2,7 @@
    Pikselkraft – skrypty strony (poza historia ze scenami, ktora jest w story.js):
      1. menu na telefonie i tlo naglowka po przewinieciu,
      2. plynne przewijanie (Lenis) zsynchronizowane z GSAP ScrollTrigger,
-     3. animacje wejscia sekcji, pikselowe przejscia, makiety obracane w 3D,
+     3. animacje wejscia sekcji, makiety obracane w 3D,
      4. suwak "przed / po",
      5. kalkulator wyceny -> formularz kontaktowy.
    GSAP i Lenis laduja sie z CDN; gdy ich nie ma (blad sieci) lub uzytkownik
@@ -54,10 +54,6 @@
 
   // ---------- 3. animacje przy przewijaniu ----------
   const gsap = window.gsap, ST = window.ScrollTrigger;
-  // pikselowe przejscia: na kazdym pasku jeden canvas z kwadracikami, ktore znikaja w losowej kolejnosci
-  // przy przewijaniu. Wczesniej byly to tysiace elementow <span> animowanych przez GSAP – to zacinalo strone.
-  initPixelDividers();
-
   if (gsap && ST && !reduceMotion) {
     gsap.registerPlugin(ST);
 
@@ -311,62 +307,4 @@
     });
   }
 
-  // ---------- pikselowe przejscia (canvas) ----------
-  function initPixelDividers() {
-    const CELL = 12, ROWS = 4;
-    const bars = [...document.querySelectorAll('.px-divider')].map(div => {
-      const canvas = document.createElement('canvas');
-      div.appendChild(canvas);
-      return { div, canvas, ctx: canvas.getContext('2d'), seeds: null, cols: 0, last: -1 };
-    });
-    if (!bars.length) return;
-
-    const layout = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      bars.forEach(b => {
-        const w = b.div.clientWidth, h = CELL * ROWS;
-        b.canvas.width = Math.round(w * dpr); b.canvas.height = Math.round(h * dpr);
-        b.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        b.cols = Math.ceil(w / CELL);
-        // kazdy kwadracik dostaje losowy "moment znikniecia" (0–0.8 postepu)
-        b.seeds = Float32Array.from({ length: b.cols * ROWS }, () => Math.random() * 0.8);
-        b.color = getComputedStyle(b.div).color;
-        b.last = -1;
-      });
-    };
-
-    const draw = (b, p) => {
-      const { ctx, cols, seeds } = b;
-      ctx.clearRect(0, 0, cols * CELL, ROWS * CELL);
-      ctx.fillStyle = b.color;
-      for (let i = 0; i < seeds.length; i++) {
-        const k = Math.min(1, Math.max(0, (p - seeds[i]) / 0.2));   // 0 = caly kwadrat, 1 = zniknal
-        if (k >= 1) continue;
-        const size = CELL * (1 - k), off = (CELL - size) / 2;
-        ctx.fillRect((i % cols) * CELL + off, ((i / cols) | 0) * CELL + off, size, size);
-      }
-    };
-
-    // postep jak wczesniej w ScrollTrigger: od "gora paska na 95% ekranu" do "na 45% ekranu".
-    // Liczony dla wszystkich pasek (6 pomiarow – tanio), przerysowany tylko przy zmianie: paski poza ekranem
-    // maja staly postep 0 albo 1, wiec nie kosztuja nic, a po skoku linkiem do sekcji nie zostaja "pelne".
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const vh = innerHeight;
-      bars.forEach(b => {
-        const top = b.div.getBoundingClientRect().top;
-        let p = reduceMotion ? 0 : Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.5)));
-        p = Math.round(p * 200) / 200;   // przerysuj tylko przy realnej zmianie
-        if (p !== b.last) { b.last = p; draw(b, p); }
-      });
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-
-    let rt;
-    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); queue(); }, 150); });
-    if (!reduceMotion) addEventListener('scroll', queue, { passive: true });
-    layout();
-    update();
-  }
 })();
