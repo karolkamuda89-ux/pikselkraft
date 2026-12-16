@@ -672,7 +672,7 @@
     playing.forEach(t => { if (t.isActive()) t.timeScale(4); });
   }
 
-  // "Pomin intro": zatrzymaj biezaca animacje, zostaw scene w spoczynku i przewin do oferty.
+  // "Pomin intro": zatrzymaj biezaca animacje, zostaw scene w spoczynku i przewin do czatu "O mnie".
   // Po powrocie na gore historia rusza dalej od tej sceny.
   function skip() {
     autoKill();
@@ -683,9 +683,13 @@
     if (intros[cur]) intros[cur].progress(1).pause();
     Object.keys(fx).forEach(k => { if (typeof fx[k] === 'number') fx[k] = 0; });
     busy = false;
-    const target = document.getElementById('proces') || story.nextElementSibling;
-    if (window.pkLenis) window.pkLenis.scrollTo(target, { duration: 1.2 });
-    else if (target) target.scrollIntoView({ behavior: 'smooth' });
+    // cel: czat "O mnie", ustawiony tak jak po kliknieciu "O mnie" w menu (tuz pod naglowkiem)
+    const target = document.querySelector('[data-chat]') || story.nextElementSibling;
+    if (!target) return;
+    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+    const top = target.getBoundingClientRect().top + scrollY - headerH - (innerWidth < 860 ? 12 : 20);
+    if (window.pkLenis) window.pkLenis.scrollTo(top, { duration: 1.2 });
+    else window.scrollTo({ top, behavior: 'smooth' });
   }
   const skipBtn = story.querySelector('.story-skip');
   if (skipBtn) { skipBtn.hidden = false; skipBtn.addEventListener('click', skip); }
