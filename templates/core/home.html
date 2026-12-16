@@ -123,6 +123,7 @@
             {# Pulapka na boty – ukryta w CSS #}
             <div class="hp" aria-hidden="true">{{ contact_form.website.label_tag }}{{ contact_form.website }}</div>
             <input type="hidden" name="source" data-source>
+            <input type="hidden" name="visit" data-visit>
             {% if promo %}<span hidden data-pick="promo" data-pick-label="świąteczna promocja (rabat i rozszerzone SEO gratis)"></span>{% endif %}
             <input type="hidden" name="started" value="{{ contact_form.started_token }}">
 
@@ -141,4 +142,5 @@
 {% block scripts %}
 <script src="{% static 'js/story.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
 <script src="{% static 'js/chat.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
+<script src="{% static 'js/home-stats.js' %}{% if asset_v %}?v={{ asset_v }}{% endif %}" defer></script>
 {% endblock %}

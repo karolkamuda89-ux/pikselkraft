@@ -338,6 +338,53 @@ class PriceGuideTests(TestCase):
         self.assertEqual(LandingVisit.objects.count(), 0)
 
 
+class HomeStatsTests(TestCase):
+    """Pomiar strony glownej (static/js/home-stats.js -> /e/ -> HomeVisit)."""
+    vid = '1a2b3c4d-1111-4222-8333-944455556666'
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+
+    def event(self, **data):
+        import json
+        return self.client.post('/e/', json.dumps(data), content_type='application/json')
+
+    def test_events_and_submit(self):
+        from .models import HomeVisit
+        vid = self.vid
+        self.assertEqual(self.event(v=vid, e='view', src='ref=www.google.com', d='d').status_code, 204)
+        self.event(v=vid, e='scene', n=3)
+        self.event(v=vid, e='scene', n=2)           # cofniecie nie zmniejsza najdalszej sceny
+        self.event(v=vid, e='skip', n=3)
+        self.event(v=vid, e='chat')
+        self.event(v=vid, e='ask', k='cena')
+        self.event(v=vid, e='ask', k='cena')        # drugi raz tego samego pytania nie dopisujemy
+        self.event(v=vid, e='ask', k='hack')
+        self.event(v=vid, e='leave', s=75)
+        self.assertEqual(self.event(v=vid, e='hack').status_code, 400)
+        r = self.client.post('/', {'name': 'Jan', 'email': 'jan@firma.pl', 'message': 'Potrzebuję strony', 'consent': 'on',
+                                   'started': make_started_token(time.time() - 10), 'visit': vid})
+        self.assertRedirects(r, '/#kontakt', fetch_redirect_response=False)
+        v = HomeVisit.objects.get()
+        self.assertEqual((v.source_kind, v.device, v.scene_max, v.skipped_at, v.chat_seen, v.chat_asks, v.seconds, v.submitted),
+                         ('google', 'komputer', 3, 3, True, 'c', 75, 'formularz'))
+
+    def test_page_loads_script_and_admin_summary(self):
+        from django.contrib.auth.models import User
+        from .models import HomeVisit
+        self.assertContains(self.client.get('/'), 'home-stats')
+        HomeVisit.objects.create(visit_id='a' * 36, scene_max=4, skipped_at=2, chat_seen=True, submitted='formularz')
+        HomeVisit.objects.create(visit_id='b' * 36, chat_asks='pr')
+        self.client.force_login(User.objects.create_superuser('admin', 'a@a.pl', 'x'))
+        r = self.client.get('/admin/core/homevisit/')
+        self.assertContains(r, 'Strona główna (2 wejść')
+        self.assertContains(r, 'scena 2: 1')
+        # zalogowany do panelu: wlasne wejscia sie nie licza
+        self.event(v='c' * 36, e='view')
+        self.assertEqual(HomeVisit.objects.count(), 2)
+
+
 class TemplateCommentsTests(TestCase):
     def test_no_django_comments_leak_to_pages(self):
         # wieloliniowe {# ... #} Django wypisuje jako tekst – w szablonach uzywamy {% comment %}

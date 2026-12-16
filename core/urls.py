@@ -18,6 +18,7 @@ urlpatterns = [
     path('cennik/', views.pricing_page, name='pricing'),
     path('wycena/', views.price_guide, name='price_guide'),   # pod reklame (noindex), lejek w panelu
     path('wycena/e/', views.price_guide_event, name='price_guide_event'),
+    path('e/', views.home_event, name='home_event'),   # pomiar strony glownej (static/js/home-stats.js)
     path('realizacje/', views.cases_page, name='cases'),
     path('pytania/', views.faq_page, name='faq'),
     path('obszar-dzialania/', views.area_page, name='area'),

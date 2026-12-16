@@ -118,3 +118,34 @@ class LandingVisit(models.Model):
     @property
     def opened_list(self):
         return [int(n) for n in self.opened.split(',') if n.isdigit()]
+
+
+class HomeVisit(models.Model):
+    """Jedna wizyta na stronie glownej – czy intro pomaga, czy odstrasza (lejek w panelu admina).
+    Zasady jak w LandingVisit: bez cookies, bez adresu IP, identyfikator wizyty losowany przy kazdym wczytaniu."""
+
+    visit_id = models.CharField(max_length=40, unique=True, editable=False)
+    created_at = models.DateTimeField('Wejście', auto_now_add=True)
+    source = models.CharField('Skąd przyszedł', max_length=300, blank=True)
+    source_kind = models.CharField('Źródło', max_length=20, blank=True)
+    device = models.CharField('Urządzenie', max_length=10, blank=True)
+    scene_max = models.PositiveSmallIntegerField('Najdalsza scena intro', default=1)
+    skipped_at = models.PositiveSmallIntegerField('„Pomiń intro” na scenie', null=True, blank=True)
+    offer_opened = models.BooleanField('Otworzył ofertę w intro', default=False)
+    calc_opened = models.BooleanField('Otworzył wycenę w intro', default=False)
+    chat_seen = models.BooleanField('Doszedł do czatu', default=False)
+    chat_asks = models.CharField('Pytania w czacie (p/r/c)', max_length=10, blank=True)
+    chat_cta = models.BooleanField('„Napisz do mnie” w czacie', default=False)
+    contact_seen = models.BooleanField('Doszedł do formularza', default=False)
+    form_started = models.BooleanField('Zaczął wypełniać', default=False)
+    phone_clicked = models.BooleanField('Kliknął telefon', default=False)
+    submitted = models.CharField('Wysłał wiadomość', max_length=12, blank=True)   # "formularz" albo "kalkulator"
+    seconds = models.PositiveIntegerField('Czas na stronie (s)', default=0)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'wizyta na stronie głównej'
+        verbose_name_plural = 'Lejek strony głównej'
+
+    def __str__(self):
+        return f'{self.created_at:%d.%m %H:%M} · {self.source_kind or "?"} · scena {self.scene_max}'

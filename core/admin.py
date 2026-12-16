@@ -1,7 +1,7 @@
 """Panel administracyjny (/admin/): wiadomosci z formularza kontaktowego i blog."""
 from django.contrib import admin
 
-from .models import BlogPost, ContactMessage, LandingVisit
+from .models import BlogPost, ContactMessage, HomeVisit, LandingVisit
 
 admin.site.site_header = 'Pikselkraft – panel'
 admin.site.site_title = 'Pikselkraft'
@@ -73,6 +73,63 @@ class LandingVisitAdmin(admin.ModelAdmin):
         response.context_data['funnel'] = {
             'steps': [{'label': label, 'n': n, 'pct': pct(n)} for label, n in steps],
             'tiles': tiles, 'sent': len(sent), 'total': total, 'cta_feature': cta_feature,
+            'avg_seconds': round(sum(v.seconds for v in visits) / total) if total else 0,
+        }
+        return response
+
+
+@admin.register(HomeVisit)
+class HomeVisitAdmin(admin.ModelAdmin):
+    """Lejek strony glownej: nad lista podsumowanie (intro -> czat -> formularz) dla wybranych filtrow."""
+    list_display = ['created_at', 'source_kind', 'device', 'scene_max', 'skipped_at', 'offer_opened', 'calc_opened',
+                    'chat_seen', 'chat_asks', 'contact_seen', 'form_started', 'submitted', 'phone_clicked', 'seconds']
+    list_filter = ['source_kind', 'device', 'submitted', 'created_at']
+    readonly_fields = [f.name for f in HomeVisit._meta.fields]
+    change_list_template = 'admin/core/homevisit/change_list.html'
+
+    def has_add_permission(self, request):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        response = super().changelist_view(request, extra_context)
+        try:
+            visits = list(response.context_data['cl'].queryset)
+        except (AttributeError, KeyError):
+            return response
+        total = len(visits)
+        pct = lambda n, of=total: round(100 * n / of) if of else 0
+        count = lambda test, of=visits: sum(1 for v in of if test(v))
+        steps = [('Wejścia', total)] + [(label, count(test)) for label, test in (
+            ('Przeszedł dalej niż 1. scena intro', lambda v: v.scene_max > 1),
+            ('Kliknął „Pomiń intro”', lambda v: v.skipped_at),
+            ('Otworzył ofertę w intro', lambda v: v.offer_opened),
+            ('Otworzył wycenę w intro', lambda v: v.calc_opened),
+            ('Doszedł do czatu', lambda v: v.chat_seen),
+            ('Zadał pytanie w czacie', lambda v: v.chat_asks),
+            ('Doszedł do formularza', lambda v: v.contact_seen),
+            ('Zaczął wypełniać', lambda v: v.form_started),
+            ('Wysłał wiadomość', lambda v: v.submitted),
+            ('Kliknął telefon', lambda v: v.phone_clicked))]
+        # czy intro odstrasza: ci, ktorzy je pomineli, i reszta – ilu z nich doszlo do czatu i formularza
+        groups = []
+        for label, test in (('Pominęli intro', lambda v: v.skipped_at), ('Nie pominęli', lambda v: not v.skipped_at)):
+            g = [v for v in visits if test(v)]
+            groups.append({'label': label, 'n': len(g), 'chat': pct(count(lambda v: v.chat_seen, g), len(g)),
+                           'contact': pct(count(lambda v: v.contact_seen, g), len(g)), 'sent': count(lambda v: v.submitted, g)})
+        scenes, skips = {}, {}
+        for v in visits:
+            scenes[v.scene_max] = scenes.get(v.scene_max, 0) + 1
+            if v.skipped_at:
+                skips[v.skipped_at] = skips.get(v.skipped_at, 0) + 1
+        asks = [(name, count(lambda v, l=letter: l in v.chat_asks)) for name, letter in
+                (('Jak wygląda współpraca?', 'p'), ('Co już zrobiłeś?', 'r'), ('Ile to kosztuje?', 'c'))]
+        response.context_data['funnel'] = {
+            'steps': [{'label': label, 'n': n, 'pct': pct(n)} for label, n in steps],
+            'groups': groups, 'total': total,
+            'scenes': [{'n': n, 'count': c, 'pct': pct(c)} for n, c in sorted(scenes.items())],
+            'skips': ', '.join(f'scena {n}: {c}' for n, c in sorted(skips.items())),
+            'asks': [{'label': label, 'n': n} for label, n in asks],
+            'chat_cta': count(lambda v: v.chat_cta),
             'avg_seconds': round(sum(v.seconds for v in visits) / total) if total else 0,
         }
         return response

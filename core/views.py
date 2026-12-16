@@ -90,6 +90,11 @@ def home(request):
                 msg = form.save()
                 msg.email_sent = notify_by_email(msg)
                 msg.save(update_fields=['email_sent'])
+                visit = request.POST.get('visit', '')
+                if VISIT_ID_RE.match(visit):   # pomiar strony glownej (HomeVisit): ta wizyta wyslala wiadomosc
+                    from .models import HomeVisit
+                    HomeVisit.objects.filter(visit_id=visit).update(
+                        submitted='kalkulator' if in_background else 'formularz', contact_seen=True, form_started=True)
             if in_background:
                 return JsonResponse({'ok': True})
             messages.success(request, 'Dzięki! Wiadomość dotarła – odezwę się najpóźniej następnego dnia roboczego.')
@@ -404,5 +409,64 @@ def price_guide_event(request):
             visit.seconds = max(visit.seconds, min(int(data.get('s', 0)), 3600))
         except (TypeError, ValueError):
             pass
+    visit.save()
+    return HttpResponse(status=204)
+
+
+# ---------- strona glowna: pomiar intro, czatu i formularza (static/js/home-stats.js, model HomeVisit) ----------
+
+HOME_EVENTS = {'view', 'scene', 'skip', 'offer', 'calc', 'chat', 'ask', 'chatcta', 'contact', 'fstart', 'phone', 'leave'}
+HOME_FLAGS = {'offer': 'offer_opened', 'calc': 'calc_opened', 'chat': 'chat_seen', 'chatcta': 'chat_cta',
+              'contact': 'contact_seen', 'fstart': 'form_started', 'phone': 'phone_clicked'}
+CHAT_ASKS = {'proces': 'p', 'realizacje': 'r', 'cena': 'c'}
+
+
+@csrf_exempt
+@require_POST
+def home_event(request):
+    """Zdarzenie ze strony glownej (navigator.sendBeacon). Zasady jak w price_guide_event: tylko znane zdarzenia i liczby."""
+    from django.utils import timezone
+    from .models import HomeVisit
+    from .source import describe
+    try:
+        data = json.loads(request.body[:2000] or b'{}')
+    except ValueError:
+        return HttpResponse(status=400)
+    vid, event = str(data.get('v', '')), data.get('e')
+    if not VISIT_ID_RE.match(vid) or event not in HOME_EVENTS:
+        return HttpResponse(status=400)
+    if (request.user.is_authenticated and request.user.is_staff) or client_ip(request) in settings.LANDING_EXCLUDE_IPS:
+        return HttpResponse(status=204)
+
+    if event == 'view':
+        if HomeVisit.objects.filter(created_at__date=timezone.localdate()).count() < LANDING_DAILY_CAP:
+            text = describe(str(data.get('src', '')))
+            HomeVisit.objects.get_or_create(visit_id=vid, defaults={
+                'source': text, 'source_kind': _source_kind(text),
+                'device': 'telefon' if data.get('d') == 'm' else 'komputer'})
+        return HttpResponse(status=204)
+
+    visit = HomeVisit.objects.filter(visit_id=vid).first()
+    if not visit:
+        return HttpResponse(status=204)
+    try:
+        num = min(max(int(data.get('n', 0)), 0), 50)
+    except (TypeError, ValueError):
+        num = 0
+    if event == 'scene':
+        visit.scene_max = max(visit.scene_max, num)
+    elif event == 'skip':
+        visit.skipped_at = num or 1
+    elif event == 'ask':
+        letter = CHAT_ASKS.get(data.get('k'))
+        if letter and letter not in visit.chat_asks:
+            visit.chat_asks += letter
+    elif event == 'leave':
+        try:
+            visit.seconds = max(visit.seconds, min(int(data.get('s', 0)), 3600))
+        except (TypeError, ValueError):
+            pass
+    else:
+        setattr(visit, HOME_FLAGS[event], True)
     visit.save()
     return HttpResponse(status=204)

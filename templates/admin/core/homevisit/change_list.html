@@ -1,0 +1,36 @@
+{% extends "admin/change_list.html" %}
+{% comment %} Lejek strony glownej nad lista wizyt – liczone w core/admin.py (HomeVisitAdmin), z uwzglednieniem filtrow. {% endcomment %}
+{% block result_list %}
+{% if funnel and funnel.total %}
+<div style="margin:0 0 24px;max-width:900px">
+  <h2 style="margin:0 0 8px">Strona główna ({{ funnel.total }} wejść, średnio {{ funnel.avg_seconds }} s na stronie)</h2>
+  <table style="width:100%;margin-bottom:18px">
+    <thead><tr><th>Krok</th><th>Osoby</th><th>% wejść</th><th style="width:45%"></th></tr></thead>
+    <tbody>{% for s in funnel.steps %}
+      <tr><td>{{ s.label }}</td><td>{{ s.n }}</td><td>{{ s.pct }}%</td>
+      <td><div style="height:10px;background:#ff9d42;width:{{ s.pct }}%;min-width:2px"></div></td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <h2 style="margin:0 0 8px">Czy intro pomaga, czy odstrasza</h2>
+  <table style="width:100%;margin-bottom:18px">
+    <thead><tr><th></th><th>Osoby</th><th>Doszli do czatu</th><th>Doszli do formularza</th><th>Wysłali wiadomość</th></tr></thead>
+    <tbody>{% for g in funnel.groups %}
+      <tr><td>{{ g.label }}</td><td>{{ g.n }}</td><td>{{ g.chat }}%</td><td>{{ g.contact }}%</td><td>{{ g.sent }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <h2 style="margin:0 0 8px">Do której sceny intro doszli</h2>
+  <table style="width:100%;margin-bottom:8px">
+    <thead><tr><th>Najdalsza scena</th><th>Osoby</th><th>%</th></tr></thead>
+    <tbody>{% for s in funnel.scenes %}<tr><td>{{ s.n }}</td><td>{{ s.count }}</td><td>{{ s.pct }}%</td></tr>{% endfor %}</tbody>
+  </table>
+  <p style="color:#888;margin:0 0 18px">„Pomiń intro” klikali na: {{ funnel.skips|default:"nikt jeszcze nie kliknął" }}.</p>
+  <h2 style="margin:0 0 8px">Pytania w czacie</h2>
+  <table style="width:100%;margin-bottom:8px">
+    <tbody>{% for a in funnel.asks %}<tr><td>{{ a.label }}</td><td>{{ a.n }}</td></tr>{% endfor %}
+      <tr><td>„Napisz do mnie →” w czacie</td><td>{{ funnel.chat_cta }}</td></tr></tbody>
+  </table>
+  <p style="color:#888">Bez cookies: każde wczytanie strony to osobna wizyta, Twoje wejścia (panel, wykluczone IP) się nie liczą. Filtry po prawej zmieniają też te liczby.</p>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
